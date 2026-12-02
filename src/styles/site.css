@@ -370,6 +370,56 @@ details p + p { margin-top: .55rem; }
 .form-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
 .output-box { grid-column: 1 / -1; background: var(--surface-tint); border: 1px solid var(--rule); padding: 1rem; font-family: ui-monospace, Consolas, monospace; font-size: .85rem; white-space: pre-wrap; }
 
+/* Benchmark tables & UK guide hubs */
+.guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  padding: 1.3rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--green);
+  text-decoration: none;
+  transition: transform .18s ease, border-color .18s ease;
+}
+.guide-card:hover { transform: translateY(-2px); border-color: var(--green); }
+.guide-card h3 { font-size: 1.4rem; color: var(--ink); }
+.guide-card p { font-size: .93rem; color: var(--muted); }
+.guide-card .city-cta { margin-top: auto; padding-top: .5rem; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+.bench-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .93rem;
+  font-variant-numeric: tabular-nums;
+}
+.bench-table th, .bench-table td {
+  padding: .75rem .9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+.bench-table thead th {
+  background: var(--surface-tint);
+  font-weight: 700;
+  font-size: .82rem;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.bench-table tbody tr:hover { background: #f3f5ec; }
+.bench-table tbody tr:last-child td { border-bottom: none; }
+.bench-table .num { text-align: right; }
+.bench-table a { color: var(--green); font-weight: 650; text-decoration: none; }
+.bench-table a:hover { text-decoration: underline; }
+
 /* Footer */
 .foot {
   border-top: 1px solid var(--rule);
@@ -403,7 +453,7 @@ details p + p { margin-top: .55rem; }
   #filters, .calc-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 54rem) {
-  .hero, .detail-layout, .method, .tier-grid { grid-template-columns: 1fr; }
+  .hero, .detail-layout, .method, .tier-grid, .guide-grid { grid-template-columns: 1fr; }
   .receipt { max-width: 36rem; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stats-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -106,6 +106,35 @@ const schemas = [
     </div>
   </section>
 
+  <section class="band" aria-labelledby="guides-heading">
+    <div class="band-head">
+      <div>
+        <h2 id="guides-heading">UK benchmarks &amp; filtered guides</h2>
+        <p class="band-sub">Jump straight to national 10-city hire prices, step-free accessible halls or venues with verified Food Standards Agency kitchen ratings.</p>
+      </div>
+    </div>
+    <div class="guide-grid">
+      <a class="guide-card" href={withBase('/uk-hall-hire-prices/', base)}>
+        <span class="city-region">2026 UK Benchmark</span>
+        <h3>UK hall hire prices</h3>
+        <p>Compare lowest hourly tariffs, median weekly rates ({money(ukStats.medianWeekly)}/hr UK median) and 12-week booking totals across all {cities.length} cities.</p>
+        <span class="city-cta">View 10-city price table →</span>
+      </a>
+      <a class="guide-card" href={withBase('/accessible-halls/', base)}>
+        <span class="city-region">Room-Level Evidence</span>
+        <h3>Step-free accessible halls</h3>
+        <p>Filter {ukStats.documentedAccessCount} UK community rooms with both documented step-free room routes and wheelchair-accessible toilets.</p>
+        <span class="city-cta">Browse accessible halls →</span>
+      </a>
+      <a class="guide-card" href={withBase('/halls-with-verified-kitchens/', base)}>
+        <span class="city-region">Official FSA OGL v3.0</span>
+        <h3>FSA-rated kitchen halls</h3>
+        <p>Compare {ukStats.fsaMatchedCount} rooms across {p06Meta.matchedCount} venues joined live to Food Standards Agency FHRS and FHIS inspection records.</p>
+        <span class="city-cta">Browse verified kitchens →</span>
+      </a>
+    </div>
+  </section>
+
   <section id="compare" class="band" aria-labelledby="compare-heading">
     <div class="band-head">
       <div>

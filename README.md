@@ -8,7 +8,8 @@ Coverage spans **ten UK cities across England, Scotland and Wales** (**London, B
 
 ## Architecture
 
-- **Framework:** [Astro 6](https://astro.build/) generating fully static HTML, structured Schema.org JSON-LD (`WebSite`, `ItemList`, `CivicStructure`, `BreadcrumbList`, `FAQPage`), XML sitemap and `robots.txt`.
+- **Framework:** [Astro 6](https://astro.build/) generating fully static HTML, structured Schema.org JSON-LD (`WebSite`, `ItemList`, `CivicStructure` with `amenityFeature`, `Dataset`, `BreadcrumbList`, `FAQPage`), XML sitemap, `llms.txt`, `robots.txt` and Open Graph social cards.
+- **National Hubs:** Includes `/uk-hall-hire-prices/` (10-city UK cost benchmark), `/accessible-halls/` (room-level step-free & accessible-toilet directory), and `/halls-with-verified-kitchens/` (live FSA FHRS/FHIS kitchen directory).
 - **Pricing Engine (`src/lib/pricing.mjs`):** Integer-pence booking-block calculator supporting recurring weekly blocks (1, 4, 8 or 12 sessions) and one-off daytime hires, explicitly itemising operator cleaning/caretaker fees separately from refundable deposits.
 - **Public-Data Join (`scripts/sync-p06-fsa.py`):** Read-only Python sync script that joins exact `fhrs_id` keys from the local UK Public Data Engine SQLite snapshot into `src/data/p06-fsa-snapshot.json` with full record provenance (`recordId`, `sourceUrl`, `fetchedAtUtc`, `contentHash`).
 - **Hosting:** Deployed automatically as static files via GitHub Actions to GitHub Pages (zero runtime server or database required). Compatible with Cloudflare Pages direct upload via `BASE_PATH="" npm run build`.
@@ -29,6 +30,12 @@ To refresh the Food Standards Agency snapshot from a local UK Public Data Engine
 
 ```sh
 npm run sync:p06
+```
+
+To notify IndexNow-compatible search engines (Bing, DuckDuckGo, Yandex, Seznam, Naver) after deploying new URLs:
+
+```sh
+npm run indexnow
 ```
 
 To build for a root custom domain (for example, Cloudflare Pages or a custom `.co.uk` domain):

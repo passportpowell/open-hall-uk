@@ -1,0 +1,171 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import RoomCard from '../../components/RoomCard.astro';
+import { cities, rooms, checkedOn, getCityStats } from '../../lib/directory.mjs';
+import { money } from '../../lib/pricing.mjs';
+import { withBase, breadcrumbSchema, datasetSchema, faqSchema } from '../../lib/seo.mjs';
+
+const base = import.meta.env.BASE_URL;
+const site = Astro.site?.toString() || 'https://passportpowell.github.io';
+const ukStats = getCityStats(null);
+
+const cityRows = cities
+  .map(city => {
+    const stats = getCityStats(city.slug);
+    const block12 = stats.medianWeekly ? stats.medianWeekly * 2 * 12 : null;
+    return { city, stats, block12 };
+  })
+  .sort((a, b) => (a.stats.medianWeekly ?? 999999) - (b.stats.medianWeekly ?? 999999));
+
+const cheapestRooms = [...rooms]
+  .filter(r => r.weekly != null)
+  .sort((a, b) => a.weekly - b.weekly)
+  .slice(0, 6);
+
+const depositsCount = rooms.filter(r => r.oneOffDeposit != null && r.oneOffDeposit > 0).length;
+const cheapestCity = cityRows[0];
+const highestCity = cityRows[cityRows.length - 1];
+
+const faqs = [
+  {
+    q: 'How much does it cost to hire a community hall in the UK?',
+    a: `Across our ${ukStats.roomCount} verified rooms in ${cities.length} UK cities, published hourly rates range from ${money(ukStats.minHourly)}/hour to ${money(ukStats.maxHourly)}/hour, with a UK median regular weekly rate of ${money(ukStats.medianWeekly)}/hour.`
+  },
+  {
+    q: 'How much is a 12-week regular community hall booking?',
+    a: `At the UK median regular rate of ${money(ukStats.medianWeekly)}/hour, a typical 2-hour weekly class over a 12-week term (24 hours total) costs around ${money(ukStats.medianWeekly * 24)}. Regional medians range from ${money(cheapestCity.block12)} in ${cheapestCity.city.name} to ${money(highestCity.block12)} in ${highestCity.city.name}.`
+  },
+  {
+    q: 'Are community hall deposits included in the hourly rate?',
+    a: `No. Refundable damage or key deposits are paid separately and returned after the booking if terms are met. ${depositsCount} of our ${ukStats.roomCount} listed rooms publish an explicit refundable one-off deposit alongside their hourly rate.`
+  },
+  {
+    q: 'Do community halls charge less for regular bookings or charities?',
+    a: 'Yes. Most independent charity and church halls publish lower concessionary or regular-hirer tariffs than one-off commercial party rates. Open Hall UK lets you toggle between Weekly block and One-off daytime scenarios to see the real total.'
+  }
+];
+
+const title = 'UK Community Hall Hire Prices (2026) | Open Hall UK';
+const description = `Compare 2026 UK community hall hire prices across ${cities.length} cities: lowest hourly rates, median 12-week booking blocks, deposits and cheapest verified halls.`;
+
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Open Hall UK', path: '/' },
+    { name: 'UK hall hire prices', path: '/uk-hall-hire-prices/' }
+  ], site, base),
+  datasetSchema({
+    name: '2026 UK Community Hall Hire Price Benchmarks (10 Cities)',
+    description,
+    path: '/uk-hall-hire-prices/',
+    site,
+    base,
+    checkedOn,
+    cityCount: cities.length,
+    roomCount: rooms.length
+  }),
+  faqSchema(faqs)
+];
+---
+<Layout title={title} description={description} path="/uk-hall-hire-prices/" schemas={schemas} activeNav="guides">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href={withBase('/', base)}>Open Hall UK</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">UK hall hire prices</span>
+  </nav>
+
+  <section class="hero hero-compact" aria-labelledby="prices-title">
+    <div>
+      <p class="place">2026 UK Price Benchmark · {cities.length} cities · Reviewed {checkedOn}</p>
+      <h1 id="prices-title" class="h1-sub">UK community hall hire prices<span>.</span></h1>
+      <p class="lede">
+        Real hourly rates and 12-week booking-block medians computed directly from {ukStats.venueCount} published UK operator tariffs across England, Scotland and Wales — with zero commission markups.
+      </p>
+      <div class="hero-actions">
+        <a class="button" href="#city-table">Compare 10-city table ↓</a>
+        <a class="button-secondary" href={withBase('/#compare', base)}>Open interactive calculator</a>
+      </div>
+    </div>
+
+    <aside class="receipt" aria-label="UK median hire summary">
+      <p class="receipt-label">National benchmark snapshot</p>
+      <h2>{money(ukStats.medianWeekly)} / hour</h2>
+      <p class="receipt-sub">UK median regular weekly rate across {ukStats.roomCount} rooms</p>
+      <dl>
+        <div><dt>Lowest published UK rate</dt><dd>{money(ukStats.minHourly)} / hr</dd></div>
+        <div><dt>Highest published UK rate</dt><dd>{money(ukStats.maxHourly)} / hr</dd></div>
+        <div><dt>Median 12-week block (2 hr)</dt><dd>{money(ukStats.medianWeekly * 24)}</dd></div>
+        <div><dt>Median one-off daytime rate</dt><dd>{money(ukStats.medianOneOff)} / hr</dd></div>
+      </dl>
+    </aside>
+  </section>
+
+  <section id="city-table" class="band" aria-labelledby="table-heading">
+    <div class="band-head">
+      <div>
+        <h2 id="table-heading">10-city UK hall hire benchmark</h2>
+        <p class="band-sub">Sorted from lowest to highest median regular hourly rate. Click any city to filter rooms by neighbourhood, access and FSA kitchen status.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="bench-table">
+        <thead>
+          <tr>
+            <th>City</th>
+            <th>Nation / Region</th>
+            <th class="num">Rooms</th>
+            <th class="num">Lowest / hr</th>
+            <th class="num">Median weekly / hr</th>
+            <th class="num">12-wk block (2 hr)</th>
+            <th class="num">Median one-off / hr</th>
+            <th class="num">FSA kitchens</th>
+          </tr>
+        </thead>
+        <tbody>
+          {cityRows.map(({ city, stats, block12 }) => (
+            <tr>
+              <td><a href={withBase(`/${city.slug}/`, base)}>{city.name}</a></td>
+              <td>{city.region}</td>
+              <td class="num">{stats.roomCount}</td>
+              <td class="num">{money(stats.minHourly)}</td>
+              <td class="num"><strong>{stats.medianWeekly ? money(stats.medianWeekly) : '—'}</strong></td>
+              <td class="num">{block12 ? money(block12) : '—'}</td>
+              <td class="num">{stats.medianOneOff ? money(stats.medianOneOff) : '—'}</td>
+              <td class="num">{stats.fsaMatchedCount}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="cheapest-heading">
+    <div class="band-head">
+      <div>
+        <h2 id="cheapest-heading">Lowest published regular rates in the UK</h2>
+        <p class="band-sub">Six verified community rooms with the lowest published regular hourly tariffs across our {cities.length} UK cities.</p>
+      </div>
+      <a class="detail-link" href={withBase('/#compare', base)}>Compare all {ukStats.roomCount} rooms →</a>
+    </div>
+    <div class="grid">
+      {cheapestRooms.map(room => <RoomCard room={room} showCity={true} />)}
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="faq-heading">
+    <div class="band-head">
+      <div>
+        <h2 id="faq-heading">UK hall hire pricing questions</h2>
+        <p class="band-sub">Answers based strictly on our {checkedOn} operator tariff audit.</p>
+      </div>
+    </div>
+    <div class="faq-list">
+      {faqs.map(item => (
+        <details class="faq-item" open>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</Layout>

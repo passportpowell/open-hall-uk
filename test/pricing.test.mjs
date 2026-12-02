@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { rooms, cities, p06Meta, getCityStats } from '../src/lib/directory.mjs';
 import { estimate, estimateDetail, money, medianPence } from '../src/lib/pricing.mjs';
+import { venueSchema, datasetSchema, collectionItemListSchema } from '../src/lib/seo.mjs';
 
 test('keeps weekly block calculations in integer pence and handles one-off fees separately from deposits', () => {
   const bellfield = rooms.find(({ id }) => id === 'bellfield-small');
@@ -63,4 +64,29 @@ test('city stats compute valid benchmarks for every launch city', () => {
     assert.ok(stats.roomCount >= 7, `${city.slug} should have >=7 rooms (got ${stats.roomCount})`);
     assert.ok(stats.minHourly > 0, `${city.slug} minHourly should be >0`);
   }
+});
+
+test('SEO schema helpers emit valid amenityFeature, Dataset, and collection ItemList markup', () => {
+  const fsaRoom = rooms.find(r => r.hasFsaMatch && r.hasDocumentedAccess);
+  assert.ok(fsaRoom);
+  const vs = venueSchema(fsaRoom, 'https://passportpowell.github.io', '/open-hall-uk');
+  assert.equal(vs['@type'], 'CivicStructure');
+  assert.ok(Array.isArray(vs.amenityFeature) && vs.amenityFeature.length === 3);
+
+  const ds = datasetSchema({
+    name: 'Test Dataset',
+    description: 'Test',
+    path: '/uk-hall-hire-prices/',
+    site: 'https://passportpowell.github.io',
+    base: '/open-hall-uk',
+    checkedOn: '2026-12-02',
+    cityCount: cities.length,
+    roomCount: rooms.length
+  });
+  assert.equal(ds['@type'], 'Dataset');
+  assert.equal(ds.url, 'https://passportpowell.github.io/open-hall-uk/uk-hall-hire-prices/');
+
+  const cl = collectionItemListSchema('Accessible halls', rooms.filter(r => r.hasDocumentedAccess), 'https://passportpowell.github.io', '/open-hall-uk');
+  assert.equal(cl['@type'], 'ItemList');
+  assert.ok(cl.numberOfItems >= 60);
 });
