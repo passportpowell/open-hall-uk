@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import { cities } from '../lib/directory.mjs';
 import { SITE_NAME, withBase, absoluteUrl } from '../lib/seo.mjs';
 
 interface Props {
@@ -58,15 +59,13 @@ const canonical = absoluteUrl(path, site, base);
   <footer class="shell foot">
     <div class="foot-left">
       <a class="brand" href={withBase('/', base)}>Open Hall<span>.</span><small class="brand-uk">UK</small></a>
-      <p class="foot-note">Independent UK community hall pricing &amp; accessibility directory. Kitchen hygiene ratings contain public sector information licensed under the Open Government Licence v3.0 from the Food Standards Agency via P06.</p>
+      <p class="foot-note">Independent UK community hall pricing &amp; accessibility directory across England, Scotland and Wales. Kitchen hygiene ratings contain public sector information licensed under the Open Government Licence v3.0 from the Food Standards Agency via P06.</p>
     </div>
     <div class="foot-right">
       <nav class="foot-links" aria-label="Footer navigation">
-        <a href={withBase('/london/', base)}>London</a>
-        <a href={withBase('/bristol/', base)}>Bristol</a>
-        <a href={withBase('/manchester/', base)}>Manchester</a>
-        <a href={withBase('/birmingham/', base)}>Birmingham</a>
-        <a href={withBase('/edinburgh/', base)}>Edinburgh</a>
+        {cities.map(c => (
+          <a href={withBase(`/${c.slug}/`, base)}>{c.name}</a>
+        ))}
         <a href={withBase('/methodology/', base)}>Methodology</a>
         <a href={withBase('/list-your-hall/', base)}>List / Feature a hall</a>
       </nav>

@@ -26,8 +26,10 @@ const updateBody = encodeURIComponent(
 );
 const updateIssueUrl = `${REPO_ISSUES_URL}?title=${updateTitle}&body=${updateBody}`;
 
-const rawTitle = `${room.venue} — ${room.room} | ${room.cityName}`;
-const title = rawTitle.length <= 60 ? rawTitle : `${room.venue} | ${room.cityName} Hall Hire`.slice(0, 60);
+const fullTitle = `${room.venue} — ${room.room} | ${room.cityName}`;
+const shortVenue = room.venue.length > 26 ? `${room.venue.slice(0, 25).trimEnd()}…` : room.venue;
+const shortRoom = room.room.length > 20 ? `${room.room.slice(0, 19).trimEnd()}…` : room.room;
+const title = fullTitle.length <= 60 ? fullTitle : `${shortVenue}: ${shortRoom} (${room.cityName})`;
 const description = `Compare ${room.room} at ${room.venue} (${room.area}, ${room.postcode}): published hire rates, deposit disclosure, accessibility evidence${room.fsaBadge ? ` and ${room.fsaBadge.short} kitchen rating` : ''}.`;
 
 const schemas = [

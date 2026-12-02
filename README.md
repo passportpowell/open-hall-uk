@@ -4,7 +4,7 @@ Open Hall UK is an independent static directory for comparing UK community halls
 
 ## Coverage
 
-Launch coverage spans **five UK cities** (**London, Bristol, Manchester, Birmingham and Edinburgh**) with **47 room listings across 37 direct venue operators**, joined deterministically with live **Food Standards Agency FHRS / FHIS** open-data records where venues operate registered kitchens or community cafes.
+Coverage spans **ten UK cities across England, Scotland and Wales** (**London, Bristol, Manchester, Birmingham, Edinburgh, Leeds, Glasgow, Newcastle, Sheffield and Cardiff**) with **85 room listings across 64 direct venue operators**, joined deterministically with live **Food Standards Agency FHRS / FHIS** open-data records where venues operate registered kitchens or community cafes.
 
 ## Architecture
 

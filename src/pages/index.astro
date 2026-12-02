@@ -10,7 +10,7 @@ const site = Astro.site?.toString() || 'https://passportpowell.github.io';
 const ukStats = getCityStats(null);
 const cityCards = cities.map(c => ({ ...c, stats: getCityStats(c.slug) }));
 
-const description = `Compare ${ukStats.roomCount} UK community halls across London, Bristol, Manchester, Birmingham and Edinburgh by real booking-block cost, room-level accessibility and official FSA kitchen hygiene ratings.`;
+const description = `Compare ${ukStats.roomCount} UK community halls across ${cities.length} cities in England, Scotland and Wales by booking-block cost, room accessibility and FSA kitchen hygiene ratings.`;
 const schemas = [
   websiteSchema(site, base),
   {
@@ -87,7 +87,7 @@ const schemas = [
     <div class="band-head">
       <div>
         <h2 id="cities-heading">Choose a UK city</h2>
-        <p class="band-sub">Dedicated local pricing benchmarks, area filters and FSA kitchen hygiene matches for five major UK markets.</p>
+        <p class="band-sub">Dedicated local pricing benchmarks, area filters and FSA kitchen hygiene matches across {cities.length} major UK markets in England, Scotland and Wales.</p>
       </div>
     </div>
     <div class="city-grid">
