@@ -1,0 +1,117 @@
+[
+  {
+    "slug": "london",
+    "name": "London",
+    "region": "Greater London",
+    "nation": "England",
+    "postcodeAreas": ["E", "EC", "N", "NW", "SE", "SW", "W", "WC"],
+    "summary": "Compare transparent hourly room hire, refundable deposits, accessibility evidence and FSA kitchen hygiene ratings across independent London community centres.",
+    "marketNote": "London community venues frequently distinguish charity or local-resident concessions from standard private hire, and refundable deposits of £100 to £200 are common on weekend bookings.",
+    "faq": [
+      {
+        "q": "How much does a community hall cost to hire in London?",
+        "a": "Across verified independent London community centres in this directory, smaller meeting rooms start around £35/hour and main halls range from £45 to £100/hour depending on day, capacity and charity concessions."
+      },
+      {
+        "q": "Do London community halls require a damage deposit?",
+        "a": "Many London community centres require a refundable deposit of £100 to £200 on one-off or private bookings. Where published by the operator, Open Hall displays the deposit separately from room hire."
+      },
+      {
+        "q": "How are kitchen food hygiene ratings verified?",
+        "a": "Where a venue operates a registered kitchen or community cafe, Open Hall matches the establishment against official Food Standards Agency open data exported via our UK public-data pipeline."
+      }
+    ]
+  },
+  {
+    "slug": "bristol",
+    "name": "Bristol",
+    "region": "South West England",
+    "nation": "England",
+    "postcodeAreas": ["BS"],
+    "summary": "Compare Bristol community centres, village halls and church halls by full booking-block cost, step-free room access and verified FSA kitchen ratings.",
+    "marketNote": "Bristol has a strong network of community-run hubs publishing tiered member, charity and standard hourly rates, alongside 15% to 30% discounts for regular weekly hirers.",
+    "faq": [
+      {
+        "q": "What is the typical hourly rate for hall hire in Bristol?",
+        "a": "Published Bristol community and church hall rates in this directory range from £16.50/hour for parish halls to £42/hour for large accessible community centre main halls."
+      },
+      {
+        "q": "Can I filter for step-free access and accessible toilets in Bristol?",
+        "a": "Yes. Use the documented access filter to show only rooms where the operator publishes evidence of both room access and an accessible toilet, while remembering to confirm the exact route for your group."
+      },
+      {
+        "q": "Are regular weekly bookings cheaper than one-off hires in Bristol?",
+        "a": "Several Bristol operators, including St Werburghs Community Centre, Emersons Green Village Hall and St George Community Centre, publish lower hourly rates or percentage discounts for regular weekly classes and member groups."
+      }
+    ]
+  },
+  {
+    "slug": "manchester",
+    "name": "Manchester",
+    "region": "North West England",
+    "nation": "England",
+    "postcodeAreas": ["M"],
+    "summary": "Compare Manchester community hubs, church halls and meeting rooms with real community vs business hourly pricing, deposits and FSA kitchen hygiene checks.",
+    "marketNote": "Many Manchester community centres publish distinct charity, community and business hourly rates, and some main halls add a fixed cleaning or caretaking fee to one-off bookings.",
+    "faq": [
+      {
+        "q": "How much does community hall hire cost in Manchester?",
+        "a": "Verified rooms in Manchester range from £10/hour for small community meeting rooms to £35–£60/hour for large halls holding 80 to 230 people."
+      },
+      {
+        "q": "Which Manchester venues include extra cleaning or caretaker charges?",
+        "a": "Operators such as Birch Community Centre (caretaker fee plus deposit) and Ladybarn Community Hub (cleaning/admin fee on main hall bookings) publish extra charges alongside their hourly rates. Open Hall lists these explicitly."
+      },
+      {
+        "q": "How do I check if a Manchester hall kitchen has a food hygiene rating?",
+        "a": "Venues with registered kitchens or community cafes show their live Food Standards Agency FHRS rating and inspection date alongside a direct link to the official ratings.food.gov.uk record."
+      }
+    ]
+  },
+  {
+    "slug": "birmingham",
+    "name": "Birmingham",
+    "region": "West Midlands",
+    "nation": "England",
+    "postcodeAreas": ["B"],
+    "summary": "Compare Birmingham community centres, heritage halls and church spaces by weekday vs weekend pricing, documented accessibility and official FSA kitchen ratings.",
+    "marketNote": "Birmingham community venues span low-cost neighbourhood centres from £10/hour through to accessible heritage spaces such as Stirchley Baths and serviced hubs like Moseley Exchange.",
+    "faq": [
+      {
+        "q": "What are typical community room hire prices in Birmingham?",
+        "a": "Published rates in Birmingham span £10 to £31/hour for community and charity groups, rising to £40–£60/hour for commercial or weekend evening bookings."
+      },
+      {
+        "q": "Do Birmingham halls publish separate community and commercial rates?",
+        "a": "Yes. Venues like Stirchley Baths and Moseley Exchange publish clear community/charity tariffs alongside standard commercial rates, which can significantly reduce the cost of a 12-week regular class."
+      },
+      {
+        "q": "Can I book directly through Open Hall?",
+        "a": "No. Open Hall is an independent comparison directory. Every listing links directly to the venue operator so you enquire and confirm availability without platform booking markups."
+      }
+    ]
+  },
+  {
+    "slug": "edinburgh",
+    "name": "Edinburgh",
+    "region": "Scotland",
+    "nation": "Scotland",
+    "postcodeAreas": ["EH"],
+    "summary": "Compare Edinburgh community centres and church halls by regular weekly vs one-off daytime rates, room-level accessibility evidence and Scotland FHIS kitchen ratings.",
+    "marketNote": "Edinburgh venues publish varied regular-group and one-off tariffs, and Scottish food hygiene inspections use the Food Hygiene Information Scheme (FHIS) Pass / Improvement Required standard.",
+    "faq": [
+      {
+        "q": "Why do Edinburgh venues show 'Pass' instead of a 1–5 food hygiene score?",
+        "a": "Scotland uses the Food Hygiene Information Scheme (FHIS), administered with Food Standards Scotland and published via the FSA open dataset, which issues Pass or Improvement Required outcomes rather than 0–5 scores."
+      },
+      {
+        "q": "How much does a 12-week community class block cost in Edinburgh?",
+        "a": "Across Edinburgh rooms with published regular hourly rates (£20 to £34/hour), a 12-week block of two-hour sessions estimates between £480 and £816 before any operator-specific fees or concessions."
+      },
+      {
+        "q": "Are setup and tidy-up times included in Edinburgh hall bookings?",
+        "a": "Most Edinburgh operators, including St Columba's by the Castle and Edinburgh Pentlands Parish Church, require setup and cleanup time to be included inside your paid hire hours."
+      }
+    ]
+  }
+]
