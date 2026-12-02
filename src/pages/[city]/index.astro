@@ -1,0 +1,267 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import RoomCard from '../../components/RoomCard.astro';
+import { cities, getRoomsByCity, getCityStats, checkedOn } from '../../lib/directory.mjs';
+import { money } from '../../lib/pricing.mjs';
+import { withBase, breadcrumbSchema, cityItemListSchema, faqSchema } from '../../lib/seo.mjs';
+
+export function getStaticPaths() {
+  return cities.map(city => ({
+    params: { city: city.slug },
+    props: { city }
+  }));
+}
+
+const { city } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const site = Astro.site?.toString() || 'https://passportpowell.github.io';
+const cityRooms = getRoomsByCity(city.slug);
+const stats = getCityStats(city.slug);
+const areas = [...new Set(cityRooms.map(r => r.area))].sort();
+const otherCities = cities.filter(c => c.slug !== city.slug);
+
+const title = `${city.name} Community Hall Hire & Prices | Open Hall UK`;
+const description = `${city.summary} Compare ${stats.roomCount} verified rooms across ${stats.venueCount} ${city.name} venues from ${money(stats.minHourly)}/hour.`;
+
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Open Hall UK', path: '/' },
+    { name: `${city.name} halls`, path: `/${city.slug}/` }
+  ], site, base),
+  cityItemListSchema(city, cityRooms, site, base),
+  faqSchema(city.faq)
+];
+---
+<Layout title={title} description={description} path={`/${city.slug}/`} schemas={schemas} activeNav="cities">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href={withBase('/', base)}>Open Hall UK</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{city.name}</span>
+  </nav>
+
+  <section class="hero hero-compact" aria-labelledby="city-title">
+    <div>
+      <p class="place">{city.name} · {city.region} · {city.postcodeAreas.join(', ')} postcodes</p>
+      <h1 id="city-title" class="h1-sub">{city.name} community hall hire<span>.</span></h1>
+      <p class="lede">{city.summary}</p>
+    </div>
+    <aside class="receipt" aria-label={`${city.name} local pricing overview`}>
+      <p class="receipt-label">{city.name} market snapshot</p>
+      <h2>{stats.roomCount} verified rooms</h2>
+      <p class="receipt-sub">{city.marketNote}</p>
+      <dl>
+        <div><dt>Lowest published rate</dt><dd>{money(stats.minHourly)} / hour</dd></div>
+        {stats.medianWeekly && <div><dt>Median weekly rate</dt><dd>{money(stats.medianWeekly)} / hour</dd></div>}
+        {stats.medianOneOff && <div><dt>Median one-off rate</dt><dd>{money(stats.medianOneOff)} / hour</dd></div>}
+        <div><dt>FSA kitchen verified</dt><dd>{stats.fsaMatchedCount} of {stats.roomCount} rooms</dd></div>
+      </dl>
+    </aside>
+  </section>
+
+  <section class="stats-bar" aria-label={`${city.name} directory benchmarks`}>
+    <div class="stat-cell">
+      <span class="stat-label">Verified operators</span>
+      <span class="stat-value">{stats.venueCount}</span>
+      <span class="stat-sub">Direct operator tariff links</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-label">Hourly range</span>
+      <span class="stat-value">{money(stats.minHourly)}–{money(stats.maxHourly)}</span>
+      <span class="stat-sub">Reviewed {checkedOn}</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-label">Access listed</span>
+      <span class="stat-value">{stats.documentedAccessCount}</span>
+      <span class="stat-sub">Room route &amp; accessible toilet</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-label">P06 FSA matched</span>
+      <span class="stat-value">{stats.fsaMatchedCount}</span>
+      <span class="stat-sub">Live Food Standards Agency join</span>
+    </div>
+  </section>
+
+  <section id="rooms" class="band" aria-labelledby="results-heading">
+    <h2 id="results-heading">Compare {city.name} rooms</h2>
+
+    <form id="filters" hidden>
+      <label>
+        Area / District
+        <select name="area">
+          <option value="">All {city.name} areas ({areas.length})</option>
+          {areas.map(area => <option value={area}>{area}</option>)}
+        </select>
+      </label>
+      <label>
+        Hire type
+        <select name="scenario">
+          <option value="weekly">Weekly block</option>
+          <option value="oneOff">One-off daytime</option>
+        </select>
+      </label>
+      <label>
+        Hours per visit
+        <select name="hours">
+          <option value="1">1</option>
+          <option value="2" selected>2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+      </label>
+      <label id="session-field">
+        Weekly sessions
+        <select name="sessions">
+          <option value="1">1</option>
+          <option value="4">4</option>
+          <option value="8">8</option>
+          <option value="12" selected>12</option>
+        </select>
+      </label>
+      <label>
+        Sort by
+        <select name="sort">
+          <option value="default">Default order</option>
+          <option value="price-asc">Lowest estimated total</option>
+          <option value="seats-desc">Largest capacity</option>
+        </select>
+      </label>
+      <div class="filter-checks">
+        <div class="check-group">
+          <label class="check"><input type="checkbox" name="access"> Room access &amp; accessible toilet listed</label>
+          <label class="check"><input type="checkbox" name="fsa"> Verified FSA kitchen rating only</label>
+        </div>
+        <button class="btn-reset" type="reset">Reset filters</button>
+      </div>
+    </form>
+
+    <p id="result-status" role="status">{cityRooms.length} rooms in {city.name} · Weekly hire, 2 hours × 12 sessions</p>
+    <p id="empty" hidden>No rooms match these filters in {city.name}. Try another area or clear a checkbox.</p>
+
+    <div class="grid" id="room-grid">
+      {cityRooms.map(room => <RoomCard room={room} showCity={false} />)}
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="faq-heading">
+    <div class="band-head">
+      <div>
+        <h2 id="faq-heading">{city.name} hall hire questions</h2>
+        <p class="band-sub">Straight answers grounded in published {city.name} operator tariffs and Food Standards Agency open data.</p>
+      </div>
+    </div>
+    <div class="faq-list">
+      {city.faq.map(item => (
+        <details class="faq-item" open>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="other-cities-heading">
+    <h2 id="other-cities-heading">Other UK cities on Open Hall</h2>
+    <div class="hero-actions" style="margin-top: 1rem;">
+      {otherCities.map(c => (
+        <a class="button-secondary" href={withBase(`/${c.slug}/`, base)}>{c.name} halls →</a>
+      ))}
+      <a class="button" href={withBase('/list-your-hall/', base)}>Add a {city.name} hall (free)</a>
+    </div>
+  </section>
+
+  <script>
+    import { estimateDetail, money } from '../../lib/pricing.mjs';
+
+    const form = document.querySelector<HTMLFormElement>('#filters')!;
+    const grid = document.querySelector<HTMLElement>('#room-grid')!;
+    const results = document.querySelector<HTMLElement>('#result-status')!;
+    const empty = document.querySelector<HTMLElement>('#empty')!;
+    const sessionField = document.querySelector<HTMLElement>('#session-field')!;
+
+    const cards = [...grid.querySelectorAll<HTMLElement>('[data-room]')].map((el, index) => ({
+      el,
+      index,
+      area: el.dataset.area || '',
+      access: el.dataset.access === 'true',
+      fsa: el.dataset.fsa === 'true',
+      weekly: el.dataset.weekly ? Number(el.dataset.weekly) : null,
+      oneOff: el.dataset.oneoff ? Number(el.dataset.oneoff) : null,
+      oneOffFee: el.dataset.fee ? Number(el.dataset.fee) : null,
+      oneOffDeposit: el.dataset.deposit ? Number(el.dataset.deposit) : null,
+      seats: (() => {
+        const cap = el.querySelector('.capacity')?.textContent || '';
+        const m = cap.match(/Up to (\d+)/);
+        return m ? Number(m[1]) : 0;
+      })()
+    }));
+
+    function update() {
+      const fields = new FormData(form);
+      const area = String(fields.get('area') || '');
+      const scenario = String(fields.get('scenario') || 'weekly');
+      const hours = Number(fields.get('hours') || 2);
+      const sessions = Number(fields.get('sessions') || 12);
+      const sort = String(fields.get('sort') || 'default');
+      const accessOnly = fields.has('access');
+      const fsaOnly = fields.has('fsa');
+
+      sessionField.hidden = scenario !== 'weekly';
+
+      const visible: Array<{ item: typeof cards[number]; total: number | null }> = [];
+      for (const item of cards) {
+        const shows = (!area || item.area === area)
+          && (!accessOnly || item.access)
+          && (!fsaOnly || item.fsa);
+        item.el.hidden = !shows;
+        if (!shows) continue;
+
+        const detail = estimateDetail(item, scenario, hours, sessions);
+        const priceEl = item.el.querySelector('[data-price]')!;
+        const labelEl = item.el.querySelector('[data-price-label]')!;
+        const feeEl = item.el.querySelector<HTMLElement>('[data-fee-note]');
+        const depEl = item.el.querySelector<HTMLElement>('[data-deposit-note]');
+
+        if (detail === null) {
+          priceEl.textContent = 'Ask for a quote';
+          labelEl.textContent = 'Check published hire terms';
+        } else {
+          priceEl.textContent = money(detail.total);
+          labelEl.textContent = scenario === 'weekly'
+            ? `Estimated room hire (${money(detail.hourly)}/hr)`
+            : (detail.fixedFee ? `Estimated hire incl. ${money(detail.fixedFee)} fee` : `Estimated room hire (${money(detail.hourly)}/hr)`);
+        }
+        if (feeEl) feeEl.hidden = !(scenario === 'oneOff' && detail !== null && detail.fixedFee > 0);
+        if (depEl) depEl.hidden = scenario !== 'oneOff';
+
+        visible.push({ item, total: detail ? detail.total : null });
+      }
+
+      if (sort === 'price-asc') {
+        visible.sort((a, b) => {
+          if (a.total === null && b.total === null) return a.item.index - b.item.index;
+          if (a.total === null) return 1;
+          if (b.total === null) return -1;
+          return a.total - b.total;
+        });
+      } else if (sort === 'seats-desc') {
+        visible.sort((a, b) => b.item.seats - a.item.seats || a.item.index - b.item.index);
+      } else {
+        visible.sort((a, b) => a.item.index - b.item.index);
+      }
+      for (const entry of visible) grid.appendChild(entry.item.el);
+
+      empty.hidden = visible.length !== 0;
+      const slot = hours + (hours === 1 ? ' hour' : ' hours');
+      const booking = scenario === 'weekly'
+        ? `${slot} × ${sessions} ${sessions === 1 ? 'session' : 'sessions'}`
+        : `${slot} one-off daytime hire`;
+      results.textContent = `${visible.length} ${visible.length === 1 ? 'room' : 'rooms'} · ${booking}`;
+    }
+
+    form.addEventListener('change', update);
+    form.addEventListener('reset', () => window.setTimeout(update, 0));
+    form.addEventListener('submit', e => e.preventDefault());
+    form.hidden = false;
+    update();
+  </script>
+</Layout>

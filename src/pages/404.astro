@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { withBase } from '../lib/seo.mjs';
+
+const base = import.meta.env.BASE_URL;
+---
+<Layout
+  title="Page Not Found | Open Hall UK"
+  description="The requested UK community hall listing could not be found. Browse verified halls across London, Bristol, Manchester, Birmingham and Edinburgh."
+  path="/404.html"
+  robots="noindex, follow"
+>
+  <section class="hero hero-compact">
+    <div>
+      <p class="place">404 · Not found</p>
+      <h1 class="h1-sub">Page not found<span>.</span></h1>
+      <p class="lede">This room or directory page may have moved. Return to the main UK hall comparator to browse all five launch cities.</p>
+      <a class="button" href={withBase('/', base)}>Return to Open Hall UK →</a>
+    </div>
+  </section>
+</Layout>

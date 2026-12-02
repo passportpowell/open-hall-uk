@@ -1,0 +1,82 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { checkedOn, p06Meta, rooms, cities } from '../../lib/directory.mjs';
+import { withBase, breadcrumbSchema } from '../../lib/seo.mjs';
+
+const base = import.meta.env.BASE_URL;
+const site = Astro.site?.toString() || 'https://passportpowell.github.io';
+const title = 'Pricing Method & FSA Data Sources | Open Hall UK';
+const description = 'How Open Hall UK verifies community hall tariffs, calculates booking-block totals, checks accessibility evidence and joins official Food Standards Agency ratings via P06.';
+
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Open Hall UK', path: '/' },
+    { name: 'Methodology', path: '/methodology/' }
+  ], site, base)
+];
+---
+<Layout title={title} description={description} path="/methodology/" schemas={schemas} activeNav="methodology">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href={withBase('/', base)}>Open Hall UK</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Methodology &amp; FSA data</span>
+  </nav>
+
+  <section class="hero hero-compact" aria-labelledby="method-title">
+    <div>
+      <p class="place">Transparency &amp; public-data provenance</p>
+      <h1 id="method-title" class="h1-sub">How Open Hall verifies every room<span>.</span></h1>
+      <p class="lede">
+        We only publish verifiable operator tariffs, explicit accessibility disclosures and officially attributed UK public data — never invented prices or scraped aggregator copies.
+      </p>
+    </div>
+  </section>
+
+  <article class="band prose">
+    <h2>1. Direct operator tariffs &amp; booking-block math</h2>
+    <p>
+      Every listing in Open Hall UK ({rooms.length} rooms across {cities.length} UK cities, reviewed <time datetime={checkedOn}>2 December 2026</time>) links directly to a venue-owned or council operator webpage. We store hourly rates in integer pence and compute booking-block totals deterministically in the browser:
+    </p>
+    <ul>
+      <li><strong>Weekly block estimate:</strong> published regular/community hourly rate × hours per visit × number of weekly sessions (1, 4, 8 or 12).</li>
+      <li><strong>One-off daytime estimate:</strong> published one-off hourly rate × hours per visit + any operator-published compulsory cleaning or caretaker flat fee.</li>
+      <li><strong>Refundable deposits:</strong> never hidden inside an hourly figure — displayed as a separate callout where published by the operator.</li>
+      <li><strong>Missing tariffs:</strong> where an operator prices only by custom quote or fixed non-hourly package, we show <em>Ask for a quote</em> rather than fabricating an hourly figure.</li>
+    </ul>
+
+    <h2>2. Room-level accessibility standard</h2>
+    <p>
+      Saying a building is "accessible" is not enough when a hall is upstairs without a lift or its accessible toilet is in a different wing. Open Hall UK only enables the <strong>Room &amp; toilet access listed</strong> filter badge when an operator's published information documents both:
+    </p>
+    <ul>
+      <li>Step-free, ramped or lift-served access into the specific hired room; and</li>
+      <li>A wheelchair-accessible toilet available to room hirers.</li>
+    </ul>
+    <p>
+      Where either item is absent or explicitly restricted (for example, Horfield Parish Church Hall noting non-wheelchair-accessible toilets, or Craigmillar Now noting limited kitchen and mezzanine access), we state the limitation plainly. Always confirm exact doorway widths, parking bays and internal routes directly with the venue.
+    </p>
+
+    <h2>3. Food Standards Agency (FSA) open-data join via P06</h2>
+    <p>
+      Many community halls, church centres and village halls operate registered kitchens or community cafes inspected by local authority environmental health officers. Open Hall UK joins venues by verified establishment ID (`fhrs_id`) against the official Food Standards Agency open dataset ingested by our UK Public Data Engine (P06):
+    </p>
+    <ul>
+      <li><strong>Engine source:</strong> {p06Meta.sourceEngine}</li>
+      <li><strong>Last P06 sync:</strong> {p06Meta.syncedAtUtc} ({p06Meta.matchedCount} verified venue matches across our {cities.length} launch cities)</li>
+      <li><strong>England, Wales &amp; Northern Ireland:</strong> Food Hygiene Rating Scheme (FHRS) 0–5 scores.</li>
+      <li><strong>Scotland (Edinburgh):</strong> Food Hygiene Information Scheme (FHIS) Pass / Improvement Required outcomes.</li>
+      <li><strong>Attribution:</strong> {p06Meta.attribution}</li>
+    </ul>
+    <p>
+      Every matched venue page displays the exact registered business name, official rating, inspection date, P06 record hash and a direct link to verify the live listing on <code>ratings.food.gov.uk</code>.
+    </p>
+
+    <h2>4. Monetisation &amp; editorial independence</h2>
+    <p>
+      Open Hall UK is free for organisers and free for basic venue listings. Optional featured placements (£15/month) are clearly labelled <strong>Sponsored</strong> and never influence calculated hire totals, accessibility badges or FSA ratings. We do not sell user enquiry data or take booking commissions.
+    </p>
+    <p style="margin-top: 1.5rem;">
+      <a class="button" href={withBase('/list-your-hall/', base)}>Submit or correct a listing →</a>
+    </p>
+  </article>
+</Layout>

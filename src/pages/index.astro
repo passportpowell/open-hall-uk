@@ -1,0 +1,288 @@
+---
+import Layout from '../layouts/Layout.astro';
+import RoomCard from '../components/RoomCard.astro';
+import { rooms, cities, checkedOn, p06Meta, getCityStats } from '../lib/directory.mjs';
+import { money } from '../lib/pricing.mjs';
+import { withBase, websiteSchema } from '../lib/seo.mjs';
+
+const base = import.meta.env.BASE_URL;
+const site = Astro.site?.toString() || 'https://passportpowell.github.io';
+const ukStats = getCityStats(null);
+const cityCards = cities.map(c => ({ ...c, stats: getCityStats(c.slug) }));
+
+const description = `Compare ${ukStats.roomCount} UK community halls across London, Bristol, Manchester, Birmingham and Edinburgh by real booking-block cost, room-level accessibility and official FSA kitchen hygiene ratings.`;
+const schemas = [
+  websiteSchema(site, base),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'UK community hall hire directory cities',
+    itemListElement: cities.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: `${c.name} community halls`,
+      url: `${site.replace(/\/+$/, '')}${withBase(`/${c.slug}/`, base)}`
+    }))
+  }
+];
+---
+<Layout
+  title="Open Hall UK | Compare UK Community Hall Hire Costs"
+  description={description}
+  path="/"
+  schemas={schemas}
+  activeNav="home"
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <p class="place">United Kingdom · {cities.length} cities · Independent venue comparison</p>
+      <h1 id="hero-title">Find a community hall with real totals<span>.</span></h1>
+      <p class="lede">
+        Compare booking-block costs, compulsory deposits, documented room-level accessibility and official Food Standards Agency kitchen ratings across UK community and church halls — before you enquire.
+      </p>
+      <div class="hero-actions">
+        <a class="button" href="#compare">Compare all {ukStats.roomCount} rooms <span aria-hidden="true">↓</span></a>
+        <a class="button-secondary" href="#cities">Browse by UK city</a>
+      </div>
+    </div>
+
+    <aside class="receipt" aria-label="Example 12-week booking estimate">
+      <p class="receipt-label">Example weekly block comparison</p>
+      <h2>Main Hall, St Werburghs</h2>
+      <p class="receipt-sub">Bristol (BS2 9TJ) · 12 weekly community sessions</p>
+      <dl>
+        <div><dt>Members Tier 1 rate</dt><dd>£24 / hour</dd></div>
+        <div><dt>Time per session</dt><dd>2 hours × 12 weeks</dd></div>
+        <div><dt>Room &amp; toilet access</dt><dd>Documented step-free</dd></div>
+        <div class="receipt-total"><dt>Estimated block hire</dt><dd>£576</dd></div>
+      </dl>
+      <a href={withBase('/venues/bristol-st-werburghs-main/', base)}>Inspect full breakdown &amp; terms <span aria-hidden="true">→</span></a>
+    </aside>
+  </section>
+
+  <section class="stats-bar" aria-label="UK directory coverage summary">
+    <div class="stat-cell">
+      <span class="stat-label">Verified UK rooms</span>
+      <span class="stat-value">{ukStats.roomCount}</span>
+      <span class="stat-sub">Across {ukStats.venueCount} direct operators in {cities.length} cities</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-label">Published hourly range</span>
+      <span class="stat-value">{money(ukStats.minHourly)}–{money(ukStats.maxHourly)}</span>
+      <span class="stat-sub">UK median regular rate {money(ukStats.medianWeekly)}/hr</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-label">Access documented</span>
+      <span class="stat-value">{ukStats.documentedAccessCount} rooms</span>
+      <span class="stat-sub">Both room route &amp; accessible toilet published</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-label">FSA kitchen verified</span>
+      <span class="stat-value">{p06Meta.matchedCount} venues</span>
+      <span class="stat-sub">Joined live from Food Standards Agency open data</span>
+    </div>
+  </section>
+
+  <section id="cities" class="band" aria-labelledby="cities-heading">
+    <div class="band-head">
+      <div>
+        <h2 id="cities-heading">Choose a UK city</h2>
+        <p class="band-sub">Dedicated local pricing benchmarks, area filters and FSA kitchen hygiene matches for five major UK markets.</p>
+      </div>
+    </div>
+    <div class="city-grid">
+      {cityCards.map(c => (
+        <a class="city-card" href={withBase(`/${c.slug}/`, base)}>
+          <span class="city-region">{c.region}</span>
+          <h3>{c.name}</h3>
+          <div class="city-metrics">
+            <span><strong>{c.stats.roomCount}</strong> rooms ({c.stats.venueCount} venues)</span>
+            <span>From <strong>{money(c.stats.minHourly)}/hr</strong></span>
+            <span><strong>{c.stats.fsaMatchedCount}</strong> FSA kitchen matches</span>
+          </div>
+          <span class="city-cta">Compare {c.name} halls →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section id="compare" class="band" aria-labelledby="compare-heading">
+    <div class="band-head">
+      <div>
+        <h2 id="compare-heading">Compare UK community rooms</h2>
+        <p class="band-sub">Switch between recurring weekly blocks and one-off daytime bookings. Compulsory cleaning fees and refundable deposits are shown clearly.</p>
+      </div>
+    </div>
+
+    <form id="filters" hidden>
+      <label>
+        UK City
+        <select name="city">
+          <option value="">All {cities.length} UK cities</option>
+          {cities.map(c => <option value={c.slug}>{c.name}</option>)}
+        </select>
+      </label>
+      <label>
+        Hire type
+        <select name="scenario">
+          <option value="weekly">Weekly block</option>
+          <option value="oneOff">One-off daytime</option>
+        </select>
+      </label>
+      <label>
+        Hours per visit
+        <select name="hours">
+          <option value="1">1</option>
+          <option value="2" selected>2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+      </label>
+      <label id="session-field">
+        Weekly sessions
+        <select name="sessions">
+          <option value="1">1</option>
+          <option value="4">4</option>
+          <option value="8">8</option>
+          <option value="12" selected>12</option>
+        </select>
+      </label>
+      <label>
+        Sort by
+        <select name="sort">
+          <option value="default">City &amp; relevance</option>
+          <option value="price-asc">Lowest estimated total</option>
+          <option value="seats-desc">Largest seated capacity</option>
+        </select>
+      </label>
+      <div class="filter-checks">
+        <div class="check-group">
+          <label class="check"><input type="checkbox" name="access"> Room access &amp; accessible toilet listed</label>
+          <label class="check"><input type="checkbox" name="fsa"> Verified FSA kitchen rating only</label>
+        </div>
+        <button class="btn-reset" type="reset">Reset filters</button>
+      </div>
+    </form>
+
+    <p id="result-status" role="status">{rooms.length} rooms across {cities.length} UK cities · Weekly hire, 2 hours × 12 sessions</p>
+    <p id="empty" hidden>No rooms match all selected filters. Try clearing the access or FSA kitchen filter, or choosing another city.</p>
+
+    <div class="grid" id="room-grid">
+      {rooms.map(room => <RoomCard room={room} showCity={true} />)}
+    </div>
+  </section>
+
+  <section class="band method" aria-labelledby="method-heading">
+    <div>
+      <h2 id="method-heading">Built from direct operator tariffs &amp; official FSA data</h2>
+    </div>
+    <div>
+      <p>
+        Every room in Open Hall UK links directly to the venue operator's own published tariff or booking page, last reviewed <time datetime={checkedOn}>2 December 2026</time>. Unlike commission marketplaces, we calculate the full cost of a recurring weekly block or one-off hire upfront and separate refundable deposits from compulsory fees.
+      </p>
+      <p>
+        Where a community hall runs a registered kitchen or on-site cafe, we join its exact establishment record from the official Food Standards Agency dataset via our UK public-data pipeline (P06), showing the current FHRS score (England/Wales/NI) or FHIS Pass status (Scotland) and inspection date.
+      </p>
+      <div class="hero-actions" style="margin-top: 1.15rem;">
+        <a class="button-secondary" href={withBase('/methodology/', base)}>Read full methodology</a>
+        <a class="button" href={withBase('/list-your-hall/', base)}>List or claim your hall (free)</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { estimateDetail, money } from '../lib/pricing.mjs';
+
+    const form = document.querySelector<HTMLFormElement>('#filters')!;
+    const grid = document.querySelector<HTMLElement>('#room-grid')!;
+    const results = document.querySelector<HTMLElement>('#result-status')!;
+    const empty = document.querySelector<HTMLElement>('#empty')!;
+    const sessionField = document.querySelector<HTMLElement>('#session-field')!;
+
+    const cards = [...grid.querySelectorAll<HTMLElement>('[data-room]')].map((el, index) => ({
+      el,
+      index,
+      city: el.dataset.city || '',
+      access: el.dataset.access === 'true',
+      fsa: el.dataset.fsa === 'true',
+      weekly: el.dataset.weekly ? Number(el.dataset.weekly) : null,
+      oneOff: el.dataset.oneoff ? Number(el.dataset.oneoff) : null,
+      oneOffFee: el.dataset.fee ? Number(el.dataset.fee) : null,
+      oneOffDeposit: el.dataset.deposit ? Number(el.dataset.deposit) : null,
+      seats: (() => {
+        const cap = el.querySelector('.capacity')?.textContent || '';
+        const m = cap.match(/Up to (\d+)/);
+        return m ? Number(m[1]) : 0;
+      })()
+    }));
+
+    function update() {
+      const fields = new FormData(form);
+      const city = String(fields.get('city') || '');
+      const scenario = String(fields.get('scenario') || 'weekly');
+      const hours = Number(fields.get('hours') || 2);
+      const sessions = Number(fields.get('sessions') || 12);
+      const sort = String(fields.get('sort') || 'default');
+      const accessOnly = fields.has('access');
+      const fsaOnly = fields.has('fsa');
+
+      sessionField.hidden = scenario !== 'weekly';
+
+      const visible: Array<{ item: typeof cards[number]; total: number | null }> = [];
+      for (const item of cards) {
+        const shows = (!city || item.city === city)
+          && (!accessOnly || item.access)
+          && (!fsaOnly || item.fsa);
+        item.el.hidden = !shows;
+        if (!shows) continue;
+
+        const detail = estimateDetail(item, scenario, hours, sessions);
+        const priceEl = item.el.querySelector('[data-price]')!;
+        const labelEl = item.el.querySelector('[data-price-label]')!;
+        const feeEl = item.el.querySelector<HTMLElement>('[data-fee-note]');
+        const depEl = item.el.querySelector<HTMLElement>('[data-deposit-note]');
+
+        if (detail === null) {
+          priceEl.textContent = 'Ask for a quote';
+          labelEl.textContent = 'Check published hire terms';
+        } else {
+          priceEl.textContent = money(detail.total);
+          labelEl.textContent = scenario === 'weekly'
+            ? `Estimated room hire (${money(detail.hourly)}/hr)`
+            : (detail.fixedFee ? `Estimated hire incl. ${money(detail.fixedFee)} fee` : `Estimated room hire (${money(detail.hourly)}/hr)`);
+        }
+        if (feeEl) feeEl.hidden = !(scenario === 'oneOff' && detail !== null && detail.fixedFee > 0);
+        if (depEl) depEl.hidden = scenario !== 'oneOff';
+
+        visible.push({ item, total: detail ? detail.total : null });
+      }
+
+      if (sort === 'price-asc') {
+        visible.sort((a, b) => {
+          if (a.total === null && b.total === null) return a.item.index - b.item.index;
+          if (a.total === null) return 1;
+          if (b.total === null) return -1;
+          return a.total - b.total;
+        });
+      } else if (sort === 'seats-desc') {
+        visible.sort((a, b) => b.item.seats - a.item.seats || a.item.index - b.item.index);
+      } else {
+        visible.sort((a, b) => a.item.index - b.item.index);
+      }
+      for (const entry of visible) grid.appendChild(entry.item.el);
+
+      empty.hidden = visible.length !== 0;
+      const slot = hours + (hours === 1 ? ' hour' : ' hours');
+      const booking = scenario === 'weekly'
+        ? `${slot} × ${sessions} ${sessions === 1 ? 'session' : 'sessions'}`
+        : `${slot} one-off daytime hire`;
+      results.textContent = `${visible.length} ${visible.length === 1 ? 'room' : 'rooms'} · ${booking}`;
+    }
+
+    form.addEventListener('change', update);
+    form.addEventListener('reset', () => window.setTimeout(update, 0));
+    form.addEventListener('submit', e => e.preventDefault());
+    form.hidden = false;
+    update();
+  </script>
+</Layout>

@@ -1,0 +1,81 @@
+---
+import { estimateDetail, money } from '../lib/pricing.mjs';
+import { withBase } from '../lib/seo.mjs';
+
+interface Props {
+  room: any;
+  showCity?: boolean;
+}
+
+const { room, showCity = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const initial = estimateDetail(room, 'weekly', 2, 12);
+---
+<article
+  class="room"
+  id={room.id}
+  data-room={room.id}
+  data-city={room.city}
+  data-area={room.area}
+  data-access={room.hasDocumentedAccess ? 'true' : 'false'}
+  data-fsa={room.hasFsaMatch ? 'true' : 'false'}
+  data-weekly={room.weekly ?? ''}
+  data-oneoff={room.oneOff ?? ''}
+  data-fee={room.oneOffFee ?? ''}
+  data-deposit={room.oneOffDeposit ?? ''}
+>
+  <div class="room-meta-row">
+    <p class="area">{showCity ? `${room.cityName} · ${room.area}` : room.area}</p>
+    <span class="badge badge-postcode">{room.postcode}</span>
+  </div>
+
+  <div>
+    <h3><a href={withBase(`/venues/${room.id}/`, base)}>{room.room}</a></h3>
+    <p class="venue">{room.venue}</p>
+  </div>
+
+  <div class="badges">
+    {room.hasDocumentedAccess ? (
+      <span class="badge badge-good">Room &amp; toilet access listed</span>
+    ) : (
+      <span class="badge badge-neutral">Confirm access with venue</span>
+    )}
+    {room.fsaBadge && (
+      <span class={`badge badge-${room.fsaBadge.tone}`} title={room.fsaBadge.full}>
+        {room.fsaBadge.short}
+      </span>
+    )}
+  </div>
+
+  <div class="cost">
+    <strong data-price>{initial === null ? 'Ask for a quote' : money(initial.total)}</strong>
+    <span data-price-label>{initial === null ? 'Check published hire terms' : 'Estimated room hire (weekly)'}</span>
+  </div>
+
+  {room.oneOffFee && (
+    <p class="fee-note" data-fee-note hidden>Includes {money(room.oneOffFee)} operator cleaning/caretaker fee.</p>
+  )}
+  {room.oneOffDeposit && (
+    <p class="deposit-note" data-deposit-note hidden>Refundable deposit {money(room.oneOffDeposit)} paid separately.</p>
+  )}
+
+  <p class="rate">{room.rateNote}</p>
+  {room.seats !== null && <p class="capacity">Up to {room.seats} seated · confirm room layout</p>}
+
+  <details>
+    <summary>Access, kitchen &amp; hire terms</summary>
+    <p>{room.accessNote}</p>
+    <p>{room.terms}</p>
+    {room.fsa && (
+      <p>
+        <strong>FSA kitchen record:</strong> {room.fsa.businessName} — {room.fsa.ratingValue}
+        {room.fsa.ratingDate ? ` (inspected ${room.fsa.ratingDate})` : ''}.
+      </p>
+    )}
+  </details>
+
+  <div class="room-actions">
+    <a class="detail-link" href={withBase(`/venues/${room.id}/`, base)}>Full breakdown</a>
+    <a class="source" href={room.url} target="_blank" rel="noopener noreferrer">Venue website <span aria-hidden="true">↗</span></a>
+  </div>
+</article>

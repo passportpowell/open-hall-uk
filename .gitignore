@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.env*
+.openai/
+.agents/
+.assistant/
+.taste-skill/
+AGENTS.md
+ASSISTANT.md
+GEMINI.md
+SHARED_NOTES.md
+docs/

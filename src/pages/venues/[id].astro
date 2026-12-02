@@ -1,0 +1,255 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import RoomCard from '../../components/RoomCard.astro';
+import { rooms, getCityStats, getRelatedRooms, checkedOn } from '../../lib/directory.mjs';
+import { estimateDetail, money } from '../../lib/pricing.mjs';
+import { withBase, breadcrumbSchema, venueSchema, REPO_ISSUES_URL } from '../../lib/seo.mjs';
+
+export function getStaticPaths() {
+  return rooms.map(room => ({
+    params: { id: room.id },
+    props: { room }
+  }));
+}
+
+const { room } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const site = Astro.site?.toString() || 'https://passportpowell.github.io';
+const cityStats = getCityStats(room.city);
+const related = getRelatedRooms(room, 3);
+const defaultScenario = room.weekly != null ? 'weekly' : 'oneOff';
+const initial = estimateDetail(room, defaultScenario, 2, defaultScenario === 'weekly' ? 12 : 1);
+
+const updateTitle = encodeURIComponent(`Rate or access update: ${room.venue} — ${room.room} (${room.cityName})`);
+const updateBody = encodeURIComponent(
+  `Venue ID: ${room.id}\nVenue: ${room.venue}\nRoom: ${room.room}\nPostcode: ${room.postcode}\n\nWhat needs updating (rates, accessibility, deposits, or URL)?\n`
+);
+const updateIssueUrl = `${REPO_ISSUES_URL}?title=${updateTitle}&body=${updateBody}`;
+
+const rawTitle = `${room.venue} — ${room.room} | ${room.cityName}`;
+const title = rawTitle.length <= 60 ? rawTitle : `${room.venue} | ${room.cityName} Hall Hire`.slice(0, 60);
+const description = `Compare ${room.room} at ${room.venue} (${room.area}, ${room.postcode}): published hire rates, deposit disclosure, accessibility evidence${room.fsaBadge ? ` and ${room.fsaBadge.short} kitchen rating` : ''}.`;
+
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Open Hall UK', path: '/' },
+    { name: `${room.cityName} halls`, path: `/${room.city}/` },
+    { name: `${room.venue} — ${room.room}`, path: `/venues/${room.id}/` }
+  ], site, base),
+  venueSchema(room, site, base)
+];
+---
+<Layout title={title} description={description} path={`/venues/${room.id}/`} schemas={schemas} activeNav="cities">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href={withBase('/', base)}>Open Hall UK</a>
+    <span aria-hidden="true">/</span>
+    <a href={withBase(`/${room.city}/`, base)}>{room.cityName}</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{room.venue} — {room.room}</span>
+  </nav>
+
+  <section class="detail-layout">
+    <div>
+      <p class="place">{room.cityName} · {room.area} · {room.postcode}</p>
+      <h1 class="h1-sub">{room.room} at {room.venue}<span>.</span></h1>
+
+      <div class="badges" style="margin-block: 1rem 1.4rem;">
+        {room.hasDocumentedAccess ? (
+          <span class="badge badge-good">Room &amp; toilet access documented</span>
+        ) : (
+          <span class="badge badge-neutral">Confirm access route with operator</span>
+        )}
+        {room.fsaBadge && (
+          <span class={`badge badge-${room.fsaBadge.tone}`}>{room.fsaBadge.short}</span>
+        )}
+        {room.seats !== null && (
+          <span class="badge badge-neutral">Up to {room.seats} seated</span>
+        )}
+        <span class="badge badge-postcode">Checked {checkedOn}</span>
+      </div>
+
+      <div class="panel">
+        <h2>Published pricing &amp; conditions</h2>
+        <p>{room.rateNote}</p>
+        <p style="margin-top: .75rem; color: var(--muted);">{room.terms}</p>
+        {cityStats.medianWeekly && room.weekly != null && (
+          <p style="margin-top: .85rem; padding-top: .75rem; border-top: 1px solid var(--rule); font-size: .92rem;">
+            <strong>{room.cityName} benchmark:</strong> This room's regular hourly rate ({money(room.weekly)}/hr) compares against the {room.cityName} directory median of {money(cityStats.medianWeekly)}/hr.
+          </p>
+        )}
+      </div>
+
+      <div class="panel">
+        <h2>Room-level accessibility evidence</h2>
+        <ul class="check-list">
+          <li>
+            <span class={`check-mark ${room.roomAccess ? '' : 'unknown'}`}>{room.roomAccess ? '✓' : '?'}</span>
+            <div>
+              <strong>Route into the hired room:</strong>{' '}
+              {room.roomAccess ? 'Published step-free / lift or ramp route' : 'Not fully published — confirm step-free route with venue'}
+            </div>
+          </li>
+          <li>
+            <span class={`check-mark ${room.accessibleToilet ? '' : 'unknown'}`}>{room.accessibleToilet ? '✓' : '?'}</span>
+            <div>
+              <strong>Accessible toilet:</strong>{' '}
+              {room.accessibleToilet ? 'Accessible toilet documented by operator' : 'Not confirmed as wheelchair accessible — ask operator'}
+            </div>
+          </li>
+        </ul>
+        <p style="margin-top: .9rem; color: var(--muted);">{room.accessNote}</p>
+      </div>
+
+      {room.fsa ? (
+        <div class="fsa-card">
+          <h2>Official Food Standards Agency kitchen record</h2>
+          <div class="fsa-meta">
+            <div><strong>Registered establishment:</strong> {room.fsa.businessName}</div>
+            <div><strong>Official rating:</strong> {room.fsa.ratingValue} ({room.fsa.schemeType || 'FSA'})</div>
+            {room.fsa.ratingDate && <div><strong>Last inspection date:</strong> {room.fsa.ratingDate}</div>}
+            <div><strong>Postcode on register:</strong> {room.fsa.postcode}</div>
+          </div>
+          <a class="source" href={room.fsa.sourceUrl} target="_blank" rel="noopener noreferrer">
+            Verify live record on ratings.food.gov.uk <span aria-hidden="true">↗</span>
+          </a>
+          <p class="fsa-provenance">
+            Joined via P06 UK Public Data Engine ({room.fsa.recordId}) · Synced {room.fsa.fetchedAtUtc} · SHA-256 {room.fsa.contentHash.slice(0, 12)}
+          </p>
+        </div>
+      ) : (
+        <div class="panel">
+          <h2>Food hygiene register status</h2>
+          <p style="color: var(--muted);">
+            No matching food-business registration was linked for this postcode in our current Food Standards Agency open-data snapshot. Many dry-hire church and community rooms do not operate a separate registered cafe; confirm kitchen use and self-catering rules directly with the venue.
+          </p>
+        </div>
+      )}
+    </div>
+
+    <aside class="receipt" aria-label="Single room cost calculator">
+      <p class="receipt-label">Interactive booking estimator</p>
+      <h2>Estimate your hire cost</h2>
+      <p class="receipt-sub">{room.venue} · {room.room}</p>
+
+      <form
+        id="room-calc"
+        style="display: grid; gap: .75rem; margin-top: 1rem;"
+        data-weekly={room.weekly ?? ''}
+        data-oneoff={room.oneOff ?? ''}
+        data-fee={room.oneOffFee ?? ''}
+        data-deposit={room.oneOffDeposit ?? ''}
+      >
+        <label>
+          Hire type
+          <select name="scenario">
+            <option value="weekly" selected={defaultScenario === 'weekly'}>Weekly recurring block</option>
+            <option value="oneOff" selected={defaultScenario === 'oneOff'}>One-off daytime hire</option>
+          </select>
+        </label>
+        <label>
+          Hours per visit
+          <select name="hours">
+            <option value="1">1 hour</option>
+            <option value="2" selected>2 hours</option>
+            <option value="3">3 hours</option>
+            <option value="4">4 hours</option>
+          </select>
+        </label>
+        <label id="calc-sessions-wrap" hidden={defaultScenario !== 'weekly'}>
+          Weekly sessions
+          <select name="sessions">
+            <option value="1">1 session</option>
+            <option value="4">4 sessions</option>
+            <option value="8">8 sessions</option>
+            <option value="12" selected>12 sessions</option>
+          </select>
+        </label>
+      </form>
+
+      <dl>
+        <div><dt>Published hourly rate</dt><dd id="calc-hourly">{initial ? `${money(initial.hourly)} / hour` : 'Quote on enquiry'}</dd></div>
+        <div><dt>Room hire subtotal</dt><dd id="calc-subtotal">{initial ? money(initial.roomHire) : '—'}</dd></div>
+        <div id="calc-fee-row" hidden={!initial?.fixedFee}><dt>Compulsory flat fee</dt><dd id="calc-fee">{initial?.fixedFee ? money(initial.fixedFee) : '£0'}</dd></div>
+        <div class="receipt-total"><dt>Estimated hire total</dt><dd id="calc-total">{initial ? money(initial.total) : 'Ask for a quote'}</dd></div>
+      </dl>
+
+      <p class="deposit-note" id="calc-deposit-note" hidden={!(defaultScenario === 'oneOff' && room.oneOffDeposit)}>
+        Refundable deposit {room.oneOffDeposit ? money(room.oneOffDeposit) : ''} paid separately to the venue.
+      </p>
+
+      <div style="display: grid; gap: .6rem; margin-top: 1.15rem;">
+        <a class="button" href={room.url} target="_blank" rel="noopener noreferrer">
+          Enquire directly with venue <span aria-hidden="true">↗</span>
+        </a>
+        <a class="button-secondary" href={updateIssueUrl} target="_blank" rel="noopener noreferrer">
+          Report a rate or access update
+        </a>
+        <a class="button-secondary" href={withBase('/list-your-hall/', base)}>
+          Venue manager? Claim or feature this hall
+        </a>
+      </div>
+    </aside>
+  </section>
+
+  {related.length > 0 && (
+    <section class="band" aria-labelledby="related-heading">
+      <div class="band-head">
+        <div>
+          <h2 id="related-heading">More community rooms in {room.cityName}</h2>
+        </div>
+        <a class="detail-link" href={withBase(`/${room.city}/`, base)}>View all {room.cityName} rooms →</a>
+      </div>
+      <div class="grid">
+        {related.map(r => <RoomCard room={r} showCity={false} />)}
+      </div>
+    </section>
+  )}
+
+  <script>
+    import { estimateDetail, money } from '../../lib/pricing.mjs';
+
+    const calc = document.querySelector<HTMLFormElement>('#room-calc');
+    if (calc) {
+      const roomData = {
+        weekly: calc.dataset.weekly ? Number(calc.dataset.weekly) : null,
+        oneOff: calc.dataset.oneoff ? Number(calc.dataset.oneoff) : null,
+        oneOffFee: calc.dataset.fee ? Number(calc.dataset.fee) : null,
+        oneOffDeposit: calc.dataset.deposit ? Number(calc.dataset.deposit) : null
+      };
+      const sessWrap = document.querySelector<HTMLElement>('#calc-sessions-wrap')!;
+      const hourlyEl = document.querySelector<HTMLElement>('#calc-hourly')!;
+      const subEl = document.querySelector<HTMLElement>('#calc-subtotal')!;
+      const feeRow = document.querySelector<HTMLElement>('#calc-fee-row')!;
+      const feeEl = document.querySelector<HTMLElement>('#calc-fee')!;
+      const totalEl = document.querySelector<HTMLElement>('#calc-total')!;
+      const depEl = document.querySelector<HTMLElement>('#calc-deposit-note')!;
+
+      function recalc() {
+        const fd = new FormData(calc!);
+        const scenario = String(fd.get('scenario') || 'weekly');
+        const hours = Number(fd.get('hours') || 2);
+        const sessions = Number(fd.get('sessions') || 12);
+        sessWrap.hidden = scenario !== 'weekly';
+
+        const detail = estimateDetail(roomData, scenario, hours, sessions);
+        if (!detail) {
+          hourlyEl.textContent = 'Quote on enquiry';
+          subEl.textContent = '—';
+          feeRow.hidden = true;
+          totalEl.textContent = 'Ask for a quote';
+        } else {
+          hourlyEl.textContent = `${money(detail.hourly)} / hour`;
+          subEl.textContent = money(detail.roomHire);
+          feeRow.hidden = !detail.fixedFee;
+          feeEl.textContent = money(detail.fixedFee);
+          totalEl.textContent = money(detail.total);
+        }
+        depEl.hidden = !(scenario === 'oneOff' && roomData.oneOffDeposit);
+      }
+
+      calc.addEventListener('change', recalc);
+      calc.addEventListener('submit', e => e.preventDefault());
+      recalc();
+    }
+  </script>
+</Layout>

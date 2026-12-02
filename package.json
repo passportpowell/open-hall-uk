@@ -1,0 +1,16 @@
+{
+  "name": "open-hall-uk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ./node_modules/astro/bin/astro.mjs dev",
+    "build": "node ./node_modules/astro/bin/astro.mjs build",
+    "preview": "node ./node_modules/astro/bin/astro.mjs preview",
+    "test": "node --test",
+    "sync:p06": "python scripts/sync-p06-fsa.py"
+  },
+  "dependencies": {
+    "astro": "^6.0.0"
+  }
+}
