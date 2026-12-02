@@ -113,5 +113,120 @@
         "a": "Most Edinburgh operators, including St Columba's by the Castle and Edinburgh Pentlands Parish Church, require setup and cleanup time to be included inside your paid hire hours."
       }
     ]
+  },
+  {
+    "slug": "leeds",
+    "name": "Leeds",
+    "region": "West Yorkshire",
+    "nation": "England",
+    "postcodeAreas": ["LS"],
+    "summary": "Compare Leeds community centres, village halls and arts hubs by published hourly tariffs, documented step-free room access and official FSA kitchen ratings.",
+    "marketNote": "Leeds combines third-sector inner-city hubs like Woodhouse Community Centre and HEART Headingley with outer village halls such as Bramham Village Hall publishing transparent hourly rates from £12/hour.",
+    "faq": [
+      {
+        "q": "How much does a community hall cost to hire in Leeds?",
+        "a": "Verified Leeds rooms in this directory start at £12–£13/hour for smaller community meeting rooms and run from £18 to £36/hour for main halls."
+      },
+      {
+        "q": "Which Leeds community halls publish a verified FSA kitchen rating?",
+        "a": "Venues including Woodhouse Community Centre (Oblong/Seva Lunch Club), Bramham Village Hall, Alwoodley Community Centre and Swinnow Community Centre have matched Food Standards Agency records linked directly on their pages."
+      },
+      {
+        "q": "Are Leeds council-managed halls included alongside independent venues?",
+        "a": "Yes. Open Hall links both independent charity-run centres and Leeds City Council's official venue hire portal so groups can compare full booking costs side by side."
+      }
+    ]
+  },
+  {
+    "slug": "glasgow",
+    "name": "Glasgow",
+    "region": "Scotland",
+    "nation": "Scotland",
+    "postcodeAreas": ["G"],
+    "summary": "Compare Glasgow community hubs, church halls and third-sector meeting spaces by regular vs one-off pricing, room access and Scotland FHIS kitchen ratings.",
+    "marketNote": "Glasgow's community spaces range from £15/hour parish and charity rooms to landmark accessible hubs like The Pyramid at Anderston, with Scotland FHIS Pass hygiene checks joined live from P06.",
+    "faq": [
+      {
+        "q": "What are typical hourly hall hire rates in Glasgow?",
+        "a": "Verified Glasgow rooms in Open Hall range from £15–£18/hour for church halls and third-sector meeting rooms up to £32–£47/hour for large modern community hub spaces."
+      },
+      {
+        "q": "Do Glasgow halls charge VAT on top of published hourly rates?",
+        "a": "Some VAT-registered community venues (such as The Pyramid at Anderston) publish rates excluding VAT, while smaller church halls are typically exempt. Open Hall notes VAT status wherever published."
+      },
+      {
+        "q": "How do Glasgow food hygiene checks work?",
+        "a": "Scottish venues are inspected under the Food Hygiene Information Scheme (FHIS), displaying Pass or Improvement Required alongside the official inspection date and ratings.food.gov.uk link."
+      }
+    ]
+  },
+  {
+    "slug": "newcastle",
+    "name": "Newcastle",
+    "region": "Tyne and Wear",
+    "nation": "England",
+    "postcodeAreas": ["NE"],
+    "summary": "Compare Newcastle upon Tyne church halls, neighbourhood centres and village halls by hourly hire cost, charity concessions, accessibility and FSA kitchen data.",
+    "marketNote": "Newcastle parish and community halls in Jesmond, Heaton, Gosforth and Killingworth publish transparent hourly rates from £12 to £35/hour, often with lower charity rates and kitchen add-ons.",
+    "faq": [
+      {
+        "q": "How much does community hall hire cost in Newcastle?",
+        "a": "Published rates in Newcastle start at £12/hour for community and charity groups (such as Killingworth Parish Community Hall) and reach £30–£35/hour for larger Jesmond and Gosforth halls."
+      },
+      {
+        "q": "Are kitchen charges separate at Newcastle church halls?",
+        "a": "Several operators charge a modest flat kitchen fee (for example, Jesmond URC lists a £20 single kitchen charge alongside its £35/hour hall rate). Open Hall displays known fees separately."
+      },
+      {
+        "q": "Can I filter for step-free access and accessible toilets in Newcastle?",
+        "a": "Yes. Use the documented access checkbox to narrow Newcastle listings to venues that explicitly publish both step-free room access and an accessible toilet."
+      }
+    ]
+  },
+  {
+    "slug": "sheffield",
+    "name": "Sheffield",
+    "region": "South Yorkshire",
+    "nation": "England",
+    "postcodeAreas": ["S"],
+    "summary": "Compare Sheffield community centres and church halls across Crookes, Broomhill, Dore, Greenhill and Chapeltown with real hourly tariffs and FSA kitchen ratings.",
+    "marketNote": "Sheffield has unusually transparent parish and Methodist community halls publishing room-by-room rates from £10 to £36/hour, with dedicated lifts, accessible toilets and lunch-club FSA 5/5 kitchens.",
+    "faq": [
+      {
+        "q": "What is the average hourly cost of hall hire in Sheffield?",
+        "a": "Published Sheffield community room rates in Open Hall run from £10/hour for smaller back rooms to £17.50–£36/hour for full main halls with kitchen access."
+      },
+      {
+        "q": "Do Sheffield church halls require a minimum booking block?",
+        "a": "Some venues, such as Wesley Hall in Crookes, price one-off ad-hoc bookings as an initial 3-hour block before switching to an hourly rate, while regular community bookings get lower hourly tariffs."
+      },
+      {
+        "q": "Which Sheffield halls have verified kitchen hygiene ratings?",
+        "a": "Matched venues such as Wesley Hall (Crookes) show their official Food Standards Agency FHRS rating and inspection date directly from our P06 public-data sync."
+      }
+    ]
+  },
+  {
+    "slug": "cardiff",
+    "name": "Cardiff",
+    "region": "South Wales",
+    "nation": "Wales",
+    "postcodeAreas": ["CF"],
+    "summary": "Compare Cardiff community hubs, memorial halls and church halls by charity vs private hourly rates, step-free access and mandatory Welsh FSA kitchen ratings.",
+    "marketNote": "Wales legally mandates display of Food Hygiene Rating Scheme (FHRS) scores for food businesses. Cardiff venues span £8.50–£12/hour community and charity slots through to £40/hour central warehouse spaces.",
+    "faq": [
+      {
+        "q": "How much does hall hire cost in Cardiff?",
+        "a": "Verified Cardiff spaces start around £8.50–£12/hour for memorial halls, community council rooms and registered charity rates at Cardiff Hubs, rising to £20–£40/hour for standard private or large warehouse hire."
+      },
+      {
+        "q": "Do Cardiff Hubs offer charity discounts?",
+        "a": "Yes. Cardiff Hubs & Libraries publish discounted rates around £12/hour for registered charities compared with £26/hour for private or commercial room bookings."
+      },
+      {
+        "q": "Are kitchen charges separate at Cardiff halls?",
+        "a": "Some community council venues such as Old Church Rooms in Radyr charge a small separate hourly kitchen add-on (~£2.25/hour). Always check whether VAT applies to your booking."
+      }
+    ]
   }
 ]

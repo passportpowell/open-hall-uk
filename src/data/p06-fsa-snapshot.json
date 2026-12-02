@@ -1,8 +1,8 @@
 {
-  "syncedAtUtc": "2026-12-02T01:59:33Z",
+  "syncedAtUtc": "2026-12-02T12:03:32Z",
   "sourceEngine": "P06 UK Public Data Engine (v1.0.0 food_establishment)",
   "attribution": "Contains public sector information licensed under the Open Government Licence v3.0 from the Food Standards Agency.",
-  "matchedCount": 22,
+  "matchedCount": 32,
   "records": {
     "1079201": {
       "recordId": "food_standards_agency:1079201",
@@ -32,6 +32,34 @@
       "fetchedAtUtc": "2026-12-02T01:22:35Z",
       "contentHash": "4569b82f5d2103327e4faf80165b35050373d0f469b2147fa7ac5b2583f368f4"
     },
+    "1204978": {
+      "recordId": "food_standards_agency:1204978",
+      "fhrsId": "1204978",
+      "businessName": "Butetown Community Centre",
+      "businessType": "Restaurant/Cafe/Canteen",
+      "postcode": "CF10 5JA",
+      "schemeType": "FHRS",
+      "ratingValue": "5",
+      "ratingDate": "2026-07-09",
+      "newRatingPending": false,
+      "sourceUrl": "https://ratings.food.gov.uk/business/1204978",
+      "fetchedAtUtc": "2026-12-02T01:22:41Z",
+      "contentHash": "59c4decc7ac8e0b54ea71d4ede73dbfdd0ed5e573c99261c5aede83081337e88"
+    },
+    "1402510": {
+      "recordId": "food_standards_agency:1402510",
+      "fhrsId": "1402510",
+      "businessName": "Mynachdy Community Centre",
+      "businessType": "Restaurant/Cafe/Canteen",
+      "postcode": "CF14 3HP",
+      "schemeType": "FHRS",
+      "ratingValue": "4",
+      "ratingDate": "2026-08-07",
+      "newRatingPending": false,
+      "sourceUrl": "https://ratings.food.gov.uk/business/1402510",
+      "fetchedAtUtc": "2026-12-02T01:22:41Z",
+      "contentHash": "00efc9e1c3ea407d78011fea784defb04af2461d217eae83f4b01cc56ecfb9a8"
+    },
     "1412328": {
       "recordId": "food_standards_agency:1412328",
       "fhrsId": "1412328",
@@ -59,6 +87,20 @@
       "sourceUrl": "https://ratings.food.gov.uk/business/148962",
       "fetchedAtUtc": "2026-12-02T01:23:01Z",
       "contentHash": "f520f5ca6df8991bd705806d18e47620cfe32500c1ab4b78af94a7ee995cbe0f"
+    },
+    "1498960": {
+      "recordId": "food_standards_agency:1498960",
+      "fhrsId": "1498960",
+      "businessName": "Oblong/Seva Lunch Club",
+      "businessType": "Restaurant/Cafe/Canteen",
+      "postcode": "LS6 2NY",
+      "schemeType": "FHRS",
+      "ratingValue": "5",
+      "ratingDate": "2025-09-17",
+      "newRatingPending": false,
+      "sourceUrl": "https://ratings.food.gov.uk/business/1498960",
+      "fetchedAtUtc": "2026-12-02T01:23:24Z",
+      "contentHash": "ce0bd7ab8504860f6fc6363ecdffa3146c9501f96b1fe636b23f6ffd45f5d580"
     },
     "1520511": {
       "recordId": "food_standards_agency:1520511",
@@ -88,6 +130,20 @@
       "fetchedAtUtc": "2026-12-02T01:23:01Z",
       "contentHash": "f533aec4338a90e068fc661804a21827155e00809a78a5c4825a0ab280d5311f"
     },
+    "1548552": {
+      "recordId": "food_standards_agency:1548552",
+      "fhrsId": "1548552",
+      "businessName": "Bramham Village Hall",
+      "businessType": "Restaurant/Cafe/Canteen",
+      "postcode": "LS23 6QF",
+      "schemeType": "FHRS",
+      "ratingValue": "5",
+      "ratingDate": "2026-03-09",
+      "newRatingPending": false,
+      "sourceUrl": "https://ratings.food.gov.uk/business/1548552",
+      "fetchedAtUtc": "2026-12-02T01:23:24Z",
+      "contentHash": "e4d366455bdb14b1d417a4126b8d2da570eabfef7e126d1d21ca0bb244344fcb"
+    },
     "1623368": {
       "recordId": "food_standards_agency:1623368",
       "fhrsId": "1623368",
@@ -101,6 +157,20 @@
       "sourceUrl": "https://ratings.food.gov.uk/business/1623368",
       "fetchedAtUtc": "2026-12-02T01:22:56Z",
       "contentHash": "97309081769d850717454247db13e97c59916608e18a8f005f29f3f220b383bd"
+    },
+    "1637090": {
+      "recordId": "food_standards_agency:1637090",
+      "fhrsId": "1637090",
+      "businessName": "Hub On The Hill",
+      "businessType": "Restaurant/Cafe/Canteen",
+      "postcode": "G21 2LG",
+      "schemeType": "FHIS",
+      "ratingValue": "Pass",
+      "ratingDate": "2023-07-11",
+      "newRatingPending": false,
+      "sourceUrl": "https://ratings.food.gov.uk/business/1637090",
+      "fetchedAtUtc": "2026-12-02T01:23:08Z",
+      "contentHash": "cfe7e53964c0cd61c61a22a95f365acaf95f5094f12ac195b07d037a4eba79eb"
     },
     "1661545": {
       "recordId": "food_standards_agency:1661545",
@@ -214,6 +284,20 @@
       "fetchedAtUtc": "2026-12-02T01:23:29Z",
       "contentHash": "2b5a61c9af71dec47cab6de5837305de8fbefda371c694e5a7dd313b0995a7bc"
     },
+    "1857352": {
+      "recordId": "food_standards_agency:1857352",
+      "fhrsId": "1857352",
+      "businessName": "Swinnow Community Centre",
+      "businessType": "Restaurant/Cafe/Canteen",
+      "postcode": "LS13 4RF",
+      "schemeType": "FHRS",
+      "ratingValue": "5",
+      "ratingDate": "2026-02-19",
+      "newRatingPending": false,
+      "sourceUrl": "https://ratings.food.gov.uk/business/1857352",
+      "fetchedAtUtc": "2026-12-02T01:23:24Z",
+      "contentHash": "65e3f4815143f8729d62cefc27d753c38c39664e0977c19297e655ede53b55d5"
+    },
     "1975772": {
       "recordId": "food_standards_agency:1975772",
       "fhrsId": "1975772",
@@ -256,6 +340,34 @@
       "fetchedAtUtc": "2026-12-02T01:22:35Z",
       "contentHash": "0c93375dd7d02833ab829feef788d0bc1ebc5c77755abb6cb6fa8668f9c864c4"
     },
+    "433011": {
+      "recordId": "food_standards_agency:433011",
+      "fhrsId": "433011",
+      "businessName": "Heart Of Scotstoun Community Centre Cafe",
+      "businessType": "Takeaway/sandwich shop",
+      "postcode": "G14 0BL",
+      "schemeType": "FHIS",
+      "ratingValue": "Pass",
+      "ratingDate": "2019-06-18",
+      "newRatingPending": false,
+      "sourceUrl": "https://ratings.food.gov.uk/business/433011",
+      "fetchedAtUtc": "2026-12-02T01:23:08Z",
+      "contentHash": "c0a6d7050f6d122572c425733fc9d02ff5d057742fbfca745d179b92becb3df7"
+    },
+    "437367": {
+      "recordId": "food_standards_agency:437367",
+      "fhrsId": "437367",
+      "businessName": "Wesley Hall Lunch Club",
+      "businessType": "Other catering premises",
+      "postcode": "S10 1UD",
+      "schemeType": "FHRS",
+      "ratingValue": "5",
+      "ratingDate": "2026-03-12",
+      "newRatingPending": false,
+      "sourceUrl": "https://ratings.food.gov.uk/business/437367",
+      "fetchedAtUtc": "2026-12-02T01:23:58Z",
+      "contentHash": "81b623c6724d7c4281a89a7c2574a46525cee4144c13b9ac914db17532d5f90c"
+    },
     "44398": {
       "recordId": "food_standards_agency:44398",
       "fhrsId": "44398",
@@ -269,6 +381,34 @@
       "sourceUrl": "https://ratings.food.gov.uk/business/44398",
       "fetchedAtUtc": "2026-12-02T01:23:01Z",
       "contentHash": "7958804153575777e8c2e4a38c2642fd739a4096e0814c3be7bd3759d91c0679"
+    },
+    "467116": {
+      "recordId": "food_standards_agency:467116",
+      "fhrsId": "467116",
+      "businessName": "Alwoodley Community Centre",
+      "businessType": "Pub/bar/nightclub",
+      "postcode": "LS17 7NZ",
+      "schemeType": "FHRS",
+      "ratingValue": "4",
+      "ratingDate": "2004-03-25",
+      "newRatingPending": false,
+      "sourceUrl": "https://ratings.food.gov.uk/business/467116",
+      "fetchedAtUtc": "2026-12-02T01:23:24Z",
+      "contentHash": "fe6468e00a482a5904e5a75a27f5131e865d40a7fe369d60c74c5d6a6eddb464"
+    },
+    "53583": {
+      "recordId": "food_standards_agency:53583",
+      "fhrsId": "53583",
+      "businessName": "The Pyramid At Anderston",
+      "businessType": "Other catering premises",
+      "postcode": "G3 8DS",
+      "schemeType": "FHIS",
+      "ratingValue": "Pass",
+      "ratingDate": "2020-02-12",
+      "newRatingPending": false,
+      "sourceUrl": "https://ratings.food.gov.uk/business/53583",
+      "fetchedAtUtc": "2026-12-02T01:23:08Z",
+      "contentHash": "136627699b269d7c1c799ac47aed35f88e461f2997df3f6885c7c888320ad7b1"
     },
     "599962": {
       "recordId": "food_standards_agency:599962",

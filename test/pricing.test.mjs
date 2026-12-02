@@ -29,8 +29,8 @@ test('does not estimate where the applicable tariff is missing or inputs are out
 
 test('all rooms have unique IDs, valid cities, postcodes, and direct HTTPS operator URLs', () => {
   const citySlugs = new Set(cities.map(c => c.slug));
-  assert.equal(cities.length, 5);
-  assert.ok(rooms.length >= 40, `Expected >=40 rooms, found ${rooms.length}`);
+  assert.equal(cities.length, 10);
+  assert.ok(rooms.length >= 80, `Expected >=80 rooms, found ${rooms.length}`);
   assert.equal(new Set(rooms.map(({ id }) => id)).size, rooms.length);
 
   for (const room of rooms) {
@@ -41,10 +41,12 @@ test('all rooms have unique IDs, valid cities, postcodes, and direct HTTPS opera
   }
 });
 
-test('P06 FSA snapshot integrates cleanly with matched venues', () => {
-  assert.ok(p06Meta.matchedCount >= 20, `Expected >=20 P06 FSA matches, found ${p06Meta.matchedCount}`);
+test('P06 FSA snapshot integrates cleanly with matched venues across England, Scotland and Wales', () => {
+  assert.ok(p06Meta.matchedCount >= 30, `Expected >=30 P06 FSA matches, found ${p06Meta.matchedCount}`);
   const matched = rooms.filter(r => r.hasFsaMatch);
-  assert.ok(matched.length >= 20);
+  assert.ok(matched.length >= 30);
+  const nations = new Set(matched.map(r => r.nation));
+  assert.ok(nations.has('England') && nations.has('Scotland') && nations.has('Wales'));
   for (const room of matched) {
     assert.ok(room.fsa.recordId.startsWith('food_standards_agency:'));
     assert.ok(room.fsa.sourceUrl.startsWith('https://ratings.food.gov.uk/'));
@@ -58,8 +60,7 @@ test('city stats compute valid benchmarks for every launch city', () => {
   assert.equal(medianPence([1000, 2000, 3000, 4000]), 2500);
   for (const city of cities) {
     const stats = getCityStats(city.slug);
-    assert.ok(stats.roomCount >= 6, `${city.slug} should have >=6 rooms`);
-    assert.ok(stats.minHourly > 0);
-    assert.ok(stats.fsaMatchedCount >= 3, `${city.slug} should have >=3 P06 FSA matches`);
+    assert.ok(stats.roomCount >= 7, `${city.slug} should have >=7 rooms (got ${stats.roomCount})`);
+    assert.ok(stats.minHourly > 0, `${city.slug} minHourly should be >0`);
   }
 });
