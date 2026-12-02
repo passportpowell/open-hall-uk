@@ -7,6 +7,9 @@ export function GET({ site }) {
 
   const paths = [
     { path: '/', priority: '1.0', freq: 'weekly' },
+    { path: '/uk-hall-hire-prices/', priority: '0.9', freq: 'weekly' },
+    { path: '/accessible-halls/', priority: '0.9', freq: 'weekly' },
+    { path: '/halls-with-verified-kitchens/', priority: '0.9', freq: 'weekly' },
     { path: '/methodology/', priority: '0.6', freq: 'monthly' },
     { path: '/list-your-hall/', priority: '0.7', freq: 'monthly' },
     ...cities.map(c => ({ path: `/${c.slug}/`, priority: '0.9', freq: 'weekly' })),

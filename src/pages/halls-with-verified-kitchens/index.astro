@@ -1,0 +1,257 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import RoomCard from '../../components/RoomCard.astro';
+import { cities, rooms, checkedOn, p06Meta } from '../../lib/directory.mjs';
+import { money } from '../../lib/pricing.mjs';
+import { withBase, breadcrumbSchema, collectionItemListSchema, datasetSchema, faqSchema } from '../../lib/seo.mjs';
+
+const base = import.meta.env.BASE_URL;
+const site = Astro.site?.toString() || 'https://passportpowell.github.io';
+const fsaRooms = rooms.filter(r => r.hasFsaMatch);
+const fhrsCount = fsaRooms.filter(r => r.fsa?.schemeType === 'FHRS').length;
+const fhisCount = fsaRooms.filter(r => r.fsa?.schemeType === 'FHIS').length;
+const rates = fsaRooms.flatMap(r => [r.weekly, r.oneOff]).filter(v => v != null);
+const minRate = rates.length ? Math.min(...rates) : null;
+
+const faqs = [
+  {
+    q: 'How are Food Standards Agency kitchen ratings matched to community halls?',
+    a: `Open Hall UK joins venues by verified Food Standards Agency establishment ID (fhrs_id) against the official FSA open dataset synced through our UK Public Data Engine (P06). Every matched room page links straight to the live record on ratings.food.gov.uk.`
+  },
+  {
+    q: 'What is the difference between FHRS (0–5) and FHIS (Pass)?',
+    a: 'England, Wales and Northern Ireland use the Food Hygiene Rating Scheme (FHRS) scored from 0 to 5. Scotland (Edinburgh and Glasgow) uses the Food Hygiene Information Scheme (FHIS), which awards Pass or Improvement Required.'
+  },
+  {
+    q: 'Does an FSA kitchen rating mean hirers automatically get kitchen access?',
+    a: 'Not always. Some community centres run an on-site registered cafe alongside separate dry-hire halls, while others hire out their commercial kitchen for an extra fee. Check each room page and confirm catering rules directly with the operator.'
+  }
+];
+
+const title = 'UK Community Halls with FSA Kitchens | Open Hall UK';
+const description = `Compare ${fsaRooms.length} UK community hall rooms across ${p06Meta.matchedCount} venues with official Food Standards Agency FHRS & FHIS kitchen hygiene ratings.`;
+
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Open Hall UK', path: '/' },
+    { name: 'FSA-rated kitchen halls', path: '/halls-with-verified-kitchens/' }
+  ], site, base),
+  collectionItemListSchema('UK community halls with official FSA kitchen hygiene ratings', fsaRooms, site, base),
+  datasetSchema({
+    name: 'UK Community Halls Joined to Official FSA Kitchen Hygiene Ratings',
+    description,
+    path: '/halls-with-verified-kitchens/',
+    site,
+    base,
+    checkedOn,
+    cityCount: cities.length,
+    roomCount: fsaRooms.length
+  }),
+  faqSchema(faqs)
+];
+---
+<Layout title={title} description={description} path="/halls-with-verified-kitchens/" schemas={schemas} activeNav="guides">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href={withBase('/', base)}>Open Hall UK</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">FSA-rated kitchen halls</span>
+  </nav>
+
+  <section class="hero hero-compact" aria-labelledby="fsa-title">
+    <div>
+      <p class="place">Food Standards Agency OGL v3.0 join · P06 sync {p06Meta.syncedAtUtc.slice(0, 10)}</p>
+      <h1 id="fsa-title" class="h1-sub">UK community halls with FSA-rated kitchens<span>.</span></h1>
+      <p class="lede">
+        Compare community and church halls whose on-site kitchens or cafes are joined live to official Food Standards Agency FHRS (England &amp; Wales) and FHIS (Scotland) inspection records.
+      </p>
+      <div class="hero-actions">
+        <a class="button" href="#fsa-list">Browse {fsaRooms.length} FSA-matched rooms ↓</a>
+        <a class="button-secondary" href={withBase('/methodology/', base)}>Read P06 FSA method</a>
+      </div>
+    </div>
+
+    <aside class="receipt" aria-label="FSA kitchen dataset summary">
+      <p class="receipt-label">Live P06 FSA join summary</p>
+      <h2>{p06Meta.matchedCount} verified venues</h2>
+      <p class="receipt-sub">{fsaRooms.length} hireable rooms across England, Scotland &amp; Wales</p>
+      <dl>
+        <div><dt>England &amp; Wales (FHRS)</dt><dd>{fhrsCount} rooms</dd></div>
+        <div><dt>Scotland (FHIS)</dt><dd>{fhisCount} rooms</dd></div>
+        <div><dt>Lowest published rate</dt><dd>{minRate ? `${money(minRate)} / hr` : '—'}</dd></div>
+        <div><dt>Provenance</dt><dd>ratings.food.gov.uk</dd></div>
+      </dl>
+    </aside>
+  </section>
+
+  <section id="fsa-list" class="band" aria-labelledby="list-heading">
+    <div class="band-head">
+      <div>
+        <h2 id="list-heading">Compare halls with verified FSA kitchen records</h2>
+        <p class="band-sub">Click any room to view the registered business name, official inspection date, SHA-256 provenance hash and direct Food Standards Agency link.</p>
+      </div>
+    </div>
+
+    <form id="filters" hidden>
+      <label>
+        UK City
+        <select name="city">
+          <option value="">All {cities.length} UK cities</option>
+          {cities.map(c => <option value={c.slug}>{c.name}</option>)}
+        </select>
+      </label>
+      <label>
+        Hire type
+        <select name="scenario">
+          <option value="weekly">Weekly block</option>
+          <option value="oneOff">One-off daytime</option>
+        </select>
+      </label>
+      <label>
+        Hours per visit
+        <select name="hours">
+          <option value="1">1</option>
+          <option value="2" selected>2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+      </label>
+      <label id="session-field">
+        Weekly sessions
+        <select name="sessions">
+          <option value="1">1</option>
+          <option value="4">4</option>
+          <option value="8">8</option>
+          <option value="12" selected>12</option>
+        </select>
+      </label>
+      <label>
+        Sort by
+        <select name="sort">
+          <option value="default">City &amp; relevance</option>
+          <option value="price-asc">Lowest estimated total</option>
+          <option value="seats-desc">Largest capacity</option>
+        </select>
+      </label>
+      <div class="filter-checks">
+        <div class="check-group">
+          <label class="check"><input type="checkbox" name="access"> Room access &amp; accessible toilet listed</label>
+        </div>
+        <button class="btn-reset" type="reset">Reset filters</button>
+      </div>
+    </form>
+
+    <p id="result-status" role="status">{fsaRooms.length} FSA-verified rooms across {cities.length} UK cities · Weekly hire, 2 hours × 12 sessions</p>
+    <p id="empty" hidden>No FSA-matched rooms match these filters. Try choosing another city or clearing the access filter.</p>
+
+    <div class="grid" id="room-grid">
+      {fsaRooms.map(room => <RoomCard room={room} showCity={true} />)}
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="faq-heading">
+    <div class="band-head">
+      <div>
+        <h2 id="faq-heading">FSA kitchen hygiene questions</h2>
+      </div>
+    </div>
+    <div class="faq-list">
+      {faqs.map(item => (
+        <details class="faq-item" open>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    import { estimateDetail, money } from '../../lib/pricing.mjs';
+
+    const form = document.querySelector<HTMLFormElement>('#filters')!;
+    const grid = document.querySelector<HTMLElement>('#room-grid')!;
+    const results = document.querySelector<HTMLElement>('#result-status')!;
+    const empty = document.querySelector<HTMLElement>('#empty')!;
+    const sessionField = document.querySelector<HTMLElement>('#session-field')!;
+
+    const cards = [...grid.querySelectorAll<HTMLElement>('[data-room]')].map((el, index) => ({
+      el,
+      index,
+      city: el.dataset.city || '',
+      access: el.dataset.access === 'true',
+      weekly: el.dataset.weekly ? Number(el.dataset.weekly) : null,
+      oneOff: el.dataset.oneoff ? Number(el.dataset.oneoff) : null,
+      oneOffFee: el.dataset.fee ? Number(el.dataset.fee) : null,
+      oneOffDeposit: el.dataset.deposit ? Number(el.dataset.deposit) : null,
+      seats: (() => {
+        const cap = el.querySelector('.capacity')?.textContent || '';
+        const m = cap.match(/Up to (\d+)/);
+        return m ? Number(m[1]) : 0;
+      })()
+    }));
+
+    function update() {
+      const fields = new FormData(form);
+      const city = String(fields.get('city') || '');
+      const scenario = String(fields.get('scenario') || 'weekly');
+      const hours = Number(fields.get('hours') || 2);
+      const sessions = Number(fields.get('sessions') || 12);
+      const sort = String(fields.get('sort') || 'default');
+      const accessOnly = fields.has('access');
+
+      sessionField.hidden = scenario !== 'weekly';
+
+      const visible: Array<{ item: typeof cards[number]; total: number | null }> = [];
+      for (const item of cards) {
+        const shows = (!city || item.city === city) && (!accessOnly || item.access);
+        item.el.hidden = !shows;
+        if (!shows) continue;
+
+        const detail = estimateDetail(item, scenario, hours, sessions);
+        const priceEl = item.el.querySelector('[data-price]')!;
+        const labelEl = item.el.querySelector('[data-price-label]')!;
+        const feeEl = item.el.querySelector<HTMLElement>('[data-fee-note]');
+        const depEl = item.el.querySelector<HTMLElement>('[data-deposit-note]');
+
+        if (detail === null) {
+          priceEl.textContent = 'Ask for a quote';
+          labelEl.textContent = 'Check published hire terms';
+        } else {
+          priceEl.textContent = money(detail.total);
+          labelEl.textContent = scenario === 'weekly'
+            ? `Estimated room hire (${money(detail.hourly)}/hr)`
+            : (detail.fixedFee ? `Estimated hire incl. ${money(detail.fixedFee)} fee` : `Estimated room hire (${money(detail.hourly)}/hr)`);
+        }
+        if (feeEl) feeEl.hidden = !(scenario === 'oneOff' && detail !== null && detail.fixedFee > 0);
+        if (depEl) depEl.hidden = scenario !== 'oneOff';
+        visible.push({ item, total: detail ? detail.total : null });
+      }
+
+      if (sort === 'price-asc') {
+        visible.sort((a, b) => {
+          if (a.total === null && b.total === null) return a.item.index - b.item.index;
+          if (a.total === null) return 1;
+          if (b.total === null) return -1;
+          return a.total - b.total;
+        });
+      } else if (sort === 'seats-desc') {
+        visible.sort((a, b) => b.item.seats - a.item.seats || a.item.index - b.item.index);
+      } else {
+        visible.sort((a, b) => a.item.index - b.item.index);
+      }
+      for (const entry of visible) grid.appendChild(entry.item.el);
+
+      empty.hidden = visible.length !== 0;
+      const slot = hours + (hours === 1 ? ' hour' : ' hours');
+      const booking = scenario === 'weekly'
+        ? `${slot} × ${sessions} ${sessions === 1 ? 'session' : 'sessions'}`
+        : `${slot} one-off daytime hire`;
+      results.textContent = `${visible.length} FSA-verified ${visible.length === 1 ? 'room' : 'rooms'} · ${booking}`;
+    }
+
+    form.addEventListener('change', update);
+    form.addEventListener('reset', () => window.setTimeout(update, 0));
+    form.addEventListener('submit', e => e.preventDefault());
+    form.hidden = false;
+    update();
+  </script>
+</Layout>

@@ -1,0 +1,247 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import RoomCard from '../../components/RoomCard.astro';
+import { cities, rooms, checkedOn } from '../../lib/directory.mjs';
+import { money } from '../../lib/pricing.mjs';
+import { withBase, breadcrumbSchema, collectionItemListSchema, faqSchema } from '../../lib/seo.mjs';
+
+const base = import.meta.env.BASE_URL;
+const site = Astro.site?.toString() || 'https://passportpowell.github.io';
+const accessibleRooms = rooms.filter(r => r.hasDocumentedAccess);
+const uniqueVenues = new Set(accessibleRooms.map(r => `${r.city}:${r.venue}`)).size;
+const rates = accessibleRooms.flatMap(r => [r.weekly, r.oneOff]).filter(v => v != null);
+const minRate = rates.length ? Math.min(...rates) : null;
+const fsaAlso = accessibleRooms.filter(r => r.hasFsaMatch).length;
+
+const faqs = [
+  {
+    q: 'How does Open Hall UK verify accessible community halls?',
+    a: 'We only include a room on this page when the venue operator explicitly documents both a step-free, ramped or lift-served route into the specific hired room AND a wheelchair-accessible toilet available to hirers.'
+  },
+  {
+    q: 'Why do some halls appear in the main directory but not here?',
+    a: 'Some buildings have step-free ground floors but stairs to upper rooms, or lack confirmed wheelchair-accessible toilets. We keep those rooms visible in city directories with plain access notes rather than marking them step-free.'
+  },
+  {
+    q: 'Should I still check doorway widths and accessible parking?',
+    a: 'Yes. Published venue pages rarely list exact door widths, turning circles or Changing Places hoists for every room. Always use the direct venue link to confirm specific requirements before paying a deposit.'
+  }
+];
+
+const title = 'Accessible UK Community Halls (Step-Free) | Open Hall UK';
+const description = `Compare ${accessibleRooms.length} step-free UK community halls with documented room access and wheelchair-accessible toilets across ${cities.length} cities in England, Scotland and Wales.`;
+
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Open Hall UK', path: '/' },
+    { name: 'Accessible UK halls', path: '/accessible-halls/' }
+  ], site, base),
+  collectionItemListSchema('Step-free & accessible UK community halls', accessibleRooms, site, base),
+  faqSchema(faqs)
+];
+---
+<Layout title={title} description={description} path="/accessible-halls/" schemas={schemas} activeNav="guides">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href={withBase('/', base)}>Open Hall UK</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Accessible UK halls</span>
+  </nav>
+
+  <section class="hero hero-compact" aria-labelledby="acc-title">
+    <div>
+      <p class="place">Room-level accessibility evidence · {cities.length} UK cities · Checked {checkedOn}</p>
+      <h1 id="acc-title" class="h1-sub">Step-free &amp; accessible UK community halls<span>.</span></h1>
+      <p class="lede">
+        Every room listed below has both step-free/lift room access and a wheelchair-accessible toilet documented on the venue operator's own published pages — no vague building-only claims.
+      </p>
+      <div class="hero-actions">
+        <a class="button" href="#accessible-list">Browse {accessibleRooms.length} accessible rooms ↓</a>
+        <a class="button-secondary" href={withBase('/halls-with-verified-kitchens/', base)}>FSA-rated kitchen halls</a>
+      </div>
+    </div>
+
+    <aside class="receipt" aria-label="Accessible UK coverage summary">
+      <p class="receipt-label">Documented access coverage</p>
+      <h2>{accessibleRooms.length} verified rooms</h2>
+      <p class="receipt-sub">Across {uniqueVenues} direct operators in {cities.length} UK cities</p>
+      <dl>
+        <div><dt>Step-free room route</dt><dd>100% documented</dd></div>
+        <div><dt>Accessible toilet</dt><dd>100% documented</dd></div>
+        <div><dt>Lowest published rate</dt><dd>{minRate ? `${money(minRate)} / hr` : '—'}</dd></div>
+        <div><dt>Also FSA kitchen verified</dt><dd>{fsaAlso} rooms</dd></div>
+      </dl>
+    </aside>
+  </section>
+
+  <section id="accessible-list" class="band" aria-labelledby="list-heading">
+    <div class="band-head">
+      <div>
+        <h2 id="list-heading">Compare step-free rooms by UK city</h2>
+        <p class="band-sub">Filter by city, weekly block vs one-off hire, or verified FSA kitchen rating.</p>
+      </div>
+    </div>
+
+    <form id="filters" hidden>
+      <label>
+        UK City
+        <select name="city">
+          <option value="">All {cities.length} UK cities</option>
+          {cities.map(c => <option value={c.slug}>{c.name}</option>)}
+        </select>
+      </label>
+      <label>
+        Hire type
+        <select name="scenario">
+          <option value="weekly">Weekly block</option>
+          <option value="oneOff">One-off daytime</option>
+        </select>
+      </label>
+      <label>
+        Hours per visit
+        <select name="hours">
+          <option value="1">1</option>
+          <option value="2" selected>2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+      </label>
+      <label id="session-field">
+        Weekly sessions
+        <select name="sessions">
+          <option value="1">1</option>
+          <option value="4">4</option>
+          <option value="8">8</option>
+          <option value="12" selected>12</option>
+        </select>
+      </label>
+      <label>
+        Sort by
+        <select name="sort">
+          <option value="default">City &amp; relevance</option>
+          <option value="price-asc">Lowest estimated total</option>
+          <option value="seats-desc">Largest capacity</option>
+        </select>
+      </label>
+      <div class="filter-checks">
+        <div class="check-group">
+          <label class="check"><input type="checkbox" name="fsa"> Also show verified FSA kitchen rating only</label>
+        </div>
+        <button class="btn-reset" type="reset">Reset filters</button>
+      </div>
+    </form>
+
+    <p id="result-status" role="status">{accessibleRooms.length} accessible rooms across {cities.length} UK cities · Weekly hire, 2 hours × 12 sessions</p>
+    <p id="empty" hidden>No accessible rooms match these filters. Try choosing another city or clearing the FSA filter.</p>
+
+    <div class="grid" id="room-grid">
+      {accessibleRooms.map(room => <RoomCard room={room} showCity={true} />)}
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="faq-heading">
+    <div class="band-head">
+      <div>
+        <h2 id="faq-heading">Accessibility verification questions</h2>
+      </div>
+    </div>
+    <div class="faq-list">
+      {faqs.map(item => (
+        <details class="faq-item" open>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    import { estimateDetail, money } from '../../lib/pricing.mjs';
+
+    const form = document.querySelector<HTMLFormElement>('#filters')!;
+    const grid = document.querySelector<HTMLElement>('#room-grid')!;
+    const results = document.querySelector<HTMLElement>('#result-status')!;
+    const empty = document.querySelector<HTMLElement>('#empty')!;
+    const sessionField = document.querySelector<HTMLElement>('#session-field')!;
+
+    const cards = [...grid.querySelectorAll<HTMLElement>('[data-room]')].map((el, index) => ({
+      el,
+      index,
+      city: el.dataset.city || '',
+      fsa: el.dataset.fsa === 'true',
+      weekly: el.dataset.weekly ? Number(el.dataset.weekly) : null,
+      oneOff: el.dataset.oneoff ? Number(el.dataset.oneoff) : null,
+      oneOffFee: el.dataset.fee ? Number(el.dataset.fee) : null,
+      oneOffDeposit: el.dataset.deposit ? Number(el.dataset.deposit) : null,
+      seats: (() => {
+        const cap = el.querySelector('.capacity')?.textContent || '';
+        const m = cap.match(/Up to (\d+)/);
+        return m ? Number(m[1]) : 0;
+      })()
+    }));
+
+    function update() {
+      const fields = new FormData(form);
+      const city = String(fields.get('city') || '');
+      const scenario = String(fields.get('scenario') || 'weekly');
+      const hours = Number(fields.get('hours') || 2);
+      const sessions = Number(fields.get('sessions') || 12);
+      const sort = String(fields.get('sort') || 'default');
+      const fsaOnly = fields.has('fsa');
+
+      sessionField.hidden = scenario !== 'weekly';
+
+      const visible: Array<{ item: typeof cards[number]; total: number | null }> = [];
+      for (const item of cards) {
+        const shows = (!city || item.city === city) && (!fsaOnly || item.fsa);
+        item.el.hidden = !shows;
+        if (!shows) continue;
+
+        const detail = estimateDetail(item, scenario, hours, sessions);
+        const priceEl = item.el.querySelector('[data-price]')!;
+        const labelEl = item.el.querySelector('[data-price-label]')!;
+        const feeEl = item.el.querySelector<HTMLElement>('[data-fee-note]');
+        const depEl = item.el.querySelector<HTMLElement>('[data-deposit-note]');
+
+        if (detail === null) {
+          priceEl.textContent = 'Ask for a quote';
+          labelEl.textContent = 'Check published hire terms';
+        } else {
+          priceEl.textContent = money(detail.total);
+          labelEl.textContent = scenario === 'weekly'
+            ? `Estimated room hire (${money(detail.hourly)}/hr)`
+            : (detail.fixedFee ? `Estimated hire incl. ${money(detail.fixedFee)} fee` : `Estimated room hire (${money(detail.hourly)}/hr)`);
+        }
+        if (feeEl) feeEl.hidden = !(scenario === 'oneOff' && detail !== null && detail.fixedFee > 0);
+        if (depEl) depEl.hidden = scenario !== 'oneOff';
+        visible.push({ item, total: detail ? detail.total : null });
+      }
+
+      if (sort === 'price-asc') {
+        visible.sort((a, b) => {
+          if (a.total === null && b.total === null) return a.item.index - b.item.index;
+          if (a.total === null) return 1;
+          if (b.total === null) return -1;
+          return a.total - b.total;
+        });
+      } else if (sort === 'seats-desc') {
+        visible.sort((a, b) => b.item.seats - a.item.seats || a.item.index - b.item.index);
+      } else {
+        visible.sort((a, b) => a.item.index - b.item.index);
+      }
+      for (const entry of visible) grid.appendChild(entry.item.el);
+
+      empty.hidden = visible.length !== 0;
+      const slot = hours + (hours === 1 ? ' hour' : ' hours');
+      const booking = scenario === 'weekly'
+        ? `${slot} × ${sessions} ${sessions === 1 ? 'session' : 'sessions'}`
+        : `${slot} one-off daytime hire`;
+      results.textContent = `${visible.length} accessible ${visible.length === 1 ? 'room' : 'rooms'} · ${booking}`;
+    }
+
+    form.addEventListener('change', update);
+    form.addEventListener('reset', () => window.setTimeout(update, 0));
+    form.addEventListener('submit', e => e.preventDefault());
+    form.hidden = false;
+    update();
+  </script>
+</Layout>

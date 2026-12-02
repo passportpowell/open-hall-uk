@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { checkedOn, p06Meta, rooms, cities } from '../../lib/directory.mjs';
-import { withBase, breadcrumbSchema } from '../../lib/seo.mjs';
+import { withBase, breadcrumbSchema, datasetSchema } from '../../lib/seo.mjs';
 
 const base = import.meta.env.BASE_URL;
 const site = Astro.site?.toString() || 'https://passportpowell.github.io';
@@ -12,7 +12,17 @@ const schemas = [
   breadcrumbSchema([
     { name: 'Open Hall UK', path: '/' },
     { name: 'Methodology', path: '/methodology/' }
-  ], site, base)
+  ], site, base),
+  datasetSchema({
+    name: 'Open Hall UK Community Hall Tariffs, Accessibility & FSA Kitchen Dataset',
+    description,
+    path: '/methodology/',
+    site,
+    base,
+    checkedOn,
+    cityCount: cities.length,
+    roomCount: rooms.length
+  })
 ];
 ---
 <Layout title={title} description={description} path="/methodology/" schemas={schemas} activeNav="methodology">
@@ -64,7 +74,8 @@ const schemas = [
       <li><strong>Engine source:</strong> {p06Meta.sourceEngine}</li>
       <li><strong>Last P06 sync:</strong> {p06Meta.syncedAtUtc} ({p06Meta.matchedCount} verified venue matches across our {cities.length} launch cities)</li>
       <li><strong>England, Wales &amp; Northern Ireland:</strong> Food Hygiene Rating Scheme (FHRS) 0–5 scores.</li>
-      <li><strong>Scotland (Edinburgh):</strong> Food Hygiene Information Scheme (FHIS) Pass / Improvement Required outcomes.</li>
+      <li><strong>Scotland (Edinburgh &amp; Glasgow):</strong> Food Hygiene Information Scheme (FHIS) Pass / Improvement Required outcomes.</li>
+      <li><strong>Machine-readable index:</strong> <a href={withBase('/llms.txt', base)}>llms.txt</a> and <a href={withBase('/sitemap.xml', base)}>sitemap.xml</a>.</li>
       <li><strong>Attribution:</strong> {p06Meta.attribution}</li>
     </ul>
     <p>
