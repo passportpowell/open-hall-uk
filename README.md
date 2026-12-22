@@ -35,7 +35,7 @@ Some choices worth knowing about:
 
 ## How well does it read requests?
 
-`test/search-cases.json` has 40 example searches with the answers expected. They were written by someone who hadn't seen the search code. 24 are for development and 16 are held out, and the scoring script never prints the held-out ones.
+`test/search-cases.json` has 40 example searches with the answers expected. A second AI model wrote them without seeing the search code. 24 are for development and 16 are held out, and the scoring script never prints the held-out ones.
 
 | Reader | Development | Held out |
 | --- | --- | --- |
