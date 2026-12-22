@@ -168,3 +168,9 @@ test('every access claim is backed by the note beside it', () => {
     if (r.roomAccess === 'yes') assert.match(r.accessNote, /step-free|level|ground|wheelchair|ramp|lift|accessible entrance/i, r.id);
   }
 });
+
+test('the AI cannot add an evening or a wish the visitor ruled out', () => {
+  const read = (query, ai) => combine(readQuery(query), cleanCriteria(ai, query), query);
+  assert.equal(read('Sunday 10am to noon, below £75 total', { when: 'sunday-evening' }).when, 'weekend');
+  assert.deepEqual(read("Just a kitchen. We don't need parking either.", { kitchen: true, cannotCheck: ['parking'] }).cannotCheck, []);
+});

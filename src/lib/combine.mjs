@@ -1,3 +1,5 @@
+import { not } from './read-query.mjs';
+
 const WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, dozen: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, hundred: 100 };
 
 /** Every number the visitor typed, in figures or words. "Twenty-five" gives 20, 5 and 25. */
@@ -67,10 +69,10 @@ export function combine(rules, ai, query) {
     stepFree: rules.stepFree || ai.stepFree,
     accessibleToilet: rules.accessibleToilet || ai.accessibleToilet,
     kitchen: rules.kitchen || ai.kitchen,
-    // A stated evening matters for price, so a vaguer day cannot replace it.
-    when: rules.when?.endsWith('evening') ? rules.when : ai.when ?? rules.when,
+    // Evenings change the price. If the rules found a day, the AI cannot add or remove "evening".
+    when: rules.when && ai.when && rules.when.endsWith('evening') !== ai.when.endsWith('evening') ? rules.when : ai.when ?? rules.when,
     event: ai.event && ai.event !== 'other' ? ai.event : rules.event,
-    cannotCheck: [...new Set([...rules.cannotCheck, ...ai.cannotCheck.map(item => item.toLowerCase()).filter(item => !COVERED.test(item))])].slice(0, 4),
+    cannotCheck: [...new Set([...rules.cannotCheck, ...ai.cannotCheck.map(item => item.toLowerCase()).filter(item => !COVERED.test(item) && !not(query.toLowerCase().replace(/[’‘]/g, "'"), item))])].slice(0, 4),
     outOfRange: [...new Set([...rules.outOfRange, ...ai.outOfRange])].filter(name => known[name] === null)
   };
 }

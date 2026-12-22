@@ -44,12 +44,12 @@ Some choices worth knowing about:
 | Reader | Development | Held out |
 | --- | --- | --- |
 | Fixed rules | 21 of 24 | 7 of 16 |
-| AI alone, first run on 22 December 2026 | 16 of 24 | Not run yet |
-| Both combined, as the site uses | Not run yet | Not run yet |
+| AI alone | 15 of 24 | 9 of 16 |
+| Both combined, as the site uses | 23 of 24 | 9 of 16 |
 
-The rules were adjusted using the development cases, so 7 of 16 is the fairer guide to how they do on wording they haven't met.
+Scored on 22 December 2026 with free models. The rules and the combining step were adjusted using the development cases, so the held-out column is the fairer guide. It's a small set, and 9 of 16 leaves plenty of room to improve. That's why the page shows what it understood and lets you change it.
 
-The first AI run is why the two are combined. The AI followed "party for thirty, sorry, make that fifty", which trips up simple rules. But it also turned Whitby into London, read "a few of us" as two people, and gave no answer twice. Now it can correct the rules, but it can't add a number the visitor didn't type or swap a place they named (`src/lib/combine.mjs`). The gaps in the table need another day's free allowance.
+The two make different mistakes, which is why they're combined. The AI followed "party for thirty, sorry, make that fifty", which trips up simple rules. But it also put Whitby in Bristol, and gave no answer to 2 of the 40 within 50 seconds. A typical answer took 24 seconds. So the AI can correct the rules, but it can't add a number the visitor didn't type or swap a place they named (`src/lib/combine.mjs`).
 
 A search only counts as right if every field checked is right. Run it yourself:
 

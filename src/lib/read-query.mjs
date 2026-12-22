@@ -18,7 +18,7 @@ const CANNOT_CHECK = /\b(parking|car park|stage|projector|wi-?fi|bar|alcohol|bou
 
 const number = text => (text === undefined ? null : WORDS[text] ?? Number(text));
 // "no kitchen" and "don't need a kitchen", but not "no kitchen but step-free access".
-const not = (text, word) => new RegExp(`\\b(no|not|without|don'?t|isn'?t)\\b(?:(?!\\bbut\\b)[^,.;]){0,25}${word}`).test(text);
+export const not = (text, word) => new RegExp(`\\b(no|not|without|don'?t|isn'?t)\\b(?:(?!\\bbut\\b)[^,.;]){0,25}${word}`).test(text);
 
 /** "2pm to 5pm", "10am to noon" and "6pm to 8:30pm", as hours */
 function timeRange(text) {
