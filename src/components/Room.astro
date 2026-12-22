@@ -1,0 +1,10 @@
+---
+// Chairs set out on the floor. Drawn once for wide screens and once for phones.
+import { setOut } from '../art/chairs.mjs';
+interface Props { people: number; event?: string | null; stepFree?: boolean; wide?: [number, number]; narrow?: [number, number] | null; largest?: number }
+const { people, event = null, stepFree = false, wide = [1320, 312], narrow = [350, 250], largest } = Astro.props;
+const views = [['wide', wide], ['narrow', narrow]].filter(v => v[1]) as [string, [number, number]][];
+---
+{views.map(([name, [width, height]]) => (
+  <svg class:list={['room', narrow && name]} viewBox={`0 0 ${width} ${height}`} aria-hidden="true" data-room={name} set:html={setOut({ people, event, stepFree, width, height, largest })} />
+))}

@@ -13,8 +13,9 @@
     "evaluate": "node scripts/evaluate.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
-    "@fontsource-variable/source-sans-3": "^5.3.2",
+    "@fontsource-variable/cabin": "^5.3.1",
+    "@fontsource/cabin": "^5.3.1",
+    "@fontsource/hammersmith-one": "^5.3.1",
     "astro": "^6.0.0"
   }
 }

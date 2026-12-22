@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PageHead from '../../components/PageHead.astro';
+import Plan from '../../components/Plan.astro';
 import Finder from '../../components/Finder.astro';
 import { cities, getRoomsByCity, getCityStats } from '../../lib/directory.mjs';
 import { money } from '../../lib/pricing.mjs';
@@ -15,6 +16,8 @@ const base = import.meta.env.BASE_URL;
 const site = Astro.site?.toString() || 'https://passportpowell.github.io';
 const cityRooms = getRoomsByCity(city.slug);
 const stats = getCityStats(city.slug);
+const bySize = cityRooms.filter(r => r.listing === 'room' && r.seats).sort((a, b) => a.seats - b.seats);
+const [smallest, biggest] = [bySize[0], bySize.at(-1)];
 const faq = [
   {
     q: `How much does it cost to hire a hall in ${city.name}?`,
@@ -34,7 +37,12 @@ const schemas = [
   path={`/${city.slug}/`}
   schemas={schemas}
 >
-  <PageHead title={`Community halls to hire in ${city.name}`} here={city.name}><p>{city.intro}</p></PageHead>
+  <PageHead title={`Community halls to hire in ${city.name}`} here={city.name}><p>{city.intro}</p>
+    <div class="line-up" slot="art">
+      <ul aria-hidden="true">{bySize.map(r => <li><Plan seats={r.seats} />{r.seats}</li>)}</ul>
+      <p>The rooms we list in {city.name} that publish a size, one mark for each seat. The smallest seats {smallest.seats} and the biggest {biggest.seats}.</p>
+    </div>
+  </PageHead>
   <Finder rooms={cityRooms} city={city.slug} />
   <section class="section wrap" aria-labelledby="faq">
     <h2 id="faq">Before you book in {city.name}</h2>

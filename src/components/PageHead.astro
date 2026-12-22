@@ -1,12 +1,11 @@
 ---
-import Court from './Court.astro';
 import { withBase } from '../lib/seo.mjs';
 interface Props { title: string; crumbs?: { name: string; path: string }[]; here?: string }
 const { title, crumbs = [], here } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const hasArt = Astro.slots.has('art');
 ---
-<div class="floor page-floor">
-  <Court />
+<div class:list={['wall', { 'with-art': hasArt }]}>
   <div class="wrap">
     <nav aria-label="Breadcrumb">
       <ol class="crumbs">
@@ -15,7 +14,10 @@ const base = import.meta.env.BASE_URL;
         <li aria-current="page">{here ?? title}</li>
       </ol>
     </nav>
-    <h1>{title}</h1>
-    <div class="lead"><slot /></div>
+    <div class="wall-text">
+      <h1>{title}</h1>
+      <div class="lead"><slot /></div>
+    </div>
+    {hasArt && <div class="wall-art"><slot name="art" /></div>}
   </div>
 </div>

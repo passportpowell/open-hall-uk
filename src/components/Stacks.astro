@@ -1,0 +1,9 @@
+---
+import { stacks } from '../art/chairs.mjs';
+interface Props { heights: number[]; size?: number; gap?: number }
+const { heights, size = .9, gap = 92 } = Astro.props;
+const width = heights.length * gap + 14;
+const top = Math.max(...heights) * 10.5 * size + 88 * size;
+const height = Math.ceil(top + 26 * size);
+---
+<svg class="stacks" width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden="true"><g transform={`translate(0 ${Math.round(top)})`} set:html={stacks(heights, { gap, size })} /></svg>

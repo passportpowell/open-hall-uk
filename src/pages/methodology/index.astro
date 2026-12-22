@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PageHead from '../../components/PageHead.astro';
+import Room from '../../components/Room.astro';
 import { checkedOn, p06Meta, rooms, cities } from '../../lib/directory.mjs';
 import { withBase, breadcrumbSchema, datasetSchema } from '../../lib/seo.mjs';
 
@@ -15,7 +16,9 @@ const schemas = [
 ];
 ---
 <Layout title="How Open Hall UK Works: Prices and Sources" description={description} path="/methodology/" schemas={schemas} activeNav="about">
-  <PageHead title="How this works"><p>Where the prices and access details come from, and what we can't tell you.</p></PageHead>
+  <PageHead title="How this works"><p>Where the prices and access details come from, and what we can't tell you.</p>
+    <Room slot="art" people={12} event="class" wide={[460, 270]} narrow={null} />
+  </PageHead>
   <article class="wrap"><div class="prose">
     <h2>Prices</h2>
     <p>Prices come from each hall's own website, last checked on {day(checkedOn)}. We multiply the hourly rate by the hours you choose, then add any fixed fee the hall charges.</p>
@@ -32,7 +35,7 @@ const schemas = [
     <p>We haven't visited the halls. Ask about anything your group relies on.</p>
 
     <h2>Search</h2>
-    <p>You can describe your event in your own words. The search turns that into the filters you see beside the results, and you can change any of them.</p>
+    <p>You can describe your event in your own words. The search turns that into the filters you see above the results, and you can change any of them.</p>
     {usesAi ? (
       <>
         <p>Simple rules read it first, so you get an answer straight away. Then an AI model reads it too, and corrects the filters if it disagrees. It only sees the words you type, and it only fills in the filters. It doesn't choose the halls, work out prices or write anything about a hall. Ordinary code does that from our list, so the AI can't make up a price.</p>

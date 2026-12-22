@@ -8,11 +8,11 @@ const data = rooms.map(room => Object.fromEntries(keep.map(key => [key, room[key
 const endpoint = searchable ? import.meta.env.PUBLIC_SEARCH_API ?? '' : '';
 ---
 <div class="wrap finder" id="halls" data-finder data-city={city ?? ''} data-lock={lock ?? ''} data-api={endpoint}>
+  <div class="reading" data-reading hidden></div>
   <form class="filters" data-filters hidden aria-label="Filter halls">
     <details class="filters-box" data-filters-box>
       <summary>Change what you need</summary>
       <div class="filters-body">
-        <h2>What you need</h2>
         {!city && (
           <div class="field">
             <label for="f-city">City</label>
@@ -33,7 +33,7 @@ const endpoint = searchable ? import.meta.env.PUBLIC_SEARCH_API ?? '' : '';
             <option value="weekly">Every week</option>
           </select>
         </div>
-        <div class="pair">
+        <div class="pair hours">
           <div class="field">
             <label for="f-hours">Hours</label>
             <input id="f-hours" name="hours" type="number" min="0.5" max="12" step="0.5" value="4" inputmode="decimal">
@@ -55,7 +55,7 @@ const endpoint = searchable ? import.meta.env.PUBLIC_SEARCH_API ?? '' : '';
             <option value="weekend">Any time at the weekend</option>
           </select>
         </div>
-        <div class="pair">
+        <div class="pair budget">
           <div class="field">
             <label for="f-budget">Budget</label>
             <div class="money"><input id="f-budget" name="budget" type="number" min="1" max="20000" inputmode="decimal"></div>
@@ -69,7 +69,7 @@ const endpoint = searchable ? import.meta.env.PUBLIC_SEARCH_API ?? '' : '';
             </select>
           </div>
         </div>
-        <fieldset class="field">
+        <fieldset class="field must">
           <legend>Must have</legend>
           {lock !== 'access' && <label class="tick"><input type="checkbox" name="stepFree">Step-free access to the room</label>}
           {lock !== 'access' && <label class="tick"><input type="checkbox" name="accessibleToilet">Accessible toilet</label>}
@@ -80,8 +80,7 @@ const endpoint = searchable ? import.meta.env.PUBLIC_SEARCH_API ?? '' : '';
     </details>
   </form>
 
-  <div>
-    <div class="reading" data-reading hidden></div>
+  <div class="results">
     <h2 class="count" data-count tabindex="-1">{rooms.filter(r => r.listing === 'room').length} rooms to hire</h2>
     <p class="basis" data-basis role="status">Published hourly rates. Check the price with the hall before you book.</p>
 

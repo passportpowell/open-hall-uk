@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PageHead from '../../components/PageHead.astro';
+import Room from '../../components/Room.astro';
 import Finder from '../../components/Finder.astro';
 import { cities, rooms } from '../../lib/directory.mjs';
 import { withBase, breadcrumbSchema, collectionItemListSchema, faqSchema } from '../../lib/seo.mjs';
@@ -28,6 +29,7 @@ const schemas = [
 >
   <PageHead title="Step-free halls with an accessible toilet" here="Step-free halls">
     <p>For every room here, the hall itself says you can get in without steps and that there's an accessible toilet. We haven't visited, so check anything your group relies on.</p>
+    <Room slot="art" people={21} stepFree wide={[560, 290]} narrow={null} largest={118} />
   </PageHead>
   <Finder rooms={list} lock="access" />
   <section class="section wrap" aria-labelledby="faq">

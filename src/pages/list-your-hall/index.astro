@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PageHead from '../../components/PageHead.astro';
+import Stacks from '../../components/Stacks.astro';
 import { cities } from '../../lib/directory.mjs';
 import { breadcrumbSchema, REPO_ISSUES_URL } from '../../lib/seo.mjs';
 
@@ -17,6 +18,7 @@ const schemas = [breadcrumbSchema([{ name: 'Open Hall UK', path: '/' }, { name: 
 >
   <PageHead title="Add your hall, or fix a mistake" here="Add your hall">
     <p>Listing is free and we take no commission. People contact you directly through your own website.</p>
+    <Stacks slot="art" heights={[10, 7, 9, 5]} size={1.15} gap={122} />
   </PageHead>
 
   <section class="wrap section" aria-labelledby="details">

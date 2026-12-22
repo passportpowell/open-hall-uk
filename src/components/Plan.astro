@@ -1,0 +1,16 @@
+---
+// A seating plan drawn to the same scale for every room. It shows size, not layout.
+import { SEAT, block, columnsFor, stacks } from '../art/chairs.mjs';
+interface Props { seats: number | null }
+const { seats } = Astro.props;
+const cols = columnsFor(seats ?? 0);
+const [w, h] = [cols * SEAT.w, Math.ceil((seats ?? 0) / cols) * SEAT.h];
+---
+{seats ? (
+  <svg class="plan" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true" data-cols={cols}>
+    <path fill="url(#seat-spare)" d={block(seats, cols)} />
+    <path data-mine fill="url(#seat-mine)" d={block(seats, cols)} />
+  </svg>
+) : (
+  <svg class="plan stacked" width="112" height="76" viewBox="0 0 112 76" aria-hidden="true"><g transform="translate(6 66)" set:html={stacks([4, 3], { gap: 50, size: .62 })} /></svg>
+)}

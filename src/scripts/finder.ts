@@ -3,6 +3,7 @@ import { combine } from '../lib/combine.mjs';
 import { readQuery } from '../lib/read-query.mjs';
 import { findHalls } from '../lib/search.mjs';
 import { describeRate, money } from '../lib/pricing.mjs';
+import { block } from '../art/chairs.mjs';
 
 type Criteria = typeof EMPTY & Record<string, any>;
 const FIRST_SHOWN = 12;
@@ -83,6 +84,15 @@ function start(root: HTMLElement) {
     notes.hidden = result.notes.length === 0;
   }
 
+  /** Colour in one seat for each person coming, and leave the spare ones pale. */
+  function seat(row: HTMLElement, seats: number | null, people: number | null) {
+    const plan = row.querySelector<SVGElement>('[data-cols]');
+    if (!plan || !seats) return;
+    const taken = people && people < seats ? people : seats;
+    plan.querySelector('[data-mine]')!.setAttribute('d', block(taken, Number(plan.dataset.cols)));
+    row.querySelector('[data-seats]')!.textContent = people ? `${people} of ${seats} seats` : `Seats ${seats}`;
+  }
+
   function basis(c: Criteria, booking: any) {
     const time = booking.when === 'any' ? '' : ` ${WHEN[booking.when]}`;
     return booking.hireType === 'weekly'
@@ -131,6 +141,7 @@ function start(root: HTMLElement) {
         const notes = row.querySelector<HTMLElement>('[data-notes]')!;
         notes.textContent = room.otherRates.map(describeRate).join('. ');
         notes.hidden = !room.otherRates.length;
+        seat(row, room.seats, null);
         $(`[data-group="${room.listing === 'service' ? 'services' : 'fits'}"] .halls`).append(row);
       }
       const ids = (listing: string) => rooms.filter((r: any) => r.listing === listing).map((r: any) => r.id);
@@ -148,6 +159,7 @@ function start(root: HTMLElement) {
       for (const item of items) {
         const row = rows.get(item.room.id)!;
         fill(row, item, result.booking);
+        seat(row, item.room.seats, c.people);
         target.append(row);
       }
     }

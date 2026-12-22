@@ -1,8 +1,12 @@
 ---
-import '@fontsource-variable/schibsted-grotesk/wght.css';
-import '@fontsource-variable/source-sans-3/wght.css';
+import '@fontsource/hammersmith-one/400.css';
+import '@fontsource-variable/cabin/wght.css';
 import '../styles/site.css';
+import displayFont from '@fontsource/hammersmith-one/files/hammersmith-one-latin-400-normal.woff2?url';
+import bodyFont from '@fontsource-variable/cabin/files/cabin-latin-wght-normal.woff2?url';
 import Logo from '../components/Logo.astro';
+import ChairDefs from '../components/ChairDefs.astro';
+import Stacks from '../components/Stacks.astro';
 import { cities } from '../lib/directory.mjs';
 import { SITE_NAME, withBase, absoluteUrl } from '../lib/seo.mjs';
 
@@ -35,7 +39,9 @@ const ogImage = absoluteUrl('/og-card.png', site, base);
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content={description}>
   <meta name="robots" content={robots}>
-  <meta name="theme-color" content="#17478c">
+  <meta name="theme-color" content="#430b1a">
+  <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg', base)}>
   <link rel="canonical" href={canonical}>
   <meta property="og:type" content="website">
@@ -58,19 +64,29 @@ const ogImage = absoluteUrl('/og-card.png', site, base);
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
-  <header class="wrap top">
-    <a class="brand" href={withBase('/', base)}><Logo />Open Hall UK</a>
-    <nav aria-label="Main">
-      {nav.map(([key, label, href]) => (
-        <a href={withBase(href, base)} aria-current={activeNav === key ? 'page' : undefined}>{label}</a>
-      ))}
-    </nav>
+  <ChairDefs />
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href={withBase('/', base)}><Logo />Open Hall UK</a>
+      <button class="menu-button" type="button" popovertarget="menu">Menu</button>
+      <nav id="menu" aria-label="Main" popover>
+        {nav.map(([key, label, href]) => (
+          <a href={withBase(href, base)} aria-current={activeNav === key ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </div>
   </header>
 
   <main id="main"><slot /></main>
 
   <footer class="foot">
-    <div class="wrap">
+    <div class="put-away">
+      <div class="wrap">
+        <p>Please stack the chairs before you leave.</p>
+        <Stacks heights={[7, 5, 8, 6]} size={.8} gap={84} />
+      </div>
+    </div>
+    <div class="wrap foot-links">
       <div>
         <a class="brand" href={withBase('/', base)}><Logo />Open Hall UK</a>
         <p>Community hall prices, sizes and access in ten UK cities. We don't take bookings or commission.</p>

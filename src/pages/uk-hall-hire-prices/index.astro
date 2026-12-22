@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PageHead from '../../components/PageHead.astro';
+import Room from '../../components/Room.astro';
 import CityTable from '../../components/CityTable.astro';
 import HallRow from '../../components/HallRow.astro';
 import { cities, rooms, checkedOn, getCityStats } from '../../lib/directory.mjs';
@@ -33,6 +34,7 @@ const schemas = [
 >
   <PageHead title="What it costs to hire a community hall" here="Prices by city">
     <p>The middle price is {money(uk.medianOneOff)} an hour for a one-off booking, or {money(uk.medianWeekly)} if you book every week.</p>
+    <Room slot="art" people={14} event="meeting" wide={[620, 240]} narrow={null} />
   </PageHead>
   <section class="section wrap" aria-labelledby="by-city">
     <h2 id="by-city">Prices by city</h2>

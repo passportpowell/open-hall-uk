@@ -2,6 +2,8 @@
 import Layout from '../../layouts/Layout.astro';
 import PageHead from '../../components/PageHead.astro';
 import HallRow from '../../components/HallRow.astro';
+import Room from '../../components/Room.astro';
+import Stacks from '../../components/Stacks.astro';
 import Mark from '../../components/Mark.astro';
 import { rooms, getRelatedRooms, checkedOn } from '../../lib/directory.mjs';
 import { describeRate, money } from '../../lib/pricing.mjs';
@@ -30,6 +32,9 @@ const description = `Hire ${room.room} at ${room.venue}, ${room.area}. ${room.se
 
 const answers: Record<string, string> = { yes: 'Yes, the hall says so', no: 'No', unknown: 'Not confirmed, ask the hall' };
 
+const access: Record<string, string> = { yes: 'Step-free', no: 'Not step-free', unknown: 'Step-free access not confirmed' };
+const toilet: Record<string, string> = { yes: 'Accessible toilet', no: 'Toilet not accessible', unknown: 'Accessible toilet not confirmed' };
+
 const questions = [
   'Is it free on the date and time I want?',
   rate == null && 'How much would it cost?',
@@ -57,7 +62,43 @@ const schemas = [
 <Layout title={title} description={description} path={`/venues/${room.id}/`} schemas={schemas}>
   <PageHead title={room.venue} here={room.room} crumbs={[{ name: room.cityName, path: `/${room.city}/` }]}>
     <p>{room.room}, {room.area}, {room.postcode}</p>
+    <div class="glance" slot="art">
+      <p class="glance-price"><strong>{rate == null ? 'Ask for a price' : `${from}${money(rate)}`}</strong> {rate == null ? 'No hourly rate published' : room.oneOff != null ? 'an hour, one-off' : 'an hour, regular bookings'}</p>
+      <ul class="facts">
+        <li class={room.roomAccess === 'unknown' ? 'unsure' : ''}><Mark value={room.roomAccess} />{access[room.roomAccess]}</li>
+        <li class={room.accessibleToilet === 'unknown' ? 'unsure' : ''}><Mark value={room.accessibleToilet} />{toilet[room.accessibleToilet]}</li>
+        <li class={room.kitchen === 'yes' ? '' : 'unsure'}><Mark value={room.kitchen} />{room.kitchen === 'yes' ? 'Kitchen' : 'Kitchen not confirmed'}</li>
+      </ul>
+      <a class="button" href={room.url}>Go to the hall's website</a>
+    </div>
   </PageHead>
+  <div class="floor hall-floor" data-room-size data-seats={room.seats ?? ''}>
+    <svg class="boards" aria-hidden="true"><rect width="100%" height="100%" fill="url(#parquet)" /></svg>
+    <div class="wrap">
+      {room.seats ? (
+        <>
+          <div class="size-text">
+            <h2>Seats {room.seats}</h2>
+            <p>One chair for each seat the hall says it has. Your room may be laid out differently.</p>
+            <div class="field" data-coming hidden>
+              <label for="coming">How many are coming?</label>
+              <input id="coming" type="number" min="1" max="2000" inputmode="numeric">
+              <p role="status" data-coming-note></p>
+            </div>
+          </div>
+          <Room people={room.seats} wide={[860, 330]} narrow={[350, 230]} largest={105} />
+        </>
+      ) : (
+        <>
+          <div class="size-text">
+            <h2>Size not published</h2>
+            <p>The hall doesn't say how many people the room holds, so we've left the chairs stacked. Ask before you book.</p>
+          </div>
+          <Stacks heights={[8, 6, 9, 5, 7]} size={1.1} gap={120} />
+        </>
+      )}
+    </div>
+  </div>
 
   <div class="wrap hall-page">
     <div>
@@ -79,9 +120,8 @@ const schemas = [
       </section>
 
       <section aria-labelledby="room">
-        <h2 id="room">Size and access</h2>
+        <h2 id="room">Getting in</h2>
         <dl class="detail-list">
-          <div><dt>Seats</dt><dd>{room.seats ?? 'Not published'}</dd></div>
           <div><dt>Step-free to the room</dt><dd><Mark value={room.roomAccess} />{answers[room.roomAccess]}</dd></div>
           <div><dt>Accessible toilet</dt><dd><Mark value={room.accessibleToilet} />{answers[room.accessibleToilet]}</dd></div>
           <div><dt>Kitchen</dt><dd><Mark value={room.kitchen} />{room.kitchen === 'yes' ? (room.kitchenFee ? 'Yes, for an extra charge' : 'Yes, ask if it costs extra') : 'Not confirmed, ask the hall'}</dd></div>
@@ -98,15 +138,6 @@ const schemas = [
         </section>
       )}
 
-      <section aria-labelledby="ask-first">
-        <h2 id="ask-first">What to ask before you book</h2>
-        <ul class="questions" data-questions>{questions.map(q => <li>{q}</li>)}</ul>
-        <div class="actions">
-          <a class="button" href={room.url}>Go to the hall's website</a>
-          <button class="button plain" type="button" data-copy hidden>Copy these questions</button>
-          <span role="status" data-copied></span>
-        </div>
-      </section>
       <section>
         <p>We last checked this page against the hall's website on {day(checkedOn)}. <a href={issue}>Report a mistake</a></p>
       </section>
@@ -141,6 +172,18 @@ const schemas = [
     </form>
   </div>
 
+  <section class="to-ask" aria-labelledby="ask-first">
+    <div class="wrap">
+      <h2 id="ask-first">What to ask before you book</h2>
+      <ul class="questions" data-questions>{questions.map(q => <li>{q}</li>)}</ul>
+      <div class="actions">
+        <a class="button go" href={room.url}>Go to the hall's website</a>
+        <button class="button outline" type="button" data-copy hidden>Copy these questions</button>
+        <span role="status" data-copied></span>
+      </div>
+    </div>
+  </section>
+
   {related.length > 0 && (
     <section class="section wrap" aria-labelledby="related">
       <h2 id="related">Other rooms in {room.cityName}</h2>
@@ -151,6 +194,7 @@ const schemas = [
 </Layout>
 
 <script>
+  import '../../scripts/room-size.ts';
   import { money } from '../../lib/pricing.mjs';
   import { price } from '../../lib/search.mjs';
 

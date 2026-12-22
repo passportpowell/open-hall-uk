@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PageHead from '../../components/PageHead.astro';
+import Room from '../../components/Room.astro';
 import { cities, rooms, checkedOn, p06Meta } from '../../lib/directory.mjs';
 import { withBase, breadcrumbSchema, collectionItemListSchema, datasetSchema, faqSchema } from '../../lib/seo.mjs';
 
@@ -30,19 +31,20 @@ const schemas = [
 >
   <PageHead title="Food hygiene ratings for community halls" here="Food hygiene ratings">
     <p>{venues.length} halls have a kitchen, cafe or lunch club on the official food hygiene register. We copied these ratings on {date(p06Meta.syncedAtUtc)}, so follow the link for the latest.</p>
+    <Room slot="art" people={16} event="party" wide={[560, 260]} narrow={null} />
   </PageHead>
   <div class="wrap section">
     <div class="table-wrap" tabindex="0" role="region" aria-label="Food hygiene ratings by hall">
-      <table>
-        <thead><tr><th scope="col">Hall</th><th scope="col">City</th><th scope="col">Rating</th><th scope="col">Inspected</th><th scope="col">Registered as</th></tr></thead>
-        <tbody>
+      <table class="ratings" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Hall</th><th scope="col" role="columnheader">City</th><th scope="col" role="columnheader">Rating</th><th scope="col" role="columnheader">Inspected</th><th scope="col" role="columnheader">Registered as</th></tr></thead>
+        <tbody role="rowgroup">
           {venues.map(r => (
-            <tr>
-              <th scope="row"><a href={withBase(`/venues/${r.id}/`, base)}>{r.venue}</a></th>
-              <td>{r.cityName}</td>
-              <td>{/^\d$/.test(String(r.fsa.ratingValue)) ? `${r.fsa.ratingValue} out of 5` : r.fsa.ratingValue}</td>
-              <td>{date(r.fsa.ratingDate)}</td>
-              <td><a href={r.fsa.sourceUrl}>{r.fsa.businessName}</a></td>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href={withBase(`/venues/${r.id}/`, base)}>{r.venue}</a></th>
+              <td role="cell">{r.cityName}</td>
+              <td role="cell">{/^\d$/.test(String(r.fsa.ratingValue)) ? `${r.fsa.ratingValue} out of 5` : r.fsa.ratingValue}</td>
+              <td role="cell" data-label="Inspected">{date(r.fsa.ratingDate)}</td>
+              <td role="cell" data-label="Registered as"><a href={r.fsa.sourceUrl}>{r.fsa.businessName}</a></td>
             </tr>
           ))}
         </tbody>

@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Court from '../components/Court.astro';
+import Room from '../components/Room.astro';
 import Finder from '../components/Finder.astro';
 import CityTable from '../components/CityTable.astro';
 import { rooms, cities, checkedOn } from '../lib/directory.mjs';
@@ -36,11 +36,10 @@ const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' }).format(new 
   schemas={schemas}
   activeNav="home"
 >
-  <div class="floor home-floor">
-    <Court />
+  <div class="stage">
     <div class="wrap">
       <h1>Find a community hall to hire</h1>
-      <p class="lead">Tell us about your event. We'll show you halls that fit, what they cost and anything you should ask first.</p>
+      <p class="lead">Tell us who's coming and we'll put the chairs out, then show you halls that fit and what they cost.</p>
       <form class="ask" data-ask>
         <label for="ask">What do you need a hall for?</label>
         <div class="ask-row">
@@ -50,6 +49,13 @@ const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' }).format(new 
         <p class="ask-help" id="ask-help">Say where, how many people, how long and your budget. Leave out names and contact details.</p>
         <noscript><p class="ask-help">Searching needs JavaScript. You can still browse every hall below.</p></noscript>
       </form>
+    </div>
+  </div>
+  <div class="floor" data-setout>
+    <svg class="boards" aria-hidden="true"><rect width="100%" height="100%" fill="url(#parquet)" /></svg>
+    <div class="wrap">
+      <Room people={60} event="party" />
+      <p class="floor-note" data-setout-note>60 chairs, set out for a party.</p>
       <div class="examples">
         <span>Try one:</span>
         {examples.map(text => <button type="button" data-example>{text}</button>)}
@@ -72,3 +78,6 @@ const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' }).format(new 
     </div>
   </section>
 </Layout>
+<script>
+  import '../scripts/set-out.ts';
+</script>

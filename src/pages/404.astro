@@ -1,12 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHead from '../components/PageHead.astro';
+import Room from '../components/Room.astro';
 import { cities } from '../lib/directory.mjs';
 import { withBase } from '../lib/seo.mjs';
 const base = import.meta.env.BASE_URL;
 ---
 <Layout title="Page Not Found | Open Hall UK" description="We can't find that page. Search for a community hall or choose a city." path="/404.html" robots="noindex, follow">
-  <PageHead title="We can't find that page" here="Page not found"><p>The hall may have been removed, or the link may be wrong.</p></PageHead>
+  <PageHead title="We can't find that page" here="Page not found"><p>The hall may have been removed, or the link may be wrong.</p>
+    <Room slot="art" people={1} wide={[360, 240]} narrow={null} largest={190} />
+  </PageHead>
   <div class="wrap section">
     <a class="button" href={withBase('/', base)}>Search for a hall</a>
     <nav class="city-links" aria-label="Cities">{cities.map(c => <a href={withBase(`/${c.slug}/`, base)}>{c.name}</a>)}</nav>

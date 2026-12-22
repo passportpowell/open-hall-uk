@@ -6,11 +6,13 @@ const base = import.meta.env.BASE_URL;
 const cash = (p: number | null) => (p == null ? 'None published' : money(p));
 const rows = cities.map(city => ({ city, stats: getCityStats(city.slug) }))
   .sort((a, b) => a.stats.medianOneOff - b.stats.medianOneOff);
+const top = Math.max(...rows.map(r => r.stats.maxHourly));
+const at = (p: number) => `${((p / top) * 100).toFixed(1)}%`;
 ---
 <div class="table-wrap" tabindex="0" role="region" aria-label="Hall hire prices by city">
-  <table>
+  <table class="cities">
     <thead>
-      <tr><th scope="col">City</th><th scope="col" class="num">Rooms</th><th scope="col" class="num">Cheapest hour</th><th scope="col" class="num">Typical one-off hour</th><th scope="col" class="num">Typical weekly hour</th></tr>
+      <tr><th scope="col">City</th><th scope="col" class="num">Rooms</th><th scope="col" class="num">Cheapest hour</th><th scope="col" class="num">Typical one-off hour</th><th scope="col" class="num">Typical weekly hour</th><th scope="col" class="spread-head">Lowest to highest hour</th></tr>
     </thead>
     <tbody>
       {rows.map(({ city, stats }) => (
@@ -18,10 +20,19 @@ const rows = cities.map(city => ({ city, stats: getCityStats(city.slug) }))
           <th scope="row"><a href={withBase(`/${city.slug}/`, base)}>{city.name}</a></th>
           <td class="num">{stats.roomCount}</td>
           <td class="num">{cash(stats.minHourly)}</td>
-          <td class="num">{cash(stats.medianOneOff)}</td>
+          <td class="num strong">{cash(stats.medianOneOff)}</td>
           <td class="num">{cash(stats.medianWeekly)}</td>
+          <td class="spread-cell">
+            <span class="sr">{cash(stats.minHourly)} to {cash(stats.maxHourly)}</span>
+            <span class="spread" aria-hidden="true">
+              <span class="line" style={`left:${at(stats.minHourly)};right:calc(100% - ${at(stats.maxHourly)})`}></span>
+              {stats.medianOneOff != null && <span class="middle" style={`left:${at(stats.medianOneOff)}`}></span>}
+              <span class="most" style={`left:${at(stats.maxHourly)}`}>{cash(stats.maxHourly)}</span>
+            </span>
+          </td>
         </tr>
       ))}
     </tbody>
   </table>
 </div>
+<p class="key" aria-hidden="true"><span class="middle"></span> Typical one-off price</p>
