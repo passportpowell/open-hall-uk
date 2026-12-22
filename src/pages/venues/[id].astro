@@ -5,6 +5,7 @@ import HallRow from '../../components/HallRow.astro';
 import Room from '../../components/Room.astro';
 import Stacks from '../../components/Stacks.astro';
 import Mark from '../../components/Mark.astro';
+import SeatTools from '../../components/SeatTools.astro';
 import { rooms, getRelatedRooms, checkedOn } from '../../lib/directory.mjs';
 import { describeRate, money } from '../../lib/pricing.mjs';
 import { withBase, breadcrumbSchema, venueSchema, REPO_ISSUES_URL } from '../../lib/seo.mjs';
@@ -73,6 +74,7 @@ const schemas = [
     </div>
   </PageHead>
   <div class="floor hall-floor" data-room-size data-seats={room.seats ?? ''}>
+    {room.seats && <canvas class="hall-canvas" data-hall-canvas aria-hidden="true"></canvas>}
     <svg class="boards" aria-hidden="true"><rect width="100%" height="100%" fill="url(#parquet)" /></svg>
     <div class="wrap">
       {room.seats ? (
@@ -85,8 +87,12 @@ const schemas = [
               <input id="coming" type="number" min="1" max="2000" inputmode="numeric">
               <p role="status" data-coming-note></p>
             </div>
+            <fieldset class="layouts" data-layouts hidden>
+              <legend>Set it out as</legend>
+              {[['', 'Rows'], ['party', 'Tables'], ['class', 'Circle'], ['meeting', 'Meeting']].map(([value, label]) => <label class="chip"><input type="radio" name="layout" value={value} checked={!value}><span>{label}</span></label>)}
+            </fieldset>
           </div>
-          <Room people={room.seats} wide={[860, 330]} narrow={[350, 230]} largest={105} />
+          <div class="size-art"><Room people={room.seats} wide={[860, 420]} narrow={[350, 260]} largest={105} /><SeatTools /></div>
         </>
       ) : (
         <>
@@ -145,6 +151,7 @@ const schemas = [
 
     <form class="calc" data-calc data-room={JSON.stringify(calcData)}>
       <h2>Work out the cost</h2>
+      <p class="from-search" data-from-search hidden></p>
       <div class="field">
         <label for="c-type">Type of booking</label>
         <select id="c-type" name="hireType">
@@ -152,22 +159,24 @@ const schemas = [
           <option value="weekly" selected={room.oneOff == null && room.weekly != null}>Every week</option>
         </select>
       </div>
-      <div class="pair">
-        <div class="field"><label for="c-hours">Hours</label><input id="c-hours" name="hours" type="number" min="0.5" max="12" step="0.5" value="4" inputmode="decimal"></div>
-        <div class="field" data-weeks hidden><label for="c-weeks">Weeks</label><input id="c-weeks" name="sessions" type="number" min="1" max="52" value="12" inputmode="numeric"></div>
+      <div class="field">
+        <label for="c-hours">Hours <output class="hours-now" for="c-hours" data-hours>4</output></label>
+        <input id="c-hours" name="hours" type="range" min="0.5" max="12" step="0.5" value="4">
       </div>
-      <div class="field" data-when>
-        <label for="c-when">When?</label>
-        <select id="c-when" name="when">
-          <option value="any">Not sure yet</option>
-          <option value="weekday">Weekday daytime</option>
-          <option value="evening">Weekday evening</option>
-          <option value="saturday">Saturday daytime</option>
-          <option value="saturday-evening">Saturday evening</option>
-          <option value="sunday-evening">Sunday evening</option>
-          <option value="weekend">Any time at the weekend</option>
-        </select>
-      </div>
+      <div class="field" data-weeks hidden><label for="c-weeks">Weeks</label><input id="c-weeks" name="sessions" type="number" min="1" max="52" value="12" inputmode="numeric"></div>
+      <fieldset class="field week" data-week>
+        <legend>When?</legend>
+        <div class="week-grid">
+          <span></span><span aria-hidden="true">Mon to Fri</span><span aria-hidden="true">Sat</span><span aria-hidden="true">Sun</span>
+          {[['Day', 'daytime', ['weekday', 'saturday', 'weekend']], ['Evening', 'evening', ['evening', 'saturday-evening', 'sunday-evening']]].map(([label, word, times]) => (
+            <>
+              <span aria-hidden="true">{label}</span>
+              {(times as string[]).map((value, i) => <label class="slot-time"><input type="radio" name="when" value={value} aria-label={`${['Monday to Friday', 'Saturday', 'Sunday'][i]} ${word}`} aria-describedby={`t-${value}`}><span id={`t-${value}`} data-slot={value}></span></label>)}
+            </>
+          ))}
+        </div>
+        <label class="tick"><input type="radio" name="when" value="any" checked>Not sure yet</label>
+      </fieldset>
       <output aria-live="polite"><strong class="words">{rate == null ? 'Ask for a price' : `${money(rate)} an hour`}</strong><span></span></output>
     </form>
   </div>
@@ -197,11 +206,26 @@ const schemas = [
   import '../../scripts/room-size.ts';
   import { money } from '../../lib/pricing.mjs';
   import { price } from '../../lib/search.mjs';
+  import { toSentence } from '../../lib/sentence.mjs';
+  import { recall } from '../../scripts/booking';
 
   const form = document.querySelector<HTMLFormElement>('[data-calc]')!;
   const room = JSON.parse(form.dataset.room!);
   const total = form.querySelector('output strong')!;
-  const detail = form.querySelector('output span')!;
+  const detail = form.querySelector('output strong + span')!;
+  const slider = form.querySelector<HTMLInputElement>('#c-hours')!;
+
+  // Start from whatever they searched for, so the price here matches the one they clicked.
+  const search = recall();
+  let event: string | null = null, kitchen = false;
+  if (search) {
+    const set = (name: string, value: any) => { const el = form.elements.namedItem(name) as any; if (el && value != null) el.value = String(value); };
+    set('hireType', search.hireType); set('hours', search.hours); set('sessions', search.sessions); set('when', search.when);
+    ({ event, kitchen } = search as any);
+    const from = form.querySelector<HTMLElement>('[data-from-search]')!;
+    from.textContent = `Filled in from your search: ${toSentence({ ...search, city: null, budgetPence: null })}.`;
+    from.hidden = false;
+  }
   const weeks = form.querySelector<HTMLElement>('[data-weeks]')!;
   const s = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -212,7 +236,18 @@ const schemas = [
     weeks.hidden = !weekly;
     const hours = Number(data.get('hours'));
     const sessions = Number(data.get('sessions'));
-    const cost = price(room, { hireType, hours, sessions, when: String(data.get('when')) });
+    const at = (when: string) => price(room, { hireType, hours, sessions, when, event, kitchen });
+    const cost = at(String(data.get('when')));
+    form.querySelector('[data-hours]')!.textContent = String(hours);
+    slider.style.setProperty('--at', `${((hours - .5) / 11.5) * 100}%`);
+    // Every time of the week at once, so the cheap ones stand out.
+    const slots = [...form.querySelectorAll<HTMLElement>('[data-slot]')].map(el => ({ el, cost: at(el.dataset.slot!)?.perSession ?? null }));
+    const known = slots.flatMap(slot => slot.cost ?? []);
+    const [low, high] = [Math.min(...known), Math.max(...known)];
+    for (const { el, cost } of slots) {
+      el.textContent = cost == null ? 'Ask' : money(Math.round(cost / 100) * 100);
+      el.classList.toggle('low', cost != null && cost === low && low < high);
+    }
     total.classList.toggle('words', !cost);
     if (!cost) {
       total.textContent = 'Ask for a price';

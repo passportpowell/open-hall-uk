@@ -1,0 +1,22 @@
+---
+// The controls under the hall. Hidden until the page's script is ready to use them.
+const events = [['party', 'Party'], ['wedding', 'Wedding'], ['class', 'Class'], ['meeting', 'Meeting'], ['performance', 'Show'], ['sport', 'Sport']];
+---
+<form class="dock" data-dock hidden aria-label="Set out the hall">
+  <fieldset class="dock-events">
+    <legend class="sr">What's it for?</legend>
+    {events.map(([value, label]) => <label class="chip"><input type="radio" name="event" value={value} checked={value === 'party'}><span>{label}</span></label>)}
+  </fieldset>
+  <div class="dock-people">
+    <label for="d-people">People</label>
+    <input id="d-people" name="people" type="range" min="5" max="240" step="5" value="60">
+    <output for="d-people" data-people>60</output>
+  </div>
+  <fieldset class="dock-extras">
+    <legend class="sr">What else do you need?</legend>
+    <label class="chip"><input type="checkbox" name="stepFree"><span>Step-free</span></label>
+    <label class="chip"><input type="checkbox" name="kitchen"><span>Kitchen</span></label>
+    <label class="chip"><input type="checkbox" name="evening"><span>Evening</span></label>
+  </fieldset>
+  <button class="button dock-go" type="submit" data-dock-go>See the halls</button>
+</form>

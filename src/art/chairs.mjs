@@ -116,7 +116,8 @@ function sidelines(n) {
 
 export const MOST_DRAWN = 240;
 
-function plan(n, event, shape) {
+/** Places for `n` chairs, in metres. Shared by the drawings and the 3D hall. */
+export function plan(n, event, shape) {
   if (event === 'party') return roundTables(n, shape);
   if (event === 'class') return n <= 60 ? circle(n) : rows(n, shape);
   if (event === 'meeting') return n <= 40 ? boardroom(n) : rows(n, shape);

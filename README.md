@@ -8,6 +8,10 @@ Find a community hall in ten UK cities. Describe your event in plain words, and 
 
 That becomes a set of filters you can see and change, two halls that fit with a price for each, and two more that might fit once you've asked them something.
 
+## The 3D hall
+
+The home and hall pages set out a 3D hall for your booking. The search box, the controls and the room describe the same thing, so changing one changes the others. Sit in any chair, turn the lights on for an evening, compare up to three rooms side by side, and see a week of prices at once. It's built with three.js and loads after the page works. See `DESIGN.md`.
+
 ## How the search works
 
 ```mermaid

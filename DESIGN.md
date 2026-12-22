@@ -66,10 +66,28 @@ Both are self-hosted under the SIL Open Font License 1.1, from the Fontsource pa
 - Results have four columns on a desktop: size, name and questions, access, price. On a phone the name comes first, then size beside price and access.
 - Controls are at least 44px high.
 
+## The hall in 3D
+
+The home page and hall pages open on a real 3D hall, in `src/scripts/hall-3d.ts`. It uses the same seating plans as the drawings, in metres, so 60 people always means 60 places.
+
+- **One booking, three ways to change it.** The search box, the controls and the room stay in step. Move the slider and the sentence rewrites itself. `src/lib/sentence.mjs` writes it and `readQuery` reads it back, with a test over every combination.
+- **Take a seat.** Choose any chair to see the hall from it. Drag to look round. Buttons do the same without a mouse, and Escape stands you up.
+- **Evening** turns the lights on, because evening prices are often different.
+- **The words come first.** The room is fitted into whatever space the page leaves it, on any screen.
+- **It costs nothing when idle.** It draws only when something changes, and stops when it's off screen.
+- **It is an extra.** The 3D file (about 147 KB compressed) loads after the page works. Without WebGL, with data saver on, or without JavaScript, the drawing stays.
+
+## Tools for choosing
+
+- **Compare** up to three rooms, priced for the same booking. The link can be shared.
+- **A week of prices** on each hall page, so the cheap times stand out.
+- **The search follows you.** A hall page starts from what you searched for. It's kept in the tab and goes when the tab closes.
+- **The map** and the city table light up together.
+
 ## Motion
 
-One moment: the chairs are set down on the home page, once on arrival and again when the number changes. It uses position and opacity only. With reduced motion set, they are simply there.
+The chairs move because the booking changed: they're set down, slide to a new layout or leave. The camera moves only when you sit, stand or drag. Pages fade into each other. With reduced motion set, everything is simply there.
 
 ## Artwork
 
-All of it is drawn in code for this site, in `src/art/chairs.mjs`. One chair is described in metres and turned to sixteen directions. The same code draws the page when the site is built and updates it in the browser, so it works without JavaScript. The wheelchair mark is our own drawing of the familiar symbol. No photos, stock art or outside scripts.
+All of it is drawn in code for this site, in `src/art/chairs.mjs`. One chair is described in metres and turned to sixteen directions. The same code draws the page when the site is built and updates it in the browser, so it works without JavaScript. The wheelchair mark is our own drawing of the familiar symbol. No photos, stock art or outside scripts. The 3D hall is built from the same measurements with three.js (MIT). The map outline is from Natural Earth (public domain).

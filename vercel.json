@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
   "installCommand": "npm ci",
-  "buildCommand": "npm test && SITE_URL=https://open-hall-uk-design-two.vercel.app BASE_PATH= npm run build",
+  "buildCommand": "npm test && SITE_URL=https://open-hall-uk-design-two-b.vercel.app BASE_PATH= npm run build",
   "outputDirectory": "dist",
   "trailingSlash": true,
   "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }]

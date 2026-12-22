@@ -3,7 +3,9 @@ import { combine } from '../lib/combine.mjs';
 import { readQuery } from '../lib/read-query.mjs';
 import { findHalls } from '../lib/search.mjs';
 import { describeRate, money } from '../lib/pricing.mjs';
+import { toSentence } from '../lib/sentence.mjs';
 import { block } from '../art/chairs.mjs';
+import { remember } from './booking';
 
 type Criteria = typeof EMPTY & Record<string, any>;
 const FIRST_SHOWN = 12;
@@ -23,6 +25,8 @@ function start(root: HTMLElement) {
   const form = $<HTMLFormElement>('[data-filters]');
   const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | null;
   const { city: fixedCity, lock } = root.dataset;
+  const ask = document.querySelector<HTMLFormElement>('[data-ask]');
+  const box = ask?.querySelector('textarea');
 
   // What the visitor told us in words but has no control in the form.
   let extra: Partial<Criteria> = {};
@@ -121,6 +125,16 @@ function start(root: HTMLElement) {
     return !bad;
   }
 
+  /** Keep the search in the page address, so Back returns to it and it can be shared. */
+  function keep(c: Criteria | null) {
+    root.dispatchEvent(new CustomEvent('halls:priced', { detail: c }));
+    remember(c);
+    if (fixedCity || lock || !ask) return;
+    const url = new URL(location.href);
+    if (c) url.searchParams.set('q', toSentence(c)); else url.searchParams.delete('q');
+    history.replaceState(history.state, '', url);
+  }
+
   function render() {
     $('[data-weeks]').hidden = field('hireType')!.value !== 'weekly';
     if (touched && !checkNumbers()) {
@@ -149,9 +163,11 @@ function start(root: HTMLElement) {
       $('[data-group="fits"] [data-title]').hidden = true;
       $('[data-count]').textContent = `${plural(ids('room').length, 'room')} to hire`;
       $('[data-basis]').textContent = 'Published hourly rates. Check the price with the hall before you book.';
+      keep(null);
       return;
     }
 
+    keep(c);
     const result = findHalls(rooms, c);
     const groups: [string, any[]][] = [['fits', result.fits], ['ask', result.ask], ['services', result.services]];
     for (const [name, items] of groups) {
@@ -273,8 +289,6 @@ function start(root: HTMLElement) {
   });
   $('[data-more]').addEventListener('click', () => { expanded = true; render(); });
 
-  const ask = document.querySelector<HTMLFormElement>('[data-ask]');
-  const box = ask?.querySelector('textarea');
 
   /** Anything the visitor does after a search makes a late AI answer out of date, so drop it. */
   let checking: AbortController | null = null;
@@ -304,19 +318,22 @@ function start(root: HTMLElement) {
     .filter(key => JSON.stringify(before[key as keyof Criteria]) !== JSON.stringify(after[key as keyof Criteria]))
     .map(key => NAMES[key]))];
 
-  async function search(text: string) {
+  async function search(text: string, { check = true, move = true } = {}) {
     const query = text.trim().slice(0, 300);
     if (!query) { box?.focus(); return; }
     stopChecking();
 
     // Show an answer straight away from fixed rules, then let the AI check the reading.
     const first = readQuery(query) as Criteria;
-    const api = root.dataset.api;
+    const api = check ? root.dataset.api : '';
+    document.dispatchEvent(new Event('hall:asked'));
     apply(first);
     explain(first, api ? 'The AI is checking we read that right. It can take up to a minute.' : 'If we got something wrong, change it in the filters.');
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    root.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-    $('[data-count]').focus({ preventScroll: true });
+    if (move) {
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      root.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+      $('[data-count]').focus({ preventScroll: true });
+    }
     if (!api) return;
 
     const mine = checking = new AbortController();
@@ -345,5 +362,8 @@ function start(root: HTMLElement) {
   wide.addEventListener('change', fold);
   fold();
   form.hidden = false;
-  render();
+  // A search from the address was already checked, or came from a friend. Don't spend an AI check on it.
+  const shared = ask && new URLSearchParams(location.search).get('q')?.slice(0, 300);
+  if (shared && box) { box.value = shared; void search(shared, { check: false, move: false }); }
+  else render();
 }

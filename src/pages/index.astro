@@ -1,6 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Room from '../components/Room.astro';
+import Dock from '../components/Dock.astro';
+import SeatTools from '../components/SeatTools.astro';
+import CityMap from '../components/CityMap.astro';
 import Finder from '../components/Finder.astro';
 import CityTable from '../components/CityTable.astro';
 import { rooms, cities, checkedOn } from '../lib/directory.mjs';
@@ -36,7 +39,9 @@ const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' }).format(new 
   schemas={schemas}
   activeNav="home"
 >
-  <div class="stage">
+  <div class="hero" data-hero>
+  <canvas class="hall-canvas" data-hall-canvas aria-hidden="true"></canvas>
+  <div class="stage" data-stage>
     <div class="wrap">
       <h1>Find a community hall to hire</h1>
       <p class="lead">Tell us who's coming and we'll put the chairs out, then show you halls that fit and what they cost.</p>
@@ -55,19 +60,21 @@ const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' }).format(new 
     <svg class="boards" aria-hidden="true"><rect width="100%" height="100%" fill="url(#parquet)" /></svg>
     <div class="wrap">
       <Room people={60} event="party" />
-      <p class="floor-note" data-setout-note>60 chairs, set out for a party.</p>
+      <div class="floor-line"><p class="floor-note" data-setout-note role="status">60 chairs, set out for a party.</p><SeatTools /></div>
+      <Dock />
       <div class="examples">
         <span>Try one:</span>
         {examples.map(text => <button type="button" data-example>{text}</button>)}
       </div>
     </div>
   </div>
+  </div>
 
   <Finder rooms={rooms} searchable />
 
   <section class="section wrap" aria-labelledby="cities">
     <h2 id="cities">Hall hire in ten cities</h2>
-    <CityTable />
+    <div class="city-pair" data-city-pair><CityMap /><div><CityTable /></div></div>
   </section>
 
   <section class="section wrap split" aria-labelledby="about">
@@ -79,5 +86,6 @@ const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' }).format(new 
   </section>
 </Layout>
 <script>
-  import '../scripts/set-out.ts';
+  import '../scripts/hero.ts';
+  import '../scripts/city-map.ts';
 </script>

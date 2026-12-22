@@ -16,7 +16,7 @@ const at = (p: number) => `${((p / top) * 100).toFixed(1)}%`;
     </thead>
     <tbody>
       {rows.map(({ city, stats }) => (
-        <tr>
+        <tr data-city={city.slug}>
           <th scope="row"><a href={withBase(`/${city.slug}/`, base)}>{city.name}</a></th>
           <td class="num">{stats.roomCount}</td>
           <td class="num">{cash(stats.minHourly)}</td>

@@ -100,8 +100,23 @@ const endpoint = searchable ? import.meta.env.PUBLIC_SEARCH_API ?? '' : '';
     </section>
     <button class="button plain more" type="button" data-more hidden></button>
   </div>
+  <div class="tray" data-tray hidden role="region" aria-label="Halls to compare">
+    <p role="status" data-tray-note></p>
+    <button class="button go" type="button" data-compare>Compare</button>
+    <button class="link-button" type="button" data-tray-clear>Clear</button>
+  </div>
+  <dialog class="compare" data-compare-box aria-labelledby="compare-title">
+    <div class="compare-head">
+      <h2 id="compare-title">Side by side</h2>
+      <button class="button plain" type="button" data-copy-link>Copy link</button>
+      <button class="button" type="button" data-close>Close</button>
+    </div>
+    <p class="basis" data-compare-basis></p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison"><table data-compare-table></table></div>
+  </dialog>
   <script type="application/json" data-rooms set:html={JSON.stringify(data).replace(/</g, '\\u003c')}></script>
 </div>
 <script>
+  import '../scripts/compare.ts';
   import '../scripts/finder.ts';
 </script>

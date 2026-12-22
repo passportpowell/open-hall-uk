@@ -31,6 +31,7 @@ const words: Record<string, string[]> = {
     <li class={room.accessibleToilet === 'unknown' ? 'unsure' : ''}><Mark value={room.accessibleToilet} />{words[room.accessibleToilet][1]}</li>
     {room.kitchen === 'yes' && <li><Mark value="yes" />Kitchen</li>}
   </ul>
+  <label class="pick" data-pick hidden><input type="checkbox" value={room.id} aria-label={`Compare ${room.venue}, ${room.room}`}>Compare</label>
   <ul class="asks" data-asks hidden></ul>
   <p class="notes" data-notes hidden={!room.otherRates.length}>{room.otherRates.map(describeRate).join('. ')}</p>
 </li>
