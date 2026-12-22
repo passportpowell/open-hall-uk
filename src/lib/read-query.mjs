@@ -64,9 +64,10 @@ export function readQuery(query) {
   const weekly = /\b(weekly|every week|each week|regular|term|every (mon|tues|wednes|thurs|fri|satur|sun)day|(mon|tues|wednes|thurs|fri|satur|sun)days|recurring)\b/.test(text) || Boolean(sessions);
 
   const saturday = /\bsat(urday)?s?\b/.test(text);
-  const evening = /\b(evenings?|nights?|tonight)\b|\b([6-9]|1[01])\s*pm\b/.test(text);
+  const evening = /\b(evenings?|nights?|tonight)\b|\b([6-9]|1[01])(?:[:.]\d{2})?\s*pm\b|\b(1[89]|2[0-3])[:.][0-5]\d\b/.test(text);
   const when = saturday && evening ? 'saturday-evening'
     : saturday ? 'saturday'
+    : /\bsun(day)?s?\b/.test(text) && evening ? 'sunday-evening'
     : /\b(weekend|sunday)s?\b/.test(text) ? 'weekend'
     : evening ? 'evening'
     : /\b(weekday|daytime|(mon|tues|wednes|thurs|fri)day)s?\b/.test(text) ? 'weekday' : null;

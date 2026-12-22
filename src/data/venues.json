@@ -45,7 +45,7 @@
     "room": "Priory Room & Kitchen",
     "seats": 16,
     "accessibleToilet": "yes",
-    "roomAccess": "yes",
+    "roomAccess": "unknown",
     "weekly": 3500,
     "oneOff": 3600,
     "oneOffFee": null,
@@ -540,7 +540,7 @@
     "eventRates": {
       "party": {
         "minTotal": 12000,
-        "note": "Children's party packages start at about £120"
+        "ask": "Party packages start at about £120, so ask for the exact price"
       }
     },
     "discount": null,
@@ -557,7 +557,7 @@
     "postcode": "BS5 7AA",
     "room": "Main Hall",
     "seats": 80,
-    "accessibleToilet": "yes",
+    "accessibleToilet": "unknown",
     "roomAccess": "yes",
     "weekly": 2600,
     "oneOff": 3000,
@@ -718,7 +718,7 @@
     "room": "Main Hall",
     "seats": 80,
     "accessibleToilet": "yes",
-    "roomAccess": "yes",
+    "roomAccess": "unknown",
     "weekly": 3500,
     "oneOff": 3500,
     "oneOffFee": 2000,
@@ -736,7 +736,11 @@
     "privateParties": "unknown",
     "eventRates": {
       "party": {
-        "note": "Children's party package is £125 for 4 hours"
+        "note": "Children's party package is £125 for 4 hours",
+        "childPackage": {
+          "flat": 12500,
+          "hours": 4
+        }
       }
     },
     "discount": null,
@@ -754,7 +758,7 @@
     "room": "Large Meeting Room",
     "seats": 20,
     "accessibleToilet": "yes",
-    "roomAccess": "yes",
+    "roomAccess": "unknown",
     "weekly": 2500,
     "oneOff": 2500,
     "oneOffFee": null,
@@ -894,7 +898,7 @@
     "room": "Activity & Meeting Room",
     "seats": 30,
     "accessibleToilet": "yes",
-    "roomAccess": "yes",
+    "roomAccess": "unknown",
     "weekly": 2000,
     "oneOff": 2000,
     "oneOffFee": null,
@@ -1401,7 +1405,8 @@
     "privateParties": "unknown",
     "notAt": [
       "evening",
-      "saturday-evening"
+      "saturday-evening",
+      "sunday-evening"
     ],
     "discount": null,
     "eventRates": {},
@@ -1509,7 +1514,8 @@
     "privateParties": "unknown",
     "notAt": [
       "evening",
-      "saturday-evening"
+      "saturday-evening",
+      "sunday-evening"
     ],
     "discount": null,
     "eventRates": {},
@@ -1709,7 +1715,11 @@
     "privateParties": "unknown",
     "eventRates": {
       "party": {
-        "note": "Children's party package is £54 for 3 hours"
+        "note": "Children's party package is £54 for 3 hours",
+        "childPackage": {
+          "flat": 5400,
+          "hours": 3
+        }
       }
     },
     "discount": null,
@@ -1727,7 +1737,7 @@
     "room": "Meeting Room",
     "seats": 24,
     "accessibleToilet": "yes",
-    "roomAccess": "yes",
+    "roomAccess": "unknown",
     "weekly": 1300,
     "oneOff": 1300,
     "oneOffFee": null,
@@ -1822,7 +1832,7 @@
     "postcode": "LS13 4RF",
     "room": "Main Hall",
     "seats": 80,
-    "accessibleToilet": "yes",
+    "accessibleToilet": "unknown",
     "roomAccess": "yes",
     "weekly": null,
     "oneOff": null,
@@ -1991,7 +2001,7 @@
     "postcode": "G41 2PE",
     "room": "Upstairs Meeting Room",
     "seats": 20,
-    "accessibleToilet": "yes",
+    "accessibleToilet": "unknown",
     "roomAccess": "unknown",
     "weekly": 1500,
     "oneOff": 1500,
@@ -2024,7 +2034,7 @@
     "room": "Large Church Hall",
     "seats": 70,
     "accessibleToilet": "yes",
-    "roomAccess": "yes",
+    "roomAccess": "unknown",
     "weekly": 1800,
     "oneOff": 1800,
     "oneOffFee": null,
@@ -2110,7 +2120,8 @@
     "notAt": [
       "saturday",
       "saturday-evening",
-      "weekend"
+      "weekend",
+      "sunday-evening"
     ],
     "startsFrom": true,
     "discount": null,
@@ -2127,7 +2138,7 @@
     "room": "Main Hall & Community Rooms",
     "seats": 100,
     "accessibleToilet": "yes",
-    "roomAccess": "yes",
+    "roomAccess": "unknown",
     "weekly": null,
     "oneOff": null,
     "oneOffFee": null,
@@ -2431,7 +2442,7 @@
     "room": "Main Hall",
     "seats": 100,
     "accessibleToilet": "yes",
-    "roomAccess": "yes",
+    "roomAccess": "unknown",
     "weekly": 2300,
     "oneOff": 2300,
     "oneOffFee": null,
@@ -2462,7 +2473,7 @@
     "postcode": "S10 2QQ",
     "room": "Garden or Committee Room",
     "seats": 24,
-    "accessibleToilet": "yes",
+    "accessibleToilet": "unknown",
     "roomAccess": "unknown",
     "weekly": 1500,
     "oneOff": 1500,
@@ -2591,7 +2602,7 @@
     "room": "Large Back Room",
     "seats": 24,
     "accessibleToilet": "yes",
-    "roomAccess": "yes",
+    "roomAccess": "unknown",
     "weekly": 1000,
     "oneOff": 1000,
     "oneOffFee": null,
@@ -2690,7 +2701,7 @@
     "room": "Main Hall",
     "seats": 80,
     "accessibleToilet": "yes",
-    "roomAccess": "yes",
+    "roomAccess": "unknown",
     "weekly": 2000,
     "oneOff": 2000,
     "oneOffFee": null,
@@ -2709,7 +2720,8 @@
     "notAt": [
       "saturday",
       "saturday-evening",
-      "weekend"
+      "weekend",
+      "sunday-evening"
     ],
     "kitchenFee": {
       "unknown": true
@@ -2762,7 +2774,7 @@
     "room": "Riverside Warehouse Hall",
     "seats": 100,
     "accessibleToilet": "yes",
-    "roomAccess": "yes",
+    "roomAccess": "unknown",
     "weekly": 4000,
     "oneOff": 4000,
     "oneOffFee": null,
@@ -2796,7 +2808,7 @@
     "room": "Small Meeting / 1-to-1 Room",
     "seats": 12,
     "accessibleToilet": "yes",
-    "roomAccess": "yes",
+    "roomAccess": "unknown",
     "weekly": 1000,
     "oneOff": 1000,
     "oneOffFee": null,

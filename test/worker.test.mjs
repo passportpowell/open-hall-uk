@@ -62,9 +62,10 @@ test('counts visitors by a code that changes daily and is never their address', 
   await send({ query: 'hall' }, { now: day });
   await send({ query: 'hall' }, { now: day + 1000 });
   await send({ query: 'hall' }, { now: day + 86400000 });
-  const [a, b, c] = calls.visitors;
+  const [[a], [b], [c, before]] = calls.visitors;
   assert.equal(a, b);
   assert.notEqual(a, c);
+  assert.equal(before, a);
   assert.ok(!a.includes('203.0.113'));
 });
 
@@ -85,6 +86,12 @@ test('limits hold for the site and for one visitor', () => {
   assert.equal(decide(uses(LIMITS.visitorDay, 'a'), 'b', now), true);
   assert.equal(decide(uses(LIMITS.visitorMinute, 'a', now - 1000), 'a', now), false);
   assert.equal(decide(uses(LIMITS.siteMinute, 'b', now - 1000), 'a', now), false);
+});
+
+test('one visitor cannot start again at midnight', () => {
+  const uses = Array.from({ length: LIMITS.visitorMinute }, () => ({ at: 1e12 - 1000, visitor: 'old' }));
+  assert.equal(decide(uses, ['new', 'old'], 1e12), false);
+  assert.equal(decide(uses, ['other', 'other-old'], 1e12), true);
 });
 
 test('limits do not reset at midnight', () => {

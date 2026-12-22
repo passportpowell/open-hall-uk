@@ -7,7 +7,7 @@ import { describeRate, money } from '../lib/pricing.mjs';
 type Criteria = typeof EMPTY & Record<string, any>;
 const FIRST_SHOWN = 12;
 const CITY: Record<string, string> = { london: 'London', bristol: 'Bristol', manchester: 'Manchester', birmingham: 'Birmingham', edinburgh: 'Edinburgh', leeds: 'Leeds', glasgow: 'Glasgow', newcastle: 'Newcastle', sheffield: 'Sheffield', cardiff: 'Cardiff' };
-const WHEN: Record<string, string> = { weekday: 'on a weekday', evening: 'on a weekday evening', saturday: 'on a Saturday', 'saturday-evening': 'on a Saturday evening', weekend: 'at a weekend' };
+const WHEN: Record<string, string> = { weekday: 'on a weekday', evening: 'on a weekday evening', saturday: 'on a Saturday', 'saturday-evening': 'on a Saturday evening', 'sunday-evening': 'on a Sunday evening', weekend: 'at a weekend' };
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const list = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`);
 

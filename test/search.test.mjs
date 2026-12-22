@@ -131,3 +131,40 @@ test('finds numbers written as words', () => {
   assert.ok(numbersIn('twenty-five of us').has(25));
   assert.ok(!numbersIn('a few of us').size);
 });
+
+const result = (id, query) => assess(room(id), readQuery(query));
+
+test('a time written as 19:00 or on a Sunday evening is still an evening', () => {
+  assert.equal(result('bellfield-small', 'Edinburgh Saturday 19:00 for 2 hours').cost, null);
+  assert.equal(result('st-columbas-hall', 'Edinburgh Sunday evening for 3 hours').cost, null);
+});
+
+test('regular weekend bookings use the weekend rate', () => {
+  assert.equal(result('bristol-horfield-parish', 'Bristol every Saturday for 2 hours for 10 weeks').cost.total, 40000);
+  assert.equal(result('bristol-horfield-parish', 'Bristol every Tuesday for 2 hours for 10 weeks').cost.total, 33000);
+});
+
+test('the AI cannot swap a named city or mistake a length for a head count', () => {
+  const query = 'Bristol 80 guests for 2 hours';
+  const both = combine(readQuery(query), cleanCriteria({ city: 'leeds', people: 2 }, query), query);
+  assert.deepEqual([both.city, both.people, both.hours], ['bristol', 80, 2]);
+});
+
+test('a warning only the AI raised is kept', () => {
+  const query = 'London for 900 minutes';
+  assert.deepEqual(combine(readQuery(query), cleanCriteria({ city: 'london', hours: 15 }, query), query).outOfRange, ['hours']);
+});
+
+test('extra charges and packages become something to ask', () => {
+  const asks = (id, query, text) => { const r = result(id, query); assert.deepEqual(r.no, []); assert.ok(r.ask.some(line => line.includes(text)), id); };
+  asks('cardiff-mynachdy-hall', 'Cardiff weekday 2 hours kitchen', 'kitchen costs extra');
+  asks('manchester-ladybarn-main', "Manchester children's party for 4 hours up to £130", "children's party");
+  asks('bristol-redland-club', 'Bristol birthday party for 2 hours up to £120', 'about £120');
+});
+
+test('every access claim is backed by the note beside it', () => {
+  for (const r of rooms) {
+    if (r.accessibleToilet === 'yes') assert.match(r.accessNote, /toilet|changing places/i, r.id);
+    if (r.roomAccess === 'yes') assert.match(r.accessNote, /step-free|level|ground|wheelchair|ramp|lift|accessible entrance/i, r.id);
+  }
+});

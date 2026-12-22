@@ -30,8 +30,8 @@ The AI has one job: turning a sentence into filters. It never sees the list of h
 Some choices worth knowing about:
 
 - **Unknown is an answer.** Step-free access, toilets and kitchens are `yes`, `no` or `unknown`. A hall with an unknown goes in the "you'll need to ask" list with the question to ask.
-- **Guesses are shown.** If you don't say how long you need, the page prices 4 hours and labels it as a guess.
-- **The right price, or none.** Bramham Village Hall is £18 an hour, but £170 on a Saturday evening. Evening, weekend, party and kitchen charges are stored separately and used when they apply. If a hall's published rate doesn't cover the time you want, the page says to ask.
+- **Guesses are shown.** If you don't say how long you need, the page prices 4 hours for a one-off or 2 hours a week for a regular booking, and labels it as a guess.
+- **The right price, or none.** Bramham Village Hall is £18 an hour, but £170 on a Saturday evening. Evening, weekend, party and kitchen charges are stored separately and used when they apply. Where we know a published rate doesn't cover a time, the page says to ask.
 - **It costs nothing to run.** The service refuses to call any model that isn't free. It stops at 45 searches a day across the site, under OpenRouter's limit of 50 for free models. If the first free model is busy, the next one is tried.
 - **It still works without AI.** When the allowance runs out you keep the first answer, and the page says the AI didn't check it.
 - **Prompt injection has little to gain.** The model can only fill in a form, and each field is checked. Free text is only kept if the visitor typed those exact words.

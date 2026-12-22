@@ -13,7 +13,8 @@ export const DAY = 86400000;
 export function decide(uses, visitor, now, limits = LIMITS) {
   uses = uses.filter(use => use.at > now - DAY);
   const lastMinute = uses.filter(use => use.at > now - 60000);
-  const theirs = use => use.visitor === visitor;
+  const codes = [visitor].flat();
+  const theirs = use => codes.includes(use.visitor);
   return uses.length < limits.siteDay
     && lastMinute.length < limits.siteMinute
     && uses.filter(theirs).length < limits.visitorDay

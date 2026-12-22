@@ -1,5 +1,6 @@
 import { cleanCriteria, MAX_QUERY } from '../../src/lib/criteria.mjs';
 import { askModel } from './ask-model.mjs';
+import { DAY } from './limits.mjs';
 import { Allowance } from './allowance.mjs';
 
 export { Allowance };
@@ -57,9 +58,10 @@ export async function handle(request, env, { ask = askModel, now = Date.now() } 
   // Fail closed: if the counter cannot be reached, the AI is not called.
   let granted;
   try {
-    const visitor = await dailyCode(request.headers.get('cf-connecting-ip') ?? 'unknown', env.VISITOR_SECRET, new Date(now).toISOString().slice(0, 10));
+    const address = request.headers.get('cf-connecting-ip') ?? 'unknown';
+    const codes = await Promise.all([now, now - DAY].map(at => dailyCode(address, env.VISITOR_SECRET, new Date(at).toISOString().slice(0, 10))));
     const counter = env.ALLOWANCE.get(env.ALLOWANCE.idFromName('all'));
-    granted = await counter.take(visitor);
+    granted = await counter.take(codes);
   } catch {
     return reply(503, { error: 'unavailable' });
   }

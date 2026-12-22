@@ -5,14 +5,15 @@ export const MAX_HOURS = 12;
 export const MAX_SESSIONS = 52;
 
 /** Days and times a visitor can ask for. `any` means they did not say. */
-export const TIMES = ['any', 'weekday', 'evening', 'saturday', 'saturday-evening', 'weekend'];
+export const TIMES = ['any', 'weekday', 'evening', 'saturday', 'saturday-evening', 'weekend', 'sunday-evening'];
 
 const TIME_WORDS = {
   any: 'Set price',
   evening: 'Evenings',
   saturday: 'Saturdays',
   'saturday-evening': 'Saturday evening',
-  weekend: 'Weekends'
+  weekend: 'Weekends',
+  'sunday-evening': 'Sunday evening'
 };
 
 export function money(pence) {
@@ -52,7 +53,8 @@ const COVERS = {
   evening: ['any', 'evening'],
   saturday: ['any', 'saturday', 'weekend'],
   'saturday-evening': ['any', 'saturday-evening', 'saturday', 'weekend', 'evening'],
-  weekend: ['any', 'weekend']
+  weekend: ['any', 'weekend'],
+  'sunday-evening': ['any', 'weekend', 'evening']
 };
 
 function costOf(rate, hours) {
@@ -68,7 +70,7 @@ const TIERS = {
 };
 
 /** The hall's own rate for this time, `null` if it has none, or `false` if its rates do not stretch to this booking. */
-function specialRate(room, hours, when) {
+export function specialRate(room, hours, when) {
   const covers = COVERS[when] ?? COVERS.any;
   const rates = (room.otherRates ?? []).filter(rate => covers.includes(rate.when));
   if (!rates.length) return null;

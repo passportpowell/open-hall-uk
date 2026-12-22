@@ -33,6 +33,9 @@ const typedCity = (query, city) => (query.toLowerCase().match(/\p{L}+/gu) ?? [])
 /** Things the filters already cover, so they are not something we "can't check". */
 const COVERED = /step|wheelchair|access|toilet|kitchen/;
 
+/** The same request without its times, lengths and prices, so "80 guests for 2 hours" cannot mean 2 guests. */
+const UNITS = new RegExp(`£\\s*[\\d,.]+|\\d{1,2}[:.]\\d{2}|(\\d+(?:\\.\\d+)?|${Object.keys(WORDS).join('|')})[\\s-]*(?:and a half\\s*)?(?:hours?|hrs?|minutes?|mins?|weeks?|months?|sessions?|classes|pounds|quid|am|pm)\\b`, 'gi');
+
 /**
  * Put the two readings together. The AI copes with odd wording and changes of
  * mind. The fixed rules never invent anything. So the AI leads, but it cannot
@@ -41,10 +44,14 @@ const COVERED = /step|wheelchair|access|toilet|kitchen/;
  */
 export function combine(rules, ai, query) {
   const typed = numbersIn(query);
-  const people = ai.people > 1 && typed.has(ai.people) ? ai.people : rules.people;
+  const people = ai.people > 1 && numbersIn(query.replace(UNITS, ' ')).has(ai.people) ? ai.people : rules.people;
   const budgetPence = rules.budgetPence ?? (typed.has(ai.budgetPence / 100) ? ai.budgetPence : null);
 
-  const city = ai.city && (!rules.otherPlace || typedCity(query, ai.city)) ? ai.city : rules.city;
+  const city = ai.city && ((!rules.city && !rules.otherPlace) || typedCity(query, ai.city)) ? ai.city : rules.city;
+
+  const hours = rules.hours ?? ai.hours;
+  const sessions = rules.sessions ?? (typed.has(ai.sessions) ? ai.sessions : null);
+  const known = { people, hours, sessions, budget: budgetPence };
 
   return {
     ...rules,
@@ -52,17 +59,18 @@ export function combine(rules, ai, query) {
     otherPlace: city ? null : rules.otherPlace ?? ai.otherPlace,
     people,
     hireType: ai.hireType ?? rules.hireType,
-    hours: rules.hours ?? ai.hours,
-    sessions: rules.sessions ?? (typed.has(ai.sessions) ? ai.sessions : null),
+    hours,
+    sessions,
     budgetPence,
     budgetPer: budgetPence ? ai.budgetPer ?? rules.budgetPer ?? 'total' : null,
     budgetExclusive: rules.budgetPence ? rules.budgetExclusive : budgetPence !== null && ai.budgetExclusive,
     stepFree: rules.stepFree || ai.stepFree,
     accessibleToilet: rules.accessibleToilet || ai.accessibleToilet,
     kitchen: rules.kitchen || ai.kitchen,
-    when: ai.when ?? rules.when,
+    // A stated evening matters for price, so a vaguer day cannot replace it.
+    when: rules.when?.endsWith('evening') ? rules.when : ai.when ?? rules.when,
     event: ai.event && ai.event !== 'other' ? ai.event : rules.event,
     cannotCheck: [...new Set([...rules.cannotCheck, ...ai.cannotCheck.map(item => item.toLowerCase()).filter(item => !COVERED.test(item))])].slice(0, 4),
-    outOfRange: rules.outOfRange
+    outOfRange: [...new Set([...rules.outOfRange, ...ai.outOfRange])].filter(name => known[name] === null)
   };
 }

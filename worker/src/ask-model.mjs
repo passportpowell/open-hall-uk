@@ -18,7 +18,7 @@ const properties = {
   stepFree: { type: 'boolean' },
   accessibleToilet: { type: 'boolean' },
   kitchen: { type: 'boolean' },
-  when: choice(['weekday', 'evening', 'saturday', 'saturday-evening', 'weekend']),
+  when: choice(['weekday', 'evening', 'saturday', 'saturday-evening', 'weekend', 'sunday-evening']),
   event: choice(EVENTS),
   cannotCheck: { type: 'array', items: { type: 'string' } }
 };
@@ -40,7 +40,7 @@ sessions: number of weeks, only if they say how many.
 budgetPounds: a number. budgetPer: "hour", "session" (each week or visit) or "total". Use "total" if a budget is given with no unit.
 budgetExclusive: true only for "under", "below" or "less than".
 stepFree: they need to get in without steps, or someone uses a wheelchair. accessibleToilet: only if they mention an accessible toilet. kitchen: they need one. If they say they do not need something, it is false.
-when: "weekday" is daytime Monday to Friday, "evening" is a weekday evening, "saturday" is daytime, Sunday or an unspecified weekend time is "weekend".
+when: "weekday" is daytime Monday to Friday, "evening" is a weekday evening, "saturday" is daytime, "saturday-evening" and "sunday-evening" are after 6pm. Sunday daytime or an unspecified weekend time is "weekend".
 event: the closest kind. Yoga, dance, playgroups and rehearsals are "class".
 cannotCheck: other things they want that the form has no field for, such as parking, a stage or a bar. Copy their words, one to three words each.
 If they change their mind, use the last thing they said.`;
