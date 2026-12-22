@@ -62,37 +62,54 @@ function costOf(rate, hours) {
   return { hourly: null, total: rate.flat };
 }
 
-/**
- * Price a one-off booking for a given time, using the hall's evening or weekend
- * rate where it publishes one. Returns null when no published rate applies.
- */
-export function quoteOneOff(room, hours, when = 'any') {
-  if (!(hours > 0 && hours <= MAX_HOURS)) return null;
-  const billed = Math.max(hours, room.minHours ?? 0);
-  const covers = COVERS[when] ?? COVERS.any;
-  const special = (room.otherRates ?? [])
-    .filter(rate => covers.includes(rate.when))
-    .sort((a, b) => covers.indexOf(a.when) - covers.indexOf(b.when));
-  const specific = special.filter(rate => rate.when !== 'any');
-  const pool = specific.length ? specific : special;
+const TIERS = {
+  ...COVERS,
+  'saturday-evening': ['saturday-evening', 'saturday', 'weekend', 'evening', 'any']
+};
 
-  if (pool.length) {
-    // Named times beat general ones. Within a tier, take the shortest package that fits.
-    const order = when === 'saturday-evening' ? ['saturday-evening', 'saturday', 'weekend', 'evening', 'any'] : covers;
-    const tier = order.find(name => pool.some(rate => rate.when === name));
-    const fits = pool
-      .filter(rate => rate.when === tier)
-      .map(rate => ({ rate, cost: costOf(rate, billed) }))
-      .filter(option => option.cost)
-      .sort((a, b) => a.cost.total - b.cost.total);
-    if (!fits.length) return null;
-    const { rate, cost } = fits[0];
-    const fixedFee = room.oneOffFee ?? 0;
-    return { ...cost, billedHours: billed, fixedFee, total: cost.total + fixedFee, rate };
+/** The hall's own rate for this time, `null` if it has none, or `false` if its rates do not stretch to this booking. */
+function specialRate(room, hours, when) {
+  const covers = COVERS[when] ?? COVERS.any;
+  const rates = (room.otherRates ?? []).filter(rate => covers.includes(rate.when));
+  if (!rates.length) return null;
+  // Named times beat general ones. Within a tier, take the cheapest package that is long enough.
+  const tier = (TIERS[when] ?? TIERS.any).filter(name => name !== 'any').concat('any').find(name => rates.some(rate => rate.when === name));
+  const options = rates
+    .filter(rate => rate.when === tier)
+    .map(rate => ({ rate, cost: costOf(rate, hours) }))
+    .filter(option => option.cost)
+    .sort((x, y) => x.cost.total - y.cost.total);
+  return options[0] ?? false;
+}
+
+/**
+ * Price a one-off booking for a given time and event, using only what the hall
+ * publishes. Returns null when no published rate covers it.
+ */
+export function quoteOneOff(room, hours, when = 'any', event = null) {
+  if (!(hours > 0 && hours <= MAX_HOURS)) return null;
+  if (room.notAt?.includes(when)) return null;
+  const billed = Math.max(hours, room.minHours ?? 0);
+  const forEvent = room.eventRates?.[event];
+
+  let cost, rate = null;
+  if (forEvent?.perHour) cost = { hourly: forEvent.perHour, total: Math.round(forEvent.perHour * billed) };
+  else {
+    const special = specialRate(room, billed, when);
+    if (special === false) return null;
+    if (special) ({ rate, cost } = special);
+    else {
+      const base = estimateDetail(room, 'oneOff', billed);
+      if (!base) return null;
+      cost = { hourly: base.hourly, total: base.roomHire };
+    }
   }
 
-  const base = estimateDetail(room, 'oneOff', billed);
-  return base && { hourly: base.hourly, billedHours: billed, fixedFee: base.fixedFee, total: base.total, rate: null };
+  const raised = forEvent?.minTotal > cost.total;
+  if (raised) cost = { hourly: null, total: forEvent.minTotal };
+  const feeApplies = !room.feeOnlyAt || (COVERS[when] ?? COVERS.any).includes(room.feeOnlyAt);
+  const fixedFee = feeApplies ? room.oneOffFee ?? 0 : 0;
+  return { ...cost, billedHours: billed, fixedFee, total: cost.total + fixedFee, rate };
 }
 
 export function medianPence(values) {

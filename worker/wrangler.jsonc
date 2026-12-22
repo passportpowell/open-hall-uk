@@ -8,7 +8,7 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Allowance"] }],
   // Secrets, set with `wrangler secret put`: OPENROUTER_API_KEY, VISITOR_SECRET
   "vars": {
-    "MODEL": "z-ai/glm-5.3:free",
-    "ALLOWED_ORIGINS": "https://passportpowell.github.io"
+    "MODELS": "z-ai/glm-5.3:free,scaledown/toolcall-fast:free,scaledown/toolcall:free",
+    "ALLOWED_ORIGINS": "https://passportpowell.github.io,https://open-hall-uk-preview.vercel.app"
   }
 }

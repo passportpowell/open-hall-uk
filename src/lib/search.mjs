@@ -14,26 +14,44 @@ export function withDefaults(criteria) {
       hireType,
       hours: criteria.hours ?? DEFAULTS[hireType].hours,
       sessions: hireType === 'weekly' ? criteria.sessions ?? DEFAULTS.weekly.sessions : 1,
-      when: criteria.when ?? 'any'
+      when: criteria.when ?? 'any',
+      event: criteria.event ?? null,
+      kitchen: criteria.kitchen === true
     },
     assumed
   };
 }
 
-export function price(room, booking) {
-  if (booking.hireType === 'weekly') {
-    const hours = Math.max(booking.hours, room.minHours ?? 0);
-    const detail = estimateDetail(room, 'weekly', hours, booking.sessions);
-    return detail && { total: detail.total, perSession: detail.total / booking.sessions, hourly: detail.hourly, billedHours: hours, fixedFee: 0, rate: null };
-  }
-  const quote = quoteOneOff(room, booking.hours, booking.when);
-  return quote && { ...quote, perSession: quote.total };
+/** Times a visitor might mean when they have not named one exactly. */
+const COULD_BE = { any: ['weekday', 'evening', 'saturday', 'saturday-evening', 'weekend'], weekend: ['saturday', 'saturday-evening'] };
+const AT = { evening: 'on weekday evenings', saturday: 'on Saturdays', 'saturday-evening': 'on Saturday evenings', weekend: 'at weekends' };
+
+function kitchenCost(room, booking, hours) {
+  if (!booking.kitchen || !room.kitchenFee) return 0;
+  const { flat, perHour } = room.kitchenFee;
+  return flat ?? (perHour ? Math.round(perHour * hours) : 0);
 }
 
-function overBudget(cost, criteria, booking) {
-  const spend = criteria.budgetPer === 'hour' ? cost.total / (booking.hours * booking.sessions)
+export function price(room, booking) {
+  if (booking.hireType === 'weekly') {
+    if (room.notAt?.includes(booking.when)) return null;
+    const hours = Math.max(booking.hours, room.minHours ?? 0);
+    const detail = estimateDetail(room, 'weekly', hours, booking.sessions);
+    if (!detail) return null;
+    const kitchenFee = kitchenCost(room, booking, hours);
+    const total = detail.total + kitchenFee * booking.sessions;
+    return { total, perSession: total / booking.sessions, hourly: detail.hourly, billedHours: hours, fixedFee: 0, kitchenFee, rate: null };
+  }
+  const quote = quoteOneOff(room, booking.hours, booking.when, booking.event);
+  if (!quote) return null;
+  const kitchenFee = kitchenCost(room, booking, quote.billedHours);
+  return { ...quote, kitchenFee, total: quote.total + kitchenFee, perSession: quote.total + kitchenFee };
+}
+
+function overBudget(cost, criteria, booking, vat = 1) {
+  const spend = vat * (criteria.budgetPer === 'hour' ? cost.total / (booking.hours * booking.sessions)
     : criteria.budgetPer === 'session' ? cost.perSession
-    : cost.total;
+    : cost.total);
   return criteria.budgetExclusive ? spend >= criteria.budgetPence : spend > criteria.budgetPence;
 }
 
@@ -64,29 +82,43 @@ export function assess(room, criteria) {
   if (criteria.stepFree && !criteria.accessibleToilet && room.accessibleToilet === 'no') notes.push('Toilets are not wheelchair accessible');
   if (criteria.event === 'party' && room.privateParties === 'unlikely') ask.push('Mostly takes regular groups, so ask about parties');
 
+  const forEvent = booking.hireType === 'oneOff' ? room.eventRates?.[booking.event] : null;
+  if (forEvent?.ask) ask.push(forEvent.ask);
+  if (forEvent?.note) notes.push(forEvent.note);
+
+  const oneOff = booking.hireType === 'oneOff';
+  const others = (room.otherRates ?? []).filter(rate => rate.when !== 'any' && rate !== cost?.rate);
+  const notCovered = (COULD_BE[booking.when] ?? []).filter(when => room.notAt?.includes(when));
+
   if (criteria.budgetPence) {
     if (!cost) ask.push('Ask for a price');
     else if (overBudget(cost, criteria, booking)) no.push('Over budget');
+    else {
+      // The published price fits. Say so only if nothing else could push it over.
+      const dearer = oneOff && (COULD_BE[booking.when] ?? []).some(when => {
+        const other = price(room, { ...booking, when });
+        return !other || overBudget(other, criteria, booking);
+      });
+      if (dearer) ask.push('Check your day: some times cost more than your budget');
+      if (room.startsFrom) ask.push('Prices start here, so ask for the exact rate');
+      if (room.excludesVat && overBudget(cost, criteria, booking, 1.2)) ask.push('VAT could take this over your budget');
+      if (booking.kitchen && room.kitchenFee?.unknown) ask.push('The kitchen costs extra, so ask how much');
+    }
   }
 
   if (cost) {
     if (cost.rate) notes.push(`${describeRate(cost.rate)} used here`);
     if (cost.fixedFee) notes.push(`Includes a ${money(cost.fixedFee)} fixed fee`);
+    if (cost.kitchenFee) notes.push(`Includes ${money(cost.kitchenFee)} for the kitchen`);
     if (cost.billedHours > booking.hours) notes.push(`${cost.billedHours}-hour minimum charged`);
     if (room.excludesVat) notes.push('VAT may be added');
+    if (room.discount) notes.push(`${room.discount.who} pay ${money(room.discount.perHour)} an hour`);
   }
+  if (oneOff && room.feeOnlyAt && !cost?.fixedFee && COULD_BE[booking.when]) notes.push(`A ${money(room.oneOffFee)} cleaning fee applies ${AT[room.feeOnlyAt]}`);
+  if (notCovered.length) notes.push(`Ask for the price ${notCovered.includes('weekend') ? AT.weekend : notCovered.map(when => AT[when]).join(' or ')}`);
 
-  const others = (room.otherRates ?? []).filter(rate => rate.when !== 'any' && rate !== cost?.rate);
-  if (booking.when === 'any' && others.length) {
-    notes.push(others.map(describeRate).join('. '));
-    if (criteria.budgetPence && cost && booking.hireType === 'oneOff' && !no.length) {
-      const dearer = others.find(rate => {
-        const other = quoteOneOff(room, booking.hours, rate.when);
-        return !other || overBudget({ ...other, perSession: other.total }, criteria, booking);
-      });
-      if (dearer) ask.push('Check your day: some times cost more than your budget');
-    }
-  } else if (booking.hireType === 'weekly' && ['evening', 'weekend', 'saturday', 'saturday-evening'].includes(booking.when) && others.length) {
+  if (booking.when === 'any' && others.length) notes.push(others.map(describeRate).join('. '));
+  else if (!oneOff && ['evening', 'weekend', 'saturday', 'saturday-evening'].includes(booking.when) && others.length) {
     ask.push(`Ask which rate applies: ${others.map(describeRate).join(', ')}`);
   }
   if (booking.hireType === 'oneOff' && room.oneOffDeposit) notes.push(`${money(room.oneOffDeposit)} refundable deposit on top`);

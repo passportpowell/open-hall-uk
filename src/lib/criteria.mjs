@@ -20,7 +20,8 @@ export const EMPTY = Object.freeze({
   kitchen: false,
   when: null,
   event: null,
-  cannotCheck: []
+  cannotCheck: [],
+  outOfRange: []
 });
 
 const oneOf = (value, list) => (list.includes(value) ? value : null);
@@ -35,8 +36,9 @@ function quoted(value, query) {
 }
 
 /**
- * Turn an untrusted reply into safe criteria. Unknown keys are dropped and
- * anything out of range becomes "not stated". Throws if it is not an object.
+ * Turn an untrusted reply into safe criteria. Unknown keys are dropped. A
+ * number we cannot use is left out and named in `outOfRange`, so the page can
+ * say so. Throws if it is not an object.
  */
 export function cleanCriteria(raw, query = '') {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new TypeError('Criteria must be an object');
@@ -47,13 +49,18 @@ export function cleanCriteria(raw, query = '') {
   const hours = Number.isFinite(raw.hours) && raw.hours >= 0.5 && raw.hours <= MAX_HOURS
     ? Math.round(raw.hours * 2) / 2
     : null;
+  const people = whole(raw.people, 2000);
+  const sessions = whole(raw.sessions, MAX_SESSIONS);
+  const outOfRange = Object.entries({ people: [raw.people, people], hours: [raw.hours, hours], sessions: [raw.sessions, sessions], budget: [raw.budgetPounds, budget] })
+    .filter(([, [given, kept]]) => Number.isFinite(given) && kept === null)
+    .map(([name]) => name);
   return {
     city,
     otherPlace: city ? null : quoted(raw.otherPlace, query),
-    people: whole(raw.people, 2000),
+    people,
     hireType: oneOf(raw.hireType, ['oneOff', 'weekly']),
     hours,
-    sessions: whole(raw.sessions, MAX_SESSIONS),
+    sessions,
     budgetPence: budget,
     budgetPer: budget ? oneOf(raw.budgetPer, ['total', 'session', 'hour']) ?? 'total' : null,
     budgetExclusive: budget !== null && raw.budgetExclusive === true,
@@ -62,6 +69,7 @@ export function cleanCriteria(raw, query = '') {
     kitchen: raw.kitchen === true,
     when: oneOf(raw.when, TIMES.filter(t => t !== 'any')),
     event: oneOf(raw.event, EVENTS),
-    cannotCheck: (Array.isArray(raw.cannotCheck) ? raw.cannotCheck : []).map(item => quoted(item, query)).filter(Boolean).slice(0, 4)
+    cannotCheck: (Array.isArray(raw.cannotCheck) ? raw.cannotCheck : []).map(item => quoted(item, query)).filter(Boolean).slice(0, 4),
+    outOfRange
   };
 }

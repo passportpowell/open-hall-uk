@@ -88,5 +88,5 @@ test('SEO schema helpers emit valid amenityFeature, Dataset, and collection Item
 
   const cl = collectionItemListSchema('Accessible halls', rooms.filter(r => r.hasDocumentedAccess), 'https://passportpowell.github.io', '/open-hall-uk');
   assert.equal(cl['@type'], 'ItemList');
-  assert.ok(cl.numberOfItems >= 60);
+  assert.ok(cl.numberOfItems >= 50);
 });

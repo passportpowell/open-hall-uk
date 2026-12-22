@@ -3,7 +3,7 @@ import HallRow from './HallRow.astro';
 import { cities } from '../lib/directory.mjs';
 interface Props { rooms: any[]; city?: string; lock?: 'access' | 'hygiene'; searchable?: boolean }
 const { rooms, city, lock, searchable = false } = Astro.props;
-const keep = ['id', 'city', 'seats', 'roomAccess', 'accessibleToilet', 'kitchen', 'weekly', 'oneOff', 'oneOffFee', 'oneOffDeposit', 'otherRates', 'minHours', 'excludesVat', 'listing', 'privateParties'];
+const keep = ['id', 'city', 'seats', 'roomAccess', 'accessibleToilet', 'kitchen', 'weekly', 'oneOff', 'oneOffFee', 'oneOffDeposit', 'otherRates', 'minHours', 'excludesVat', 'startsFrom', 'discount', 'eventRates', 'notAt', 'feeOnlyAt', 'kitchenFee', 'listing', 'privateParties'];
 const data = rooms.map(room => Object.fromEntries(keep.map(key => [key, room[key]])));
 const endpoint = searchable ? import.meta.env.PUBLIC_SEARCH_API ?? '' : '';
 ---

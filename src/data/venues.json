@@ -28,7 +28,13 @@
       }
     ],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "startsFrom": true,
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null
   },
   {
     "id": "london-abbey-priory",
@@ -59,7 +65,13 @@
       }
     ],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "startsFrom": true,
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null
   },
   {
     "id": "london-acton-gardens-main",
@@ -90,7 +102,13 @@
       }
     ],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "london-acton-gardens-meeting",
@@ -121,7 +139,13 @@
       }
     ],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "london-calthorpe-hall",
@@ -133,7 +157,7 @@
     "seats": 50,
     "accessibleToilet": "yes",
     "roomAccess": "yes",
-    "weekly": 4500,
+    "weekly": 5000,
     "oneOff": 5000,
     "oneOffFee": null,
     "oneOffDeposit": null,
@@ -147,7 +171,16 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": {
+      "who": "Charities",
+      "perHour": 4500
+    },
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "london-calthorpe-art",
@@ -159,7 +192,7 @@
     "seats": 20,
     "accessibleToilet": "yes",
     "roomAccess": "yes",
-    "weekly": 3000,
+    "weekly": 3500,
     "oneOff": 3500,
     "oneOffFee": null,
     "oneOffDeposit": null,
@@ -173,7 +206,16 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": {
+      "who": "Charities",
+      "perHour": 3000
+    },
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "london-st-lukes-spaces",
@@ -199,7 +241,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "london-castelnau-hall",
@@ -210,7 +258,7 @@
     "room": "Main Hall & Activity Rooms",
     "seats": null,
     "accessibleToilet": "yes",
-    "roomAccess": "yes",
+    "roomAccess": "unknown",
     "weekly": null,
     "oneOff": null,
     "oneOffFee": null,
@@ -225,7 +273,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unlikely"
+    "privateParties": "unlikely",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "london-aston-mansfield",
@@ -251,7 +305,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "bristol-st-werburghs-main",
@@ -263,12 +323,12 @@
     "seats": 100,
     "accessibleToilet": "yes",
     "roomAccess": "yes",
-    "weekly": 2400,
+    "weekly": 4200,
     "oneOff": 4200,
     "oneOffFee": null,
     "oneOffDeposit": null,
     "fhrsId": null,
-    "rateNote": "Weekly estimate uses Members Tier 1 (£24/hour; Tier 2 is £29/hour). Standard one-off rate is £42/hour, private events £44/hour, children's parties £33/hour.",
+    "rateNote": "Standard rate is £42/hour. Members pay £24/hour (Tier 1) or £29/hour (Tier 2). Private events are £44/hour and children's parties £33/hour.",
     "accessNote": "Wheelchair accessible throughout with automatic doors, accessible toilets and adult-sized changing facilities.",
     "terms": "Victorian hall with parquet floor (capacity up to 150 standing). Confirm membership eligibility for discounted weekly rates.",
     "url": "https://stwerburghs.org.uk/venue-hire/",
@@ -277,7 +337,25 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": {
+      "who": "Members",
+      "perHour": 2400
+    },
+    "eventRates": {
+      "party": {
+        "perHour": 4400,
+        "note": "Private event rate. Children's parties are £33 an hour"
+      },
+      "wedding": {
+        "perHour": 4400,
+        "note": "Private event rate"
+      }
+    },
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "bristol-st-werburghs-room10",
@@ -289,12 +367,12 @@
     "seats": 20,
     "accessibleToilet": "yes",
     "roomAccess": "yes",
-    "weekly": 1800,
+    "weekly": 2400,
     "oneOff": 2400,
     "oneOffFee": null,
     "oneOffDeposit": null,
     "fhrsId": null,
-    "rateNote": "Weekly estimate uses Members Tier 1 (£18/hour; Tier 2 £20/hour). Standard rate is £24/hour.",
+    "rateNote": "Standard rate is £24/hour. Members pay £18/hour (Tier 1) or £20/hour (Tier 2).",
     "accessNote": "Wheelchair accessible centre with automatic doors, accessible toilets and adult-sized changing facilities.",
     "terms": "Confirm room capacity and layout directly with St Werburghs Community Centre.",
     "url": "https://stwerburghs.org.uk/venue-hire/",
@@ -303,7 +381,16 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": {
+      "who": "Members",
+      "perHour": 1800
+    },
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "bristol-emersons-green-main",
@@ -334,7 +421,13 @@
       }
     ],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "bristol-emersons-green-willow",
@@ -365,7 +458,13 @@
       }
     ],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "bristol-horfield-parish",
@@ -378,7 +477,7 @@
     "accessibleToilet": "no",
     "roomAccess": "yes",
     "weekly": 1650,
-    "oneOff": 2000,
+    "oneOff": 1650,
     "oneOffFee": null,
     "oneOffDeposit": null,
     "fhrsId": null,
@@ -396,7 +495,13 @@
       }
     ],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "bristol-redland-club",
@@ -409,7 +514,7 @@
     "accessibleToilet": "yes",
     "roomAccess": "unknown",
     "weekly": 2400,
-    "oneOff": 2900,
+    "oneOff": 2400,
     "oneOffFee": null,
     "oneOffDeposit": 5000,
     "fhrsId": null,
@@ -431,7 +536,18 @@
       }
     ],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "eventRates": {
+      "party": {
+        "minTotal": 12000,
+        "note": "Children's party packages start at about £120"
+      }
+    },
+    "discount": null,
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "bristol-st-george-centre",
@@ -452,12 +568,18 @@
     "accessNote": "Fully wheelchair accessible community centre with kitchen access and adjoining garden area.",
     "terms": "Confirm kitchen use and weekend availability directly with St George Community Association.",
     "url": "https://www.sgcabristol.org/",
-    "kitchen": "unknown",
+    "kitchen": "yes",
     "minHours": null,
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "bristol-harbour-totterdown",
@@ -478,12 +600,18 @@
     "accessNote": "Level access directly from Winton Lane into The Hall, with wheelchair-accessible toilet and kitchen.",
     "terms": "Tables and chairs included. Confirm party add-ons and deposit requirements with the operator.",
     "url": "https://www.theharbourtotterdown.org/bookings",
-    "kitchen": "unknown",
+    "kitchen": "yes",
     "minHours": null,
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "startsFrom": true,
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null
   },
   {
     "id": "bristol-windmill-hill-farm",
@@ -509,7 +637,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "startsFrom": true,
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null
   },
   {
     "id": "bristol-holy-trinity-hotwells",
@@ -535,7 +669,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "bristol-full-circle-docklands",
@@ -554,14 +694,20 @@
     "fhrsId": "1108899",
     "rateNote": "Lounge or Sports Hall is £25/hour (whole centre £60/hour). Weekend one-off bookings add a £30 cleaning fee.",
     "accessNote": "Accessible ground-level community centre layout with accessible toilets and kitchen facilities.",
-    "terms": "One-off weekend estimate includes the published £30 cleaning fee; confirm weekday fee exemptions.",
+    "terms": "The £30 cleaning fee is published for weekend one-off bookings. Check whether it applies on a weekday.",
     "url": "https://fullcircleproject.org.uk/book-one-of-our-spaces/",
-    "kitchen": "unknown",
+    "kitchen": "yes",
     "minHours": null,
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "feeOnlyAt": "weekend",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "manchester-ladybarn-main",
@@ -582,12 +728,22 @@
     "accessNote": "Accessible building with main hall, kitchen access and accessible toilets with baby changing facilities.",
     "terms": "One-off estimate includes the £20 cleaning/admin fee; confirm whether regular weekly blocks waive it.",
     "url": "https://ladybarncommunityhub.co.uk/room-hire/",
-    "kitchen": "unknown",
+    "kitchen": "yes",
     "minHours": null,
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "eventRates": {
+      "party": {
+        "note": "Children's party package is £125 for 4 hours"
+      }
+    },
+    "discount": null,
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "manchester-ladybarn-meeting",
@@ -613,7 +769,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "manchester-422-main",
@@ -625,7 +787,7 @@
     "seats": 230,
     "accessibleToilet": "yes",
     "roomAccess": "yes",
-    "weekly": 4000,
+    "weekly": 5000,
     "oneOff": 5000,
     "oneOffFee": null,
     "oneOffDeposit": null,
@@ -648,7 +810,16 @@
       }
     ],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": {
+      "who": "Charities",
+      "perHour": 4000
+    },
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "manchester-birch-hall",
@@ -658,7 +829,7 @@
     "postcode": "M14 5JT",
     "room": "The Hall",
     "seats": 120,
-    "accessibleToilet": "yes",
+    "accessibleToilet": "unknown",
     "roomAccess": "yes",
     "weekly": null,
     "oneOff": 6000,
@@ -669,12 +840,18 @@
     "accessNote": "Wheelchair accessible neo-gothic former parish hall with kitchen access and adjoining green space.",
     "terms": "£100 refundable security deposit required on top of hire fees. Capacity 120 seated / 180 standing.",
     "url": "https://www.birchcommunitycentre.co.uk/venue-hire/",
-    "kitchen": "unknown",
+    "kitchen": "yes",
     "minHours": null,
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "startsFrom": true,
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null
   },
   {
     "id": "manchester-birch-room",
@@ -684,7 +861,7 @@
     "postcode": "M14 5JT",
     "room": "Community Room",
     "seats": 25,
-    "accessibleToilet": "yes",
+    "accessibleToilet": "unknown",
     "roomAccess": "yes",
     "weekly": 2500,
     "oneOff": 2500,
@@ -695,12 +872,18 @@
     "accessNote": "Wheelchair accessible centre with kitchen access. Confirm room door clearance and toilet route.",
     "terms": "£100 security deposit may apply to private bookings.",
     "url": "https://www.birchcommunitycentre.co.uk/venue-hire/",
-    "kitchen": "unknown",
+    "kitchen": "yes",
     "minHours": null,
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "startsFrom": true,
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null
   },
   {
     "id": "manchester-burnage-hub",
@@ -726,7 +909,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "manchester-quaker-meeting",
@@ -752,7 +941,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "manchester-barlow-moor",
@@ -778,7 +973,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "manchester-chorlton-scouts",
@@ -815,7 +1016,13 @@
       }
     ],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "birmingham-stirchley-main",
@@ -828,7 +1035,7 @@
     "accessibleToilet": "yes",
     "roomAccess": "yes",
     "weekly": 2500,
-    "oneOff": 3100,
+    "oneOff": 2500,
     "oneOffFee": null,
     "oneOffDeposit": null,
     "fhrsId": null,
@@ -846,7 +1053,20 @@
       }
     ],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "eventRates": {
+      "party": {
+        "ask": "Ask about the party package price"
+      },
+      "wedding": {
+        "ask": "Ask about the wedding package price"
+      }
+    },
+    "discount": null,
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "birmingham-stirchley-cinema",
@@ -859,7 +1079,7 @@
     "accessibleToilet": "yes",
     "roomAccess": "yes",
     "weekly": 2200,
-    "oneOff": 2800,
+    "oneOff": 2200,
     "oneOffFee": null,
     "oneOffDeposit": null,
     "fhrsId": null,
@@ -877,7 +1097,13 @@
       }
     ],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "birmingham-moseley-exchange",
@@ -890,7 +1116,7 @@
     "accessibleToilet": "unknown",
     "roomAccess": "unknown",
     "weekly": 2800,
-    "oneOff": 4000,
+    "oneOff": 2800,
     "oneOffFee": null,
     "oneOffDeposit": null,
     "fhrsId": null,
@@ -912,7 +1138,13 @@
       }
     ],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "birmingham-kings-heath-cc",
@@ -924,7 +1156,7 @@
     "seats": 80,
     "accessibleToilet": "unknown",
     "roomAccess": "unknown",
-    "weekly": 1000,
+    "weekly": 850,
     "oneOff": null,
     "oneOffFee": null,
     "oneOffDeposit": null,
@@ -938,7 +1170,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "startsFrom": true,
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null
   },
   {
     "id": "birmingham-all-saints-kh",
@@ -949,9 +1187,9 @@
     "room": "Main Hall & Chapel Rooms",
     "seats": 80,
     "accessibleToilet": "yes",
-    "roomAccess": "yes",
+    "roomAccess": "unknown",
     "weekly": 2500,
-    "oneOff": 3600,
+    "oneOff": 2500,
     "oneOffFee": null,
     "oneOffDeposit": null,
     "fhrsId": "1661545",
@@ -964,7 +1202,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "startsFrom": true,
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null
   },
   {
     "id": "birmingham-st-james-mere-green",
@@ -975,9 +1219,9 @@
     "room": "Church Hall",
     "seats": 80,
     "accessibleToilet": "yes",
-    "roomAccess": "yes",
-    "weekly": 2000,
-    "oneOff": 3000,
+    "roomAccess": "unknown",
+    "weekly": null,
+    "oneOff": null,
     "oneOffFee": null,
     "oneOffDeposit": null,
     "fhrsId": "599962",
@@ -990,7 +1234,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "birmingham-old-print-works",
@@ -1016,7 +1266,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "startsFrom": true,
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null
   },
   {
     "id": "bellfield-small",
@@ -1042,7 +1298,15 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "notAt": [
+      "saturday-evening"
+    ],
+    "discount": null,
+    "eventRates": {},
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "bellfield-large",
@@ -1068,7 +1332,15 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "notAt": [
+      "saturday-evening"
+    ],
+    "discount": null,
+    "eventRates": {},
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "craigmillar-main",
@@ -1094,7 +1366,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "balerno-downstairs",
@@ -1120,7 +1398,16 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "notAt": [
+      "evening",
+      "saturday-evening"
+    ],
+    "discount": null,
+    "eventRates": {},
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "crags-studio",
@@ -1146,7 +1433,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "quaker-hall",
@@ -1157,7 +1450,7 @@
     "room": "Hall",
     "seats": 80,
     "accessibleToilet": "yes",
-    "roomAccess": "yes",
+    "roomAccess": "unknown",
     "weekly": null,
     "oneOff": null,
     "oneOffFee": null,
@@ -1181,7 +1474,13 @@
       }
     ],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "st-columbas-hall",
@@ -1207,7 +1506,16 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "notAt": [
+      "evening",
+      "saturday-evening"
+    ],
+    "discount": null,
+    "eventRates": {},
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "pentlands-hall",
@@ -1233,7 +1541,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "st-james-small",
@@ -1259,7 +1573,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "leith-kinnaird",
@@ -1285,7 +1605,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "kirkliston-centre",
@@ -1311,7 +1637,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "leeds-woodhouse-main",
@@ -1337,7 +1669,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "leeds-bramham-main",
@@ -1368,7 +1706,17 @@
       }
     ],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "eventRates": {
+      "party": {
+        "note": "Children's party package is £54 for 3 hours"
+      }
+    },
+    "discount": null,
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "leeds-bramham-meeting",
@@ -1394,7 +1742,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "leeds-heart-broomfield",
@@ -1420,7 +1774,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "startsFrom": true,
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null
   },
   {
     "id": "leeds-alwoodley-hall",
@@ -1446,7 +1806,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "leeds-swinnow-hall",
@@ -1472,7 +1838,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "leeds-council-centres",
@@ -1498,7 +1870,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "service",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "glasgow-pyramid-community",
@@ -1533,7 +1911,13 @@
       }
     ],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "startsFrom": true,
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null
   },
   {
     "id": "glasgow-woodlands-room",
@@ -1559,7 +1943,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "glasgow-st-ninians-main",
@@ -1585,7 +1975,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "glasgow-st-ninians-meeting",
@@ -1611,7 +2007,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "glasgow-st-oswalds-main",
@@ -1637,7 +2039,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "glasgow-interfaith-dialogue",
@@ -1649,7 +2057,7 @@
     "seats": 30,
     "accessibleToilet": "yes",
     "roomAccess": "yes",
-    "weekly": 2000,
+    "weekly": 2500,
     "oneOff": 2500,
     "oneOffFee": null,
     "oneOffDeposit": null,
@@ -1663,7 +2071,16 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": {
+      "who": "Charities and public bodies",
+      "perHour": 2000
+    },
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "glasgow-roystonhill-hub",
@@ -1689,7 +2106,17 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "notAt": [
+      "saturday",
+      "saturday-evening",
+      "weekend"
+    ],
+    "startsFrom": true,
+    "discount": null,
+    "eventRates": {},
+    "feeOnlyAt": null,
+    "kitchenFee": null
   },
   {
     "id": "glasgow-heart-scotstoun",
@@ -1715,7 +2142,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "newcastle-jesmond-urc-hall",
@@ -1741,7 +2174,15 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "kitchenFee": {
+      "flat": 2000
+    },
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "startsFrom": false
   },
   {
     "id": "newcastle-jesmond-urc-rooms",
@@ -1754,7 +2195,7 @@
     "accessibleToilet": "yes",
     "roomAccess": "yes",
     "weekly": 2500,
-    "oneOff": 3000,
+    "oneOff": 2500,
     "oneOffFee": null,
     "oneOffDeposit": null,
     "fhrsId": null,
@@ -1767,7 +2208,15 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "kitchenFee": {
+      "flat": 2000
+    },
+    "startsFrom": true,
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null
   },
   {
     "id": "newcastle-st-francis-hall",
@@ -1779,7 +2228,7 @@
     "seats": 80,
     "accessibleToilet": "yes",
     "roomAccess": "yes",
-    "weekly": 2400,
+    "weekly": 2500,
     "oneOff": 2500,
     "oneOffFee": null,
     "oneOffDeposit": null,
@@ -1793,7 +2242,16 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": {
+      "who": "Charities and non-commercial groups",
+      "perHour": 2400
+    },
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "newcastle-st-andrews-hall",
@@ -1819,7 +2277,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "newcastle-killingworth-hall",
@@ -1831,7 +2295,7 @@
     "seats": 70,
     "accessibleToilet": "yes",
     "roomAccess": "yes",
-    "weekly": 1200,
+    "weekly": 1500,
     "oneOff": 1500,
     "oneOffFee": null,
     "oneOffDeposit": null,
@@ -1845,7 +2309,16 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": {
+      "who": "Charities, community groups and family events",
+      "perHour": 1200
+    },
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "newcastle-gosforth-residents",
@@ -1871,7 +2344,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "newcastle-ggva-hall",
@@ -1897,7 +2376,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "sheffield-wesley-hall-downstairs",
@@ -1918,7 +2403,7 @@
     "accessNote": "Step-free entrance from the car park, lift to upstairs Sanctuary, accessible toilets and equipped kitchen.",
     "terms": "A lunch club uses the kitchen on site.",
     "url": "https://www.wesleyhall.org.uk/roomHire.html",
-    "kitchen": "unknown",
+    "kitchen": "yes",
     "minHours": 3,
     "excludesVat": false,
     "otherRates": [
@@ -1929,7 +2414,13 @@
       }
     ],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "sheffield-st-andrews-main",
@@ -1955,7 +2446,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "sheffield-st-andrews-garden",
@@ -1966,7 +2463,7 @@
     "room": "Garden or Committee Room",
     "seats": 24,
     "accessibleToilet": "yes",
-    "roomAccess": "yes",
+    "roomAccess": "unknown",
     "weekly": 1500,
     "oneOff": 1500,
     "oneOffFee": null,
@@ -1981,7 +2478,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "sheffield-greenhill-large",
@@ -2007,7 +2510,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "sheffield-greenhill-small",
@@ -2033,7 +2542,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "sheffield-dore-main",
@@ -2059,7 +2574,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "sheffield-dore-backroom",
@@ -2085,7 +2606,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "sheffield-chapeltown-methodist",
@@ -2111,7 +2638,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "cardiff-hubs-butetown",
@@ -2123,7 +2656,7 @@
     "seats": 40,
     "accessibleToilet": "yes",
     "roomAccess": "yes",
-    "weekly": 1200,
+    "weekly": 2600,
     "oneOff": 2600,
     "oneOffFee": null,
     "oneOffDeposit": null,
@@ -2137,7 +2670,16 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": {
+      "who": "Registered charities",
+      "perHour": 1200
+    },
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   },
   {
     "id": "cardiff-mynachdy-hall",
@@ -2163,7 +2705,19 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "notAt": [
+      "saturday",
+      "saturday-evening",
+      "weekend"
+    ],
+    "kitchenFee": {
+      "unknown": true
+    },
+    "discount": null,
+    "eventRates": {},
+    "feeOnlyAt": null,
+    "startsFrom": false
   },
   {
     "id": "cardiff-radyr-old-church",
@@ -2176,7 +2730,7 @@
     "accessibleToilet": "yes",
     "roomAccess": "yes",
     "weekly": 1100,
-    "oneOff": 1200,
+    "oneOff": 1100,
     "oneOffFee": null,
     "oneOffDeposit": null,
     "fhrsId": null,
@@ -2189,7 +2743,15 @@
     "excludesVat": true,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "kitchenFee": {
+      "perHour": 225
+    },
+    "startsFrom": true,
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null
   },
   {
     "id": "cardiff-srcdc-warehouse",
@@ -2202,7 +2764,7 @@
     "accessibleToilet": "yes",
     "roomAccess": "yes",
     "weekly": 4000,
-    "oneOff": 5000,
+    "oneOff": 4000,
     "oneOffFee": null,
     "oneOffDeposit": null,
     "fhrsId": null,
@@ -2215,7 +2777,15 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "kitchenFee": {
+      "unknown": true
+    },
+    "startsFrom": true,
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null
   },
   {
     "id": "cardiff-srcdc-meeting",
@@ -2241,7 +2811,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "startsFrom": true,
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null
   },
   {
     "id": "cardiff-rhiwbina-memorial",
@@ -2267,7 +2843,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "startsFrom": true,
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null
   },
   {
     "id": "cardiff-lisvane-memorial",
@@ -2293,7 +2875,13 @@
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "startsFrom": true,
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null
   },
   {
     "id": "cardiff-bethel-whitchurch",
@@ -2314,11 +2902,17 @@
     "accessNote": "Inclusive facilities with kitchen and AV equipment in Whitchurch Village; confirm exact entrance route.",
     "terms": "Capacity up to 120–160; confirm parking and Sunday restrictions.",
     "url": "https://www.bethelcardiff.org.uk/Groups/423893/Book_our_Hall.aspx",
-    "kitchen": "unknown",
+    "kitchen": "yes",
     "minHours": null,
     "excludesVat": false,
     "otherRates": [],
     "listing": "room",
-    "privateParties": "unknown"
+    "privateParties": "unknown",
+    "discount": null,
+    "eventRates": {},
+    "notAt": [],
+    "feeOnlyAt": null,
+    "kitchenFee": null,
+    "startsFrom": false
   }
 ]

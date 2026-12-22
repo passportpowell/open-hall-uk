@@ -1,4 +1,5 @@
 import { EMPTY, cleanCriteria } from '../lib/criteria.mjs';
+import { combine } from '../lib/combine.mjs';
 import { readQuery } from '../lib/read-query.mjs';
 import { findHalls } from '../lib/search.mjs';
 import { describeRate, money } from '../lib/pricing.mjs';
@@ -68,7 +69,7 @@ function start(root: HTMLElement) {
       span.textContent = booking.hireType === 'weekly' ? 'No weekly rate published' : 'No rate published for this';
     } else {
       const { cost: c } = result;
-      strong.textContent = money(c.perSession);
+      strong.textContent = `${result.room.startsFrom ? 'From ' : ''}${money(c.perSession)}`;
       const each = c.hourly ? `${plural(c.billedHours, 'hour')} at ${money(c.hourly)}` : 'set price';
       span.textContent = booking.hireType === 'weekly'
         ? `a week. ${money(c.total)} for ${plural(booking.sessions, 'week')}`
@@ -89,9 +90,35 @@ function start(root: HTMLElement) {
       : `Prices are for a one-off booking of ${plural(booking.hours, 'hour')}${time}.`;
   }
 
+  /** Say what is wrong with a number instead of quietly searching without it. */
+  function checkNumbers() {
+    let bad = false;
+    for (const input of form.querySelectorAll<HTMLInputElement>('input[type="number"]')) {
+      const hidden = Boolean(input.closest('[hidden]'));
+      const wrong = !hidden && !input.validity.valid;
+      const id = `${input.id}-problem`;
+      document.getElementById(id)?.remove();
+      input.toggleAttribute('aria-invalid', wrong);
+      if (wrong) {
+        const message = input.validity.stepMismatch ? (input.step === '0.5' ? 'Use whole or half hours' : 'Use a whole number')
+          : `Enter ${input.min} to ${Number(input.max).toLocaleString('en-GB')}`;
+        input.closest('.field')!.append(Object.assign(document.createElement('p'), { id, className: 'problem', textContent: message }));
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', id);
+        bad = true;
+      } else input.removeAttribute('aria-describedby');
+    }
+    return !bad;
+  }
+
   function render() {
+    $('[data-weeks]').hidden = field('hireType')!.value !== 'weekly';
+    if (touched && !checkNumbers()) {
+      $('[data-count]').textContent = 'Check the numbers in your filters';
+      $('[data-basis]').textContent = 'The list below is from before that change.';
+      return;
+    }
     const c = criteria();
-    $('[data-weeks]').hidden = c.hireType !== 'weekly';
     flagAssumptions();
 
     if (!touched) {
@@ -199,6 +226,8 @@ function start(root: HTMLElement) {
     const lines = [`We read that as ${parts}${must.length ? `, with ${list(must)}` : ''}${budget ? `, ${budget}` : ''}.`];
     if (read.otherPlace) lines.push(`We don't have halls in ${read.otherPlace} yet, so these are from the ten cities we cover.`);
     if (!read.hours) lines.push(`You didn't say how long, so we've priced ${read.hireType === 'weekly' ? '2 hours a week' : '4 hours'}.`);
+    const limits: Record<string, string> = { people: 'more than 2,000 people', hours: 'a booking that long', sessions: 'more than 52 weeks', budget: 'that budget' };
+    if (read.outOfRange.length) lines.push(`We can't search for ${list(read.outOfRange.map((name: string) => limits[name]))}, so we left that out.`);
     if (read.cannotCheck.length) lines.push(`We don't have details on ${list(read.cannotCheck)}. Ask the hall.`);
     if (['party', 'wedding', 'performance'].includes(read.event)) lines.push(`Not every hall takes ${{ party: 'parties', wedding: 'weddings', performance: 'performances' }[read.event as string]}, so check that first.`);
 
@@ -210,6 +239,8 @@ function start(root: HTMLElement) {
 
   form.addEventListener('input', event => {
     const name = (event.target as HTMLInputElement).name;
+    stopChecking();
+    $('[data-reading]').hidden = true;
     if (name === 'budget') extra.budgetExclusive = false;
     if (name === 'hireType' && (assumed.has('hours') || !touched)) field('hours')!.value = field('hireType')!.value === 'weekly' ? '2' : '4';
     assumed.delete(name);
@@ -220,6 +251,7 @@ function start(root: HTMLElement) {
   form.addEventListener('reset', () => {
     // A search also resets the form before filling it in. That is not a "clear".
     if (applying) return;
+    stopChecking();
     // The browser empties the fields after this event, so wait for it.
     setTimeout(() => {
       touched = false; expanded = false; extra = {}; assumed.clear();
@@ -229,49 +261,63 @@ function start(root: HTMLElement) {
   });
   $('[data-more]').addEventListener('click', () => { expanded = true; render(); });
 
-  let searching = false;
   const ask = document.querySelector<HTMLFormElement>('[data-ask]');
   const box = ask?.querySelector('textarea');
-  const submit = ask?.querySelector<HTMLButtonElement>('button');
 
-  async function read(query: string): Promise<{ read: Criteria; how: string }> {
-    const api = root.dataset.api;
-    const rules = () => readQuery(query) as Criteria;
-    if (!api) return { read: rules(), how: 'If we got something wrong, change it in the filters.' };
+  /** Anything the visitor does after a search makes a late AI answer out of date, so drop it. */
+  let checking: AbortController | null = null;
+  function stopChecking() {
+    checking?.abort();
+    checking = null;
+  }
+
+  async function askAI(api: string, query: string, signal: AbortSignal): Promise<{ criteria?: Criteria; problem?: string }> {
     try {
       const response = await fetch(api, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ query }),
-        signal: AbortSignal.timeout(12000)
+        signal: AbortSignal.any([signal, AbortSignal.timeout(55000)])
       });
       const reply = await response.json();
-      if (response.ok) return { read: reply.criteria as Criteria, how: 'Read by AI. If it got something wrong, change it in the filters.' };
-      const why = reply.error === 'limit' ? "The free AI search has reached its limit for now" : "The AI search isn't answering";
-      return { read: rules(), how: `${why}, so we used a simpler reader. Check the filters are right.` };
+      if (response.ok) return { criteria: reply.criteria };
+      return { problem: reply.error === 'limit' ? 'The free AI check has reached its limit for now' : "The AI check isn't answering" };
     } catch {
-      return { read: rules(), how: "The AI search isn't answering, so we used a simpler reader. Check the filters are right." };
+      return { problem: "The AI check isn't answering" };
     }
   }
 
-  async function search(query: string) {
-    if (searching || !query.trim()) { box?.focus(); return; }
-    searching = true;
-    submit!.disabled = true;
-    submit!.textContent = 'Reading…';
-    try {
-      const { read: result, how } = await read(query.trim().slice(0, 300));
-      apply(result);
-      explain(result, how);
-      const heading = $('[data-count]');
-      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      root.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-      heading.focus({ preventScroll: true });
-    } finally {
-      submit!.disabled = false;
-      submit!.textContent = 'Find halls';
-      searching = false;
-    }
+  const NAMES: Record<string, string> = { city: 'city', otherPlace: 'place', people: 'number of people', hireType: 'type of booking', hours: 'hours', sessions: 'number of weeks', budgetPence: 'budget', budgetPer: 'budget', stepFree: 'step-free access', accessibleToilet: 'accessible toilet', kitchen: 'kitchen', when: 'day', event: 'type of event', cannotCheck: 'extras' };
+  const differences = (before: Criteria, after: Criteria) => [...new Set(Object.keys(NAMES)
+    .filter(key => JSON.stringify(before[key as keyof Criteria]) !== JSON.stringify(after[key as keyof Criteria]))
+    .map(key => NAMES[key]))];
+
+  async function search(text: string) {
+    const query = text.trim().slice(0, 300);
+    if (!query) { box?.focus(); return; }
+    stopChecking();
+
+    // Show an answer straight away from fixed rules, then let the AI check the reading.
+    const first = readQuery(query) as Criteria;
+    const api = root.dataset.api;
+    apply(first);
+    explain(first, api ? 'The AI is checking we read that right. It can take up to a minute.' : 'If we got something wrong, change it in the filters.');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    root.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    $('[data-count]').focus({ preventScroll: true });
+    if (!api) return;
+
+    const mine = checking = new AbortController();
+    const { criteria: ai, problem } = await askAI(api, query, mine.signal);
+    if (checking !== mine) return;
+    checking = null;
+    if (!ai) { explain(first, `${problem}, so check the filters are right.`); return; }
+    const second = combine(first, ai, query) as Criteria;
+    const changed = differences(first, second);
+    if (changed.length) apply(second);
+    explain(second, changed.length
+      ? `The AI has checked this and corrected the ${list(changed)}. If that's wrong, change it in the filters.`
+      : 'The AI has checked this and found nothing to change.');
   }
 
   ask?.addEventListener('submit', event => { event.preventDefault(); void search(box!.value); });

@@ -24,8 +24,8 @@ const words: Record<string, string[]> = {
     </ul>
   </div>
   <div class:list={['cost', { none: rate == null }]} data-cost>
-    <strong>{rate == null ? 'Ask for a price' : money(rate)}</strong>
-    <span>{rate == null ? 'No hourly rate published' : room.oneOff != null ? 'an hour, one-off' : 'an hour, weekly bookings'}</span>
+    <strong>{rate == null ? 'Ask for a price' : `${room.startsFrom ? 'From ' : ''}${money(rate)}`}</strong>
+    <span>{rate == null ? 'No hourly rate published' : room.oneOff != null ? 'an hour, one-off' : 'an hour, regular bookings'}</span>
   </div>
   <ul class="asks" data-asks hidden></ul>
   <p class="notes" data-notes hidden={!room.otherRates.length}>{room.otherRates.map(describeRate).join('. ')}</p>

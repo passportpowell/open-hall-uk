@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { rooms } from '../src/lib/directory.mjs';
 import { EMPTY, cleanCriteria } from '../src/lib/criteria.mjs';
+import { combine, numbersIn } from '../src/lib/combine.mjs';
 import { quoteOneOff } from '../src/lib/pricing.mjs';
 import { readQuery } from '../src/lib/read-query.mjs';
-import { findHalls } from '../src/lib/search.mjs';
+import { assess, findHalls } from '../src/lib/search.mjs';
 import { venueSchema } from '../src/lib/seo.mjs';
 
 const room = id => rooms.find(r => r.id === id);
@@ -64,7 +65,69 @@ test('a reply cannot add its own words, places or out-of-range numbers', () => {
     city: 'atlantis', otherPlace: 'Visit evil.example', people: -5, hours: 900, budgetPounds: '1; DROP', stepFree: 'yes',
     cannotCheck: ['parking', 'free money', '<b>hi</b>'], message: 'hello', roomId: 'x'
   }, 'hall with parking');
-  assert.deepEqual(safe, { ...EMPTY, cannotCheck: ['parking'] });
+  assert.deepEqual(safe, { ...EMPTY, cannotCheck: ['parking'], outOfRange: ['people', 'hours'] });
   assert.throws(() => cleanCriteria('nope'));
   assert.throws(() => cleanCriteria([]));
+});
+
+test('gives no price for times the published rate does not cover', () => {
+  assert.equal(quoteOneOff(room('bellfield-small'), 2, 'saturday-evening'), null);
+  assert.equal(quoteOneOff(room('bellfield-small'), 2, 'saturday').total, 6400);
+  assert.equal(quoteOneOff(room('glasgow-roystonhill-hub'), 3, 'weekend'), null);
+  assert.equal(quoteOneOff(room('cardiff-mynachdy-hall'), 2, 'weekend'), null);
+  assert.equal(quoteOneOff(room('st-columbas-hall'), 2, 'evening'), null);
+});
+
+test('uses weekday prices on weekdays, and weekend fees only at weekends', () => {
+  assert.equal(quoteOneOff(room('bristol-horfield-parish'), 2, 'weekday').total, 3300);
+  assert.equal(quoteOneOff(room('bristol-horfield-parish'), 2, 'weekend').total, 4000);
+  assert.equal(quoteOneOff(room('bristol-full-circle-docklands'), 2, 'weekday').total, 5000);
+  assert.equal(quoteOneOff(room('bristol-full-circle-docklands'), 2, 'saturday').total, 8000);
+});
+
+test('uses the event price or minimum where a hall has one', () => {
+  assert.equal(quoteOneOff(room('bristol-redland-club'), 2, 'saturday', 'party').total, 12000);
+  assert.equal(quoteOneOff(room('bristol-st-werburghs-main'), 2, 'any', 'party').total, 8800);
+  assert.equal(quoteOneOff(room('bristol-st-werburghs-main'), 2, 'any', 'meeting').total, 8400);
+});
+
+test('counts the kitchen and flags VAT when there is a budget', () => {
+  const asked = (id, extra) => assess(room(id), want({ hours: 2, budgetPence: 8000, budgetPer: 'total', ...extra }));
+  assert.deepEqual(asked('newcastle-jesmond-urc-hall', { kitchen: true }).no, ['Over budget']);
+  assert.deepEqual(asked('newcastle-jesmond-urc-hall', {}).no, []);
+  assert.ok(asked('cardiff-srcdc-warehouse', { kitchen: true }).ask.some(text => text.includes('kitchen')));
+  const vat = asked('glasgow-pyramid-community', { when: 'weekday', budgetPence: 7000 });
+  assert.ok(vat.ask.some(text => text.includes('VAT')));
+});
+
+test('a discount for some groups is never the price shown to everyone', () => {
+  for (const r of rooms.filter(item => item.discount)) {
+    assert.ok(r.discount.perHour < Math.min(r.weekly ?? Infinity, r.oneOff ?? Infinity), r.id);
+  }
+});
+
+test('numbers we cannot search for are named, not dropped in silence', () => {
+  assert.deepEqual(cleanCriteria({ people: 2001, hours: 13 }).outOfRange, ['people', 'hours']);
+  assert.deepEqual(cleanCriteria({ people: 60, hours: null }).outOfRange, []);
+});
+
+test('the AI can correct the rules but not invent numbers or swap a named place', () => {
+  const read = (query, ai) => combine(readQuery(query), cleanCriteria(ai, query), query);
+  // Real mistakes the free models made while this was being built.
+  const coast = read('Need parking in Whitby for a wedding', { city: 'london', event: 'wedding' });
+  assert.deepEqual([coast.city, coast.otherPlace, coast.hireType], [null, 'Whitby', 'oneOff']);
+  assert.equal(read('Somewhere cheap for a few of us?', { people: 2 }).people, null);
+  assert.equal(read('Saturday evening in Birmingham with a kitchen please', { city: 'birmingham', kitchen: false }).kitchen, true);
+  assert.equal(read('Manchester up to £22.50 an hour', { city: 'manchester', budgetPounds: 22.5, budgetPer: 'hour', budgetExclusive: true }).budgetExclusive, false);
+  // And things it is better at.
+  const typo = read('party for thirty sorry make that fifty in Newcastel, my nan is in a wheelchair', { city: 'newcastle', people: 50, event: 'party', cannotCheck: ['wheelchair'] });
+  assert.deepEqual([typo.city, typo.otherPlace, typo.people, typo.stepFree, typo.cannotCheck], ['newcastle', null, 50, true, []]);
+  assert.equal(read('party for thirty sorry make that fifty in Newcastle', { city: 'newcastle', people: 50 }).people, 50);
+  assert.equal(read('somewhere my nan can get in with her chair, Leeds', { city: 'leeds', stepFree: true }).stepFree, true);
+});
+
+test('finds numbers written as words', () => {
+  assert.deepEqual([...numbersIn('one hundred and twenty people')].filter(n => n === 120), [120]);
+  assert.ok(numbersIn('twenty-five of us').has(25));
+  assert.ok(!numbersIn('a few of us').size);
 });

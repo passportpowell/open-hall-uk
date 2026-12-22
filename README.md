@@ -12,14 +12,18 @@ That becomes a set of filters you can see and change, two halls that fit with a 
 
 ```mermaid
 flowchart LR
-  A[What the visitor types] --> B[Search service<br>limits and checks]
+  A[What the visitor types] --> F[Fixed rules<br>in the browser]
+  F -->|straight away| E[Filters on the page]
+  A --> B[Search service<br>limits and checks]
   B --> C[Free AI model<br>fills in a form]
   C --> D[Clean-up<br>drops anything unexpected]
-  D --> E[Filters on the page]
-  B -. limit reached or no answer .-> F[Fixed rules<br>in the browser]
-  F --> E
+  D -->|when it answers| M[Combine both readings]
+  F --> M
+  M --> E
   E --> G[Ordinary code picks halls<br>and works out the cost]
 ```
+
+Fixed rules read the sentence first, so there's an answer in well under a second. The AI then checks that reading and corrects the filters. Free models can take half a minute, so nobody is made to wait for one. If you change a filter in the meantime, the late answer is thrown away.
 
 The AI has one job: turning a sentence into filters. It never sees the list of halls, and it doesn't choose halls, work out prices or write anything the visitor reads about a hall. Ordinary, tested code does that from `src/data/venues.json`. So the AI can misread a request, but it can't invent a price or claim a hall is accessible.
 
@@ -27,10 +31,10 @@ Some choices worth knowing about:
 
 - **Unknown is an answer.** Step-free access, toilets and kitchens are `yes`, `no` or `unknown`. A hall with an unknown goes in the "you'll need to ask" list with the question to ask.
 - **Guesses are shown.** If you don't say how long you need, the page prices 4 hours and labels it as a guess.
-- **The right price for the day.** Bramham Village Hall is £18 an hour, but £170 on a Saturday evening. Evening, weekend and package prices are stored separately and used when they apply.
-- **It costs nothing to run.** The service refuses to call any model that isn't free. It stops at 45 searches a day across the site, under OpenRouter's limit of 50 for free models.
-- **It still works without AI.** When the allowance runs out, fixed rules in the browser read the sentence instead, and the page says so.
-- **Prompt injection has little to gain.** Replies are checked against a fixed list of fields. Free text is only kept if the visitor typed those exact words.
+- **The right price, or none.** Bramham Village Hall is £18 an hour, but £170 on a Saturday evening. Evening, weekend, party and kitchen charges are stored separately and used when they apply. If a hall's published rate doesn't cover the time you want, the page says to ask.
+- **It costs nothing to run.** The service refuses to call any model that isn't free. It stops at 45 searches a day across the site, under OpenRouter's limit of 50 for free models. If the first free model is busy, the next one is tried.
+- **It still works without AI.** When the allowance runs out you keep the first answer, and the page says the AI didn't check it.
+- **Prompt injection has little to gain.** The model can only fill in a form, and each field is checked. Free text is only kept if the visitor typed those exact words.
 - **Searches aren't saved.** Requests go only to providers that agree not to keep them. Visitors are counted using a hash that changes every day.
 
 ## How well does it read requests?
@@ -40,14 +44,18 @@ Some choices worth knowing about:
 | Reader | Development | Held out |
 | --- | --- | --- |
 | Fixed rules | 21 of 24 | 7 of 16 |
+| AI alone, first run on 22 December 2026 | 16 of 24 | Not run yet |
+| Both combined, as the site uses | Not run yet | Not run yet |
 
-The AI search is built and tested but not switched on yet. Its score will go here once it has been measured.
+The rules were adjusted using the development cases, so 7 of 16 is the fairer guide to how they do on wording they haven't met.
+
+The first AI run is why the two are combined. The AI followed "party for thirty, sorry, make that fifty", which trips up simple rules. But it also turned Whitby into London, read "a few of us" as two people, and gave no answer twice. Now it can correct the rules, but it can't add a number the visitor didn't type or swap a place they named (`src/lib/combine.mjs`). The gaps in the table need another day's free allowance.
 
 A search only counts as right if every field checked is right. Run it yourself:
 
 ```sh
 npm run evaluate                                  # fixed rules, no key needed
-OPENROUTER_API_KEY=... npm run evaluate -- --ai   # the AI model
+OPENROUTER_API_KEY=... npm run evaluate -- --ai   # all three, uses 40 free requests
 ```
 
 ## Run it
@@ -73,6 +81,7 @@ PUBLIC_SEARCH_API=http://localhost:8787/search npm run dev
 | --- | --- |
 | `src/lib/criteria.mjs` | The filters a search can set, and the clean-up for untrusted replies |
 | `src/lib/read-query.mjs` | The fixed-rules reader |
+| `src/lib/combine.mjs` | Puts the rules and the AI's reading together |
 | `src/lib/search.mjs` | Decides which halls fit, which to ask, and why |
 | `src/lib/pricing.mjs` | Prices, in whole pence |
 | `worker/` | The search service, a Cloudflare Worker with one shared usage counter |

@@ -59,7 +59,7 @@ export async function handle(request, env, { ask = askModel, now = Date.now() } 
   try {
     const visitor = await dailyCode(request.headers.get('cf-connecting-ip') ?? 'unknown', env.VISITOR_SECRET, new Date(now).toISOString().slice(0, 10));
     const counter = env.ALLOWANCE.get(env.ALLOWANCE.idFromName('all'));
-    granted = await counter.take(visitor, now);
+    granted = await counter.take(visitor);
   } catch {
     return reply(503, { error: 'unavailable' });
   }

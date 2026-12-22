@@ -18,7 +18,13 @@ const related = getRelatedRooms(room, 3);
 const day = (value: string) => new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' }).format(new Date(value));
 
 const fullTitle = `${room.venue}, ${room.room} | ${room.cityName}`;
-const title = fullTitle.length <= 60 ? fullTitle : `${room.venue.length > 44 ? `${room.venue.slice(0, 43).trimEnd()}…` : room.venue} | ${room.cityName}`;
+const cut = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text);
+// Halls with several rooms need the room in the title, or two pages would share one.
+const sharesVenue = rooms.some(other => other.id !== room.id && other.venue === room.venue && other.city === room.city);
+const title = fullTitle.length <= 60 ? fullTitle
+  : sharesVenue ? `${cut(room.room, 26)}, ${cut(room.venue, 28)} | ${room.cityName}`
+  : `${cut(room.venue, 44)} | ${room.cityName}`;
+const from = room.startsFrom ? 'From ' : '';
 const rate = room.oneOff ?? room.weekly;
 const description = `Hire ${room.room} at ${room.venue}, ${room.area}. ${room.seats ? `Seats ${room.seats}. ` : ''}${rate ? `From ${money(Math.min(...[room.weekly, room.oneOff].filter(v => v != null)))} an hour. ` : ''}See price, access and what to ask.`;
 
@@ -38,7 +44,7 @@ const questions = [
 ].filter(Boolean) as string[];
 
 const issue = `${REPO_ISSUES_URL}?title=${encodeURIComponent(`Correction: ${room.venue}, ${room.room}`)}&body=${encodeURIComponent(`Hall: ${room.venue}, ${room.room} (${room.id})\n\nWhat needs changing?\n`)}`;
-const calcData = Object.fromEntries(['weekly', 'oneOff', 'oneOffFee', 'oneOffDeposit', 'otherRates', 'minHours', 'excludesVat'].map(k => [k, room[k]]));
+const calcData = Object.fromEntries(['weekly', 'oneOff', 'oneOffFee', 'oneOffDeposit', 'otherRates', 'minHours', 'excludesVat', 'startsFrom', 'discount', 'eventRates', 'notAt', 'feeOnlyAt', 'kitchenFee'].map(k => [k, room[k]]));
 const schemas = [
   breadcrumbSchema([
     { name: 'Open Hall UK', path: '/' },
@@ -58,10 +64,13 @@ const schemas = [
       <section aria-labelledby="price">
         <h2 id="price">Price</h2>
         <dl class="detail-list">
-          <div><dt>One-off booking</dt><dd>{room.oneOff != null ? `${money(room.oneOff)} an hour` : 'No hourly rate published'}</dd></div>
-          <div><dt>Every week</dt><dd>{room.weekly != null ? `${money(room.weekly)} an hour` : 'No hourly rate published'}</dd></div>
+          <div><dt>One-off booking</dt><dd>{room.oneOff != null ? `${from}${money(room.oneOff)} an hour` : 'No hourly rate published'}</dd></div>
+          <div><dt>Every week</dt><dd>{room.weekly != null ? `${from}${money(room.weekly)} an hour` : 'No hourly rate published'}</dd></div>
           {room.otherRates.length > 0 && <div><dt>Other prices</dt><dd>{room.otherRates.map(describeRate).join('. ')}</dd></div>}
-          {room.oneOffFee && <div><dt>Fixed fee</dt><dd>{money(room.oneOffFee)} added to a one-off booking</dd></div>}
+          {room.discount && <div><dt>Discount</dt><dd>{room.discount.who} pay {money(room.discount.perHour)} an hour</dd></div>}
+          {room.oneOffFee && <div><dt>Fixed fee</dt><dd>{money(room.oneOffFee)} added to a one-off booking{room.feeOnlyAt === 'weekend' ? ' at a weekend' : ''}</dd></div>}
+          {room.kitchenFee && <div><dt>Kitchen</dt><dd>{room.kitchenFee.flat ? `${money(room.kitchenFee.flat)} extra` : room.kitchenFee.perHour ? `${money(room.kitchenFee.perHour)} an hour extra` : 'Costs extra, ask how much'}</dd></div>}
+          {room.excludesVat && <div><dt>VAT</dt><dd>May be added to these prices</dd></div>}
           {room.oneOffDeposit && <div><dt>Deposit</dt><dd>{money(room.oneOffDeposit)}, refundable</dd></div>}
           {room.minHours && <div><dt>Shortest booking</dt><dd>{room.minHours} hours</dd></div>}
         </dl>
@@ -75,7 +84,7 @@ const schemas = [
           <div><dt>Seats</dt><dd>{room.seats ?? 'Not published'}</dd></div>
           <div><dt>Step-free to the room</dt><dd><Mark value={room.roomAccess} />{answers[room.roomAccess]}</dd></div>
           <div><dt>Accessible toilet</dt><dd><Mark value={room.accessibleToilet} />{answers[room.accessibleToilet]}</dd></div>
-          <div><dt>Kitchen</dt><dd><Mark value={room.kitchen} />{room.kitchen === 'yes' ? 'Yes, ask if it costs extra' : 'Not confirmed, ask the hall'}</dd></div>
+          <div><dt>Kitchen</dt><dd><Mark value={room.kitchen} />{room.kitchen === 'yes' ? (room.kitchenFee ? 'Yes, for an extra charge' : 'Yes, ask if it costs extra') : 'Not confirmed, ask the hall'}</dd></div>
         </dl>
         <p>{room.accessNote}</p>
       </section>
@@ -167,7 +176,7 @@ const schemas = [
       detail.textContent = hours > 0 && hours <= 12 ? "The hall hasn't published a price that covers this." : 'Enter between half an hour and 12 hours.';
       return;
     }
-    total.textContent = money(cost.total);
+    total.textContent = `${room.startsFrom ? 'From ' : ''}${money(cost.total)}`;
     detail.textContent = [
       cost.hourly ? `${s(cost.billedHours, 'hour')} at ${money(cost.hourly)}${weekly ? ` for ${s(sessions, 'week')}` : ''}` : 'Set price for this time',
       cost.fixedFee ? `includes a ${money(cost.fixedFee)} fixed fee` : '',

@@ -87,17 +87,28 @@ test('limits hold for the site and for one visitor', () => {
   assert.equal(decide(uses(LIMITS.siteMinute, 'b', now - 1000), 'a', now), false);
 });
 
+test('limits do not reset at midnight', () => {
+  const midnight = 86400000 * 20000;
+  const before = Array.from({ length: LIMITS.siteMinute }, () => ({ at: midnight - 1000, visitor: 'b' }));
+  assert.equal(decide(before, 'a', midnight + 1000), false);
+  const full = Array.from({ length: LIMITS.siteDay }, () => ({ at: midnight - 7200000, visitor: 'b' }));
+  assert.equal(decide(full, 'a', midnight + 1000), false);
+  assert.equal(decide(full, 'a', midnight + 86400000), true);
+});
+
 test('refuses to call a model that costs money', async () => {
   let called = false;
   const fetcher = async () => { called = true; };
-  await assert.rejects(askModel('hall', { MODEL: 'z-ai/glm-5.3', OPENROUTER_API_KEY: 'x' }, { fetcher }), { kind: 'not-free' });
+  await assert.rejects(askModel('hall', { MODELS: 'z-ai/glm-5.3:free,z-ai/glm-5.3', OPENROUTER_API_KEY: 'x' }, { fetcher }), { kind: 'not-free' });
   assert.equal(called, false);
 });
 
 test('asks only for a provider that keeps nothing', async () => {
   let sent;
-  const fetcher = async (_, init) => { sent = JSON.parse(init.body); return Response.json({ choices: [{ message: { content: '```json\n{"city":"leeds"}\n```' } }] }); };
+  const fetcher = async (_, init) => { sent = JSON.parse(init.body); return Response.json({ choices: [{ message: { tool_calls: [{ function: { name: 'record_request', arguments: '{"city":"leeds"}' } }] } }] }); };
   assert.deepEqual(await askModel('hall in leeds', { OPENROUTER_API_KEY: 'x' }, { fetcher }), { city: 'leeds' });
-  assert.deepEqual(sent.provider, { zdr: true, data_collection: 'deny', require_parameters: true });
+  assert.deepEqual(sent.provider, { zdr: true, data_collection: 'deny' });
+  const chatty = async () => Response.json({ choices: [{ message: { content: 'Sure! Here are some halls' } }] });
+  await assert.rejects(askModel('hall', { OPENROUTER_API_KEY: 'x' }, { fetcher: chatty }), { kind: 'bad-reply' });
   await assert.rejects(askModel('hall', { OPENROUTER_API_KEY: 'x' }, { fetcher: async () => new Response('', { status: 429 }) }), { kind: 'limit' });
 });
