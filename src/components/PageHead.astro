@@ -1,0 +1,21 @@
+---
+import Court from './Court.astro';
+import { withBase } from '../lib/seo.mjs';
+interface Props { title: string; crumbs?: { name: string; path: string }[]; here?: string }
+const { title, crumbs = [], here } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<div class="floor page-floor">
+  <Court />
+  <div class="wrap">
+    <nav aria-label="Breadcrumb">
+      <ol class="crumbs">
+        <li><a href={withBase('/', base)}>All halls</a></li>
+        {crumbs.map(c => <li><a href={withBase(c.path, base)}>{c.name}</a></li>)}
+        <li aria-current="page">{here ?? title}</li>
+      </ol>
+    </nav>
+    <h1>{title}</h1>
+    <div class="lead"><slot /></div>
+  </div>
+</div>

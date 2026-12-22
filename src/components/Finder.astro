@@ -1,0 +1,107 @@
+---
+import HallRow from './HallRow.astro';
+import { cities } from '../lib/directory.mjs';
+interface Props { rooms: any[]; city?: string; lock?: 'access' | 'hygiene'; searchable?: boolean }
+const { rooms, city, lock, searchable = false } = Astro.props;
+const keep = ['id', 'city', 'seats', 'roomAccess', 'accessibleToilet', 'kitchen', 'weekly', 'oneOff', 'oneOffFee', 'oneOffDeposit', 'otherRates', 'minHours', 'excludesVat', 'listing', 'privateParties'];
+const data = rooms.map(room => Object.fromEntries(keep.map(key => [key, room[key]])));
+const endpoint = searchable ? import.meta.env.PUBLIC_SEARCH_API ?? '' : '';
+---
+<div class="wrap finder" id="halls" data-finder data-city={city ?? ''} data-lock={lock ?? ''} data-api={endpoint}>
+  <form class="filters" data-filters hidden aria-label="Filter halls">
+    <details class="filters-box" data-filters-box>
+      <summary>Change what you need</summary>
+      <div class="filters-body">
+        <h2>What you need</h2>
+        {!city && (
+          <div class="field">
+            <label for="f-city">City</label>
+            <select id="f-city" name="city">
+              <option value="">All ten cities</option>
+              {cities.map(c => <option value={c.slug}>{c.name}</option>)}
+            </select>
+          </div>
+        )}
+        <div class="field">
+          <label for="f-people">How many people?</label>
+          <input id="f-people" name="people" type="number" min="1" max="2000" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="f-type">Type of booking</label>
+          <select id="f-type" name="hireType">
+            <option value="oneOff">One-off</option>
+            <option value="weekly">Every week</option>
+          </select>
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="f-hours">Hours</label>
+            <input id="f-hours" name="hours" type="number" min="0.5" max="12" step="0.5" value="4" inputmode="decimal">
+          </div>
+          <div class="field" data-weeks hidden>
+            <label for="f-weeks">Weeks</label>
+            <input id="f-weeks" name="sessions" type="number" min="1" max="52" value="12" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-when">When?</label>
+          <select id="f-when" name="when">
+            <option value="any">Not sure yet</option>
+            <option value="weekday">Weekday daytime</option>
+            <option value="evening">Weekday evening</option>
+            <option value="saturday">Saturday daytime</option>
+            <option value="saturday-evening">Saturday evening</option>
+            <option value="weekend">Any time at the weekend</option>
+          </select>
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="f-budget">Budget</label>
+            <div class="money"><input id="f-budget" name="budget" type="number" min="1" max="20000" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <label for="f-per" class="sr">Budget is for</label>
+            <select id="f-per" name="budgetPer">
+              <option value="total">in total</option>
+              <option value="session">a session</option>
+              <option value="hour">an hour</option>
+            </select>
+          </div>
+        </div>
+        <fieldset class="field">
+          <legend>Must have</legend>
+          {lock !== 'access' && <label class="tick"><input type="checkbox" name="stepFree">Step-free access to the room</label>}
+          {lock !== 'access' && <label class="tick"><input type="checkbox" name="accessibleToilet">Accessible toilet</label>}
+          <label class="tick"><input type="checkbox" name="kitchen">Kitchen</label>
+        </fieldset>
+        <button class="link-button" type="reset">Clear everything</button>
+      </div>
+    </details>
+  </form>
+
+  <div>
+    <div class="reading" data-reading hidden></div>
+    <h2 class="count" data-count tabindex="-1">{rooms.filter(r => r.listing === 'room').length} rooms to hire</h2>
+    <p class="basis" data-basis role="status">Published hourly rates. Check the price with the hall before you book.</p>
+
+    <section class="group" data-group="fits">
+      <h3 data-title hidden>These fit what you asked for</h3>
+      <ul class="halls">{rooms.map(room => <HallRow room={room} showCity={!city} />)}</ul>
+    </section>
+    <section class="group" data-group="ask" hidden>
+      <h3 data-title>These might fit, but you'll need to ask</h3>
+      <p>The hall hasn't published something you need to know.</p>
+      <ul class="halls"></ul>
+    </section>
+    <section class="group" data-group="services" hidden>
+      <h3 data-title>Council room hire</h3>
+      <p>One booking page for many buildings, each with its own prices and access.</p>
+      <ul class="halls"></ul>
+    </section>
+    <button class="button plain more" type="button" data-more hidden></button>
+  </div>
+  <script type="application/json" data-rooms set:html={JSON.stringify(data).replace(/</g, '\\u003c')}></script>
+</div>
+<script>
+  import '../scripts/finder.ts';
+</script>

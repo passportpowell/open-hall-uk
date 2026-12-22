@@ -1,0 +1,32 @@
+---
+import Mark from './Mark.astro';
+import { money, describeRate } from '../lib/pricing.mjs';
+import { withBase } from '../lib/seo.mjs';
+interface Props { room: any; showCity?: boolean; level?: 'h3' | 'h4' }
+const { room, showCity = true, level: Heading = 'h3' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const rate = room.oneOff ?? room.weekly;
+const words: Record<string, string[]> = {
+  yes: ['Step-free', 'Accessible toilet'],
+  no: ['Not step-free', 'Toilet not accessible'],
+  unknown: ['Step-free access not confirmed', 'Accessible toilet not confirmed']
+};
+---
+<li class="hall" data-id={room.id}>
+  <div>
+    <Heading><a href={withBase(`/venues/${room.id}/`, base)}>{room.venue}</a></Heading>
+    <p class="where">{room.room}, {room.area}{showCity && !room.area.includes(room.cityName) ? `, ${room.cityName}` : ''}</p>
+    <ul class="facts">
+      <li class={room.seats ? '' : 'unsure'}>{room.seats ? `Seats ${room.seats}` : 'Capacity not published'}</li>
+      <li class={room.roomAccess === 'unknown' ? 'unsure' : ''}><Mark value={room.roomAccess} />{words[room.roomAccess][0]}</li>
+      <li class={room.accessibleToilet === 'unknown' ? 'unsure' : ''}><Mark value={room.accessibleToilet} />{words[room.accessibleToilet][1]}</li>
+      {room.kitchen === 'yes' && <li><Mark value="yes" />Kitchen</li>}
+    </ul>
+  </div>
+  <div class:list={['cost', { none: rate == null }]} data-cost>
+    <strong>{rate == null ? 'Ask for a price' : money(rate)}</strong>
+    <span>{rate == null ? 'No hourly rate published' : room.oneOff != null ? 'an hour, one-off' : 'an hour, weekly bookings'}</span>
+  </div>
+  <ul class="asks" data-asks hidden></ul>
+  <p class="notes" data-notes hidden={!room.otherRates.length}>{room.otherRates.map(describeRate).join('. ')}</p>
+</li>

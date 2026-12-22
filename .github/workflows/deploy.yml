@@ -37,6 +37,8 @@ jobs:
         env:
           SITE_URL: https://passportpowell.github.io
           BASE_PATH: /open-hall-uk
+          # Address of the search service. Leave the variable unset to use the built-in reader only.
+          PUBLIC_SEARCH_API: ${{ vars.PUBLIC_SEARCH_API }}
         run: npm run build
 
       - name: Upload GitHub Pages artifact

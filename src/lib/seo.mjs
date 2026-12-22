@@ -26,7 +26,7 @@ export function websiteSchema(site, base) {
     '@type': 'WebSite',
     name: SITE_NAME,
     url: absoluteUrl('/', site, base),
-    description: 'Independent UK community hall directory comparing full booking-block costs, room-level accessibility evidence and Food Standards Agency kitchen hygiene ratings.'
+    description: 'Compare community halls in ten UK cities by price, size and access.'
   };
 }
 
@@ -52,7 +52,7 @@ export function cityItemListSchema(city, cityRooms, site, base) {
     itemListElement: cityRooms.map((room, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
-      name: `${room.venue} — ${room.room}`,
+      name: `${room.venue}, ${room.room}`,
       url: absoluteUrl(`/venues/${room.id}/`, site, base)
     }))
   };
@@ -67,7 +67,7 @@ export function collectionItemListSchema(name, listRooms, site, base) {
     itemListElement: listRooms.map((room, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
-      name: `${room.venue} — ${room.room} (${room.cityName})`,
+      name: `${room.venue}, ${room.room} (${room.cityName})`,
       url: absoluteUrl(`/venues/${room.id}/`, site, base)
     }))
   };
@@ -92,13 +92,13 @@ export function datasetSchema({ name, description, path, site, base, checkedOn, 
       url: absoluteUrl('/', site, base)
     },
     variableMeasured: [
-      'Hourly community hall hire rate (GBP)',
-      '12-week recurring block hire total (GBP)',
-      'Room-level step-free accessibility',
+      'Hourly hire rate (GBP)',
+      'Cost of a 12-week booking (GBP)',
+      'Step-free access to the room',
       'Wheelchair-accessible toilet availability',
-      'Food Standards Agency FHRS/FHIS kitchen hygiene rating'
+      'Food hygiene rating'
     ],
-    size: `${roomCount} verified rooms across ${cityCount} UK cities`
+    size: `${roomCount} rooms across ${cityCount} UK cities`
   };
 }
 
@@ -118,29 +118,24 @@ export function faqSchema(faqItems) {
 }
 
 export function venueSchema(room, site, base) {
+  // Only state what the hall has published. An unknown is left out, never sent as "false".
   const amenities = [
-    {
-      '@type': 'LocationFeatureSpecification',
-      name: 'Step-free room access',
-      value: Boolean(room.roomAccess)
-    },
-    {
-      '@type': 'LocationFeatureSpecification',
-      name: 'Wheelchair-accessible toilet',
-      value: Boolean(room.accessibleToilet)
-    }
-  ];
+    ['Step-free room access', room.roomAccess],
+    ['Wheelchair-accessible toilet', room.accessibleToilet]
+  ]
+    .filter(([, value]) => value === 'yes' || value === 'no')
+    .map(([name, value]) => ({ '@type': 'LocationFeatureSpecification', name, value: value === 'yes' }));
   if (room.fsa) {
     amenities.push({
       '@type': 'LocationFeatureSpecification',
-      name: `Food Standards Agency kitchen rating (${room.fsa.schemeType || 'FSA'})`,
+      name: `Food hygiene rating (${room.fsa.schemeType || 'FSA'})`,
       value: String(room.fsa.ratingValue)
     });
   }
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'CivicStructure',
-    name: `${room.venue} — ${room.room}`,
+    name: `${room.venue}, ${room.room}`,
     url: absoluteUrl(`/venues/${room.id}/`, site, base),
     sameAs: room.url,
     address: {

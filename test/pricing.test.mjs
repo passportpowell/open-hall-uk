@@ -52,7 +52,7 @@ test('P06 FSA snapshot integrates cleanly with matched venues across England, Sc
     assert.ok(room.fsa.recordId.startsWith('food_standards_agency:'));
     assert.ok(room.fsa.sourceUrl.startsWith('https://ratings.food.gov.uk/'));
     assert.ok(room.fsa.contentHash && room.fsa.contentHash.length === 64);
-    assert.ok(room.fsaBadge && room.fsaBadge.short);
+    assert.ok(room.hygiene);
   }
 });
 
@@ -61,7 +61,7 @@ test('city stats compute valid benchmarks for every launch city', () => {
   assert.equal(medianPence([1000, 2000, 3000, 4000]), 2500);
   for (const city of cities) {
     const stats = getCityStats(city.slug);
-    assert.ok(stats.roomCount >= 7, `${city.slug} should have >=7 rooms (got ${stats.roomCount})`);
+    assert.ok(stats.roomCount >= 6, `${city.slug} should have >=6 rooms (got ${stats.roomCount})`);
     assert.ok(stats.minHourly > 0, `${city.slug} minHourly should be >0`);
   }
 });

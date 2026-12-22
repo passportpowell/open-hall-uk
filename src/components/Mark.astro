@@ -1,0 +1,8 @@
+---
+const { value } = Astro.props as { value: string };
+---
+<svg class={`mark ${value}`} viewBox="0 0 20 20" aria-hidden="true">
+  {value === 'yes' && <path d="M4 10.5 8.2 15 16 5.5" />}
+  {value === 'no' && <path d="M5 5l10 10M15 5 5 15" />}
+  {value !== 'yes' && value !== 'no' && <path d="M6.6 7.2a3.4 3.4 0 1 1 5 3c-1 .6-1.6 1.1-1.6 2.2M10 16.2v.1" />}
+</svg>

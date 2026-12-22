@@ -1,142 +1,58 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageHead from '../../components/PageHead.astro';
 import { cities } from '../../lib/directory.mjs';
-import { withBase, breadcrumbSchema, REPO_ISSUES_URL } from '../../lib/seo.mjs';
+import { breadcrumbSchema, REPO_ISSUES_URL } from '../../lib/seo.mjs';
 
 const base = import.meta.env.BASE_URL;
 const site = Astro.site?.toString() || 'https://passportpowell.github.io';
-const title = 'List Your Community Hall | Open Hall UK';
-const description = 'Add or update your UK community hall, village hall or church hall for free. Independent operators can also apply for a clearly labelled £15/month featured slot.';
-
-const schemas = [
-  breadcrumbSchema([
-    { name: 'Open Hall UK', path: '/' },
-    { name: 'List your hall', path: '/list-your-hall/' }
-  ], site, base)
-];
+const schemas = [breadcrumbSchema([{ name: 'Open Hall UK', path: '/' }, { name: 'Add your hall', path: '/list-your-hall/' }], site, base)];
 ---
-<Layout title={title} description={description} path="/list-your-hall/" schemas={schemas} activeNav="list">
-  <nav class="crumbs" aria-label="Breadcrumb">
-    <a href={withBase('/', base)}>Open Hall UK</a>
-    <span aria-hidden="true">/</span>
-    <span aria-current="page">List your hall</span>
-  </nav>
+<Layout
+  title="List Your Community Hall | Open Hall UK"
+  description="Add your community, village or church hall for free, or correct the details we show. We take no commission."
+  path="/list-your-hall/"
+  schemas={schemas}
+  activeNav="list"
+>
+  <PageHead title="Add your hall, or fix a mistake" here="Add your hall">
+    <p>Listing is free and we take no commission. People contact you directly through your own website.</p>
+  </PageHead>
 
-  <section class="hero hero-compact" aria-labelledby="list-title">
-    <div>
-      <p class="place">For UK community centres, village halls &amp; church halls</p>
-      <h1 id="list-title" class="h1-sub">Keep 100% of your booking revenue<span>.</span></h1>
-      <p class="lede">
-        Open Hall UK never charges booking commission or sits between you and your hirers. Basic listings with full hourly pricing, accessibility details and FSA kitchen links are free.
-      </p>
-    </div>
-    <aside class="receipt" aria-label="Editorial independence promise">
-      <p class="receipt-label">Editorial independence</p>
-      <h2>Facts never change for money</h2>
-      <p class="receipt-sub">
-        Paying for a labelled featured slot never alters our booking-block cost math, accessibility verification status or Food Standards Agency rating.
-      </p>
-      <dl>
-        <div><dt>Booking commission</dt><dd>0%</dd></div>
-        <div><dt>Basic listing</dt><dd>£0 forever</dd></div>
-        <div class="receipt-total"><dt>Labelled featured slot</dt><dd>£15 / month</dd></div>
-      </dl>
-    </aside>
-  </section>
-
-  <section class="band" aria-labelledby="plans-heading">
-    <h2 id="plans-heading">Listing options</h2>
-    <div class="tier-grid">
-      <article class="tier">
-        <span class="badge badge-neutral" style="width: fit-content;">Free forever</span>
-        <h3>Standard Verified Listing</h3>
-        <p class="tier-price">£0 <small style="font-size: .95rem; color: var(--muted);">/ month</small></p>
-        <ul>
-          <li>Direct link to your venue's own booking or tariff page</li>
-          <li>Interactive weekly block &amp; one-off booking cost estimator</li>
-          <li>Room-level accessibility summary &amp; deposit disclosure</li>
-          <li>Automatic Food Standards Agency kitchen rating join where registered</li>
-          <li>Zero commission on enquiries or recurring bookings</li>
-        </ul>
-      </article>
-
-      <article class="tier tier-featured">
-        <span class="badge badge-good" style="width: fit-content;">Founding Venue Pilot</span>
-        <h3>Labelled Featured Placement</h3>
-        <p class="tier-price">£15 <small style="font-size: .95rem; color: var(--muted);">/ month</small></p>
-        <ul>
-          <li>Clearly labelled <strong>Sponsored</strong> card at the top of your city page</li>
-          <li>Highlight available recurring weekly slots (e.g. Tuesday evenings)</li>
-          <li>Priority tariff &amp; accessibility updates within 48 hours</li>
-          <li>No annual lock-in — cancel any month; no payment taken until approved and live</li>
-          <li>One recurring 12-week class booking typically covers two years of sponsorship</li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="submit-heading">
-    <div class="band-head">
-      <div>
-        <h2 id="submit-heading">Submit or update a UK venue</h2>
-        <p class="band-sub">Complete the factual fields below to generate a structured submission. We review operator URLs and published tariffs before publishing.</p>
+  <section class="wrap section" aria-labelledby="details">
+    <h2 id="details">Hall details</h2>
+    <p class="section-intro">We check everything against your website before it goes on the site. Sending it needs a free GitHub account, and what you send can be seen by anyone, so leave out personal details.</p>
+    <form id="venue-submit" class="form" data-issues-url={REPO_ISSUES_URL}>
+      <div class="field"><label for="kind">What would you like to do?</label>
+        <select id="kind" name="kind">
+          <option value="New hall">Add a hall</option>
+          <option value="Correction">Correct a hall you list</option>
+          <option value="Sponsored place enquiry">Ask about a sponsored place</option>
+        </select></div>
+      <div class="field"><label for="city">City or county</label><input id="city" name="city" list="cities" required><datalist id="cities">{cities.map(c => <option value={c.name} />)}</datalist></div>
+      <div class="field"><label for="venue">Name of the hall</label><input id="venue" name="venue" required></div>
+      <div class="field"><label for="room">Room, and how many it seats</label><input id="room" name="room" required></div>
+      <div class="field"><label for="postcode">Postcode</label><input id="postcode" name="postcode" autocomplete="off" required></div>
+      <div class="field"><label for="url">Web page with your prices</label><input id="url" name="url" type="url" placeholder="https://" required></div>
+      <div class="field"><label for="weekly">Hourly rate for weekly bookings</label><input id="weekly" name="weekly"></div>
+      <div class="field"><label for="oneOff">Hourly rate and deposit for one-off bookings</label><input id="oneOff" name="oneOff"></div>
+      <div class="field full"><label for="access">Getting to the room, toilets and parking</label><textarea id="access" name="access" rows="4"></textarea></div>
+      <div class="full actions" style="margin-top: 0">
+        <button class="button" type="submit">Prepare my details</button>
+        <a class="button plain" id="open-gh-issue" href={REPO_ISSUES_URL} hidden>Send on GitHub</a>
+        <button class="button plain" id="copy-submission" type="button" hidden>Copy the text</button>
+        <span id="copy-status" role="status"></span>
       </div>
-    </div>
-
-    <form id="venue-submit" class="submit-form" data-issues-url={REPO_ISSUES_URL}>
-      <label>
-        Submission type
-        <select name="kind">
-          <option value="New Free Listing">Add a new hall (Free listing)</option>
-          <option value="Rate / Access Update">Update an existing hall's rates or access</option>
-          <option value="Founding Sponsor Enquiry (£15/mo)">Enquire about £15/mo Featured Placement</option>
-        </select>
-      </label>
-      <label>
-        UK City or County
-        <input type="text" name="city" placeholder="e.g. Bristol, London, Manchester, Leeds" list="uk-cities" required>
-        <datalist id="uk-cities">
-          {cities.map(c => <option value={c.name} />)}
-        </datalist>
-      </label>
-      <label>
-        Venue name
-        <input type="text" name="venue" placeholder="e.g. St Werburghs Community Centre" required>
-      </label>
-      <label>
-        Room name &amp; seated capacity
-        <input type="text" name="room" placeholder="e.g. Main Hall (100 seated)" required>
-      </label>
-      <label>
-        UK Postcode
-        <input type="text" name="postcode" placeholder="e.g. BS2 9TJ" required>
-      </label>
-      <label>
-        Official venue website URL (HTTPS)
-        <input type="url" name="url" placeholder="https://..." required>
-      </label>
-      <label>
-        Published regular / weekly hourly rate (£)
-        <input type="text" name="weekly" placeholder="e.g. £24/hr (community) or Quote on enquiry">
-      </label>
-      <label>
-        Published one-off hourly rate &amp; deposit (£)
-        <input type="text" name="oneOff" placeholder="e.g. £35/hr + £50 refundable deposit">
-      </label>
-      <label class="full">
-        Room-level accessibility details (step-free route, lift, accessible toilet, parking)
-        <textarea name="access" placeholder="Describe the step-free route from street/car park to the room, toilet access, and any known steps or limitations."></textarea>
-      </label>
-      <div class="form-actions">
-        <button class="button" type="submit">Generate structured submission</button>
-        <a class="button-secondary" id="open-gh-issue" href={REPO_ISSUES_URL} target="_blank" rel="noopener noreferrer" hidden>
-          Submit via GitHub (free) ↗
-        </a>
-        <button class="button-secondary" id="copy-submission" type="button" hidden>Copy submission text</button>
-        <span id="copy-status" role="status" style="color: var(--green); font-weight: 600;"></span>
-      </div>
-      <pre id="submission-preview" class="output-box" hidden></pre>
+      <pre id="submission-preview" class="preview full" hidden></pre>
     </form>
+  </section>
+
+  <section class="wrap section split" aria-labelledby="sponsor">
+    <h2 id="sponsor">Sponsored places</h2>
+    <div>
+      <p>For £15 a month a hall can appear at the top of its city page, clearly marked "Sponsored". You can stop at any time.</p>
+      <p>Paying never changes the prices, access details or hygiene rating we show, or which halls a search finds.</p>
+    </div>
   </section>
 
   <script>
@@ -152,24 +68,24 @@ const schemas = [
     form.addEventListener('submit', event => {
       event.preventDefault();
       const fd = new FormData(form);
-      const kind = String(fd.get('kind') || 'New Free Listing');
+      const kind = String(fd.get('kind') || 'New hall');
       const city = String(fd.get('city') || '').trim();
       const venue = String(fd.get('venue') || '').trim();
       const room = String(fd.get('room') || '').trim();
       const postcode = String(fd.get('postcode') || '').trim().toUpperCase();
       const url = String(fd.get('url') || '').trim();
-      const weekly = String(fd.get('weekly') || 'Not specified').trim();
-      const oneOff = String(fd.get('oneOff') || 'Not specified').trim();
-      const access = String(fd.get('access') || 'To be confirmed with operator').trim();
+      const weekly = String(fd.get('weekly') || 'Not given').trim();
+      const oneOff = String(fd.get('oneOff') || 'Not given').trim();
+      const access = String(fd.get('access') || 'Not given').trim();
 
-      const title = `[${kind}] ${venue} — ${room} (${city})`;
+      const title = `[${kind}] ${venue}, ${room} (${city})`;
       latestText = [
-        `Submission type: ${kind}`,
+        `Request: ${kind}`,
         `City / Area: ${city}`,
         `Venue: ${venue}`,
         `Room & capacity: ${room}`,
         `Postcode: ${postcode}`,
-        `Official operator URL: ${url}`,
+        `Hall website: ${url}`,
         `Regular / weekly rate: ${weekly}`,
         `One-off rate & deposit: ${oneOff}`,
         `Accessibility notes: ${access}`
@@ -180,16 +96,16 @@ const schemas = [
       ghLink.href = `${baseIssueUrl}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(latestText)}`;
       ghLink.hidden = false;
       copyBtn.hidden = false;
-      status.textContent = 'Submission ready — open via GitHub or copy the text below.';
+      status.textContent = 'Ready. Send it on GitHub, or copy the text.';
     });
 
     copyBtn.addEventListener('click', async () => {
       if (!latestText) return;
       try {
         await navigator.clipboard.writeText(latestText);
-        status.textContent = 'Copied to clipboard.';
+        status.textContent = 'Copied';
       } catch {
-        status.textContent = 'Select and copy the text box below.';
+        status.textContent = "Couldn't copy. Select the text instead.";
       }
     });
   </script>

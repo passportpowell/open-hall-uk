@@ -1,5 +1,8 @@
 ---
+import '@fontsource-variable/schibsted-grotesk/wght.css';
+import '@fontsource-variable/source-sans-3/wght.css';
 import '../styles/site.css';
+import Logo from '../components/Logo.astro';
 import { cities } from '../lib/directory.mjs';
 import { SITE_NAME, withBase, absoluteUrl } from '../lib/seo.mjs';
 
@@ -8,14 +11,21 @@ interface Props {
   description: string;
   path?: string;
   schemas?: Record<string, unknown>[];
-  activeNav?: 'home' | 'cities' | 'guides' | 'methodology' | 'list';
+  activeNav?: 'home' | 'prices' | 'access' | 'about' | 'list';
   robots?: string;
 }
 
-const { title, description, path = '/', schemas = [], activeNav = 'home', robots = 'index, follow' } = Astro.props;
+const { title, description, path = '/', schemas = [], activeNav, robots = 'index, follow' } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const site = Astro.site?.toString() || 'https://passportpowell.github.io';
 const canonical = absoluteUrl(path, site, base);
+const nav = [
+  ['home', 'Find a hall', '/'],
+  ['prices', 'Prices by city', '/uk-hall-hire-prices/'],
+  ['access', 'Step-free halls', '/accessible-halls/'],
+  ['about', 'How this works', '/methodology/'],
+  ['list', 'Add your hall', '/list-your-hall/']
+];
 const ogImage = absoluteUrl('/og-card.png', site, base);
 ---
 <!doctype html>
@@ -25,7 +35,7 @@ const ogImage = absoluteUrl('/og-card.png', site, base);
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content={description}>
   <meta name="robots" content={robots}>
-  <meta name="theme-color" content="#f7f5ec">
+  <meta name="theme-color" content="#17478c">
   <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg', base)}>
   <link rel="canonical" href={canonical}>
   <meta property="og:type" content="website">
@@ -36,7 +46,7 @@ const ogImage = absoluteUrl('/og-card.png', site, base);
   <meta property="og:image" content={ogImage}>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Open Hall UK — Independent UK community hall hire cost, accessibility and FSA kitchen comparison">
+  <meta property="og:image:alt" content="Open Hall UK. Find a community hall and see what it costs.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content={title}>
   <meta name="twitter:description" content={description}>
@@ -48,40 +58,37 @@ const ogImage = absoluteUrl('/og-card.png', site, base);
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
-  <header class="shell top">
-    <a class="brand" href={withBase('/', base)}>Open Hall<span>.</span><small class="brand-uk">UK</small></a>
-    <nav aria-label="Main navigation">
-      <a href={withBase('/#compare', base)} aria-current={activeNav === 'home' ? 'page' : undefined}>Compare halls</a>
-      <a href={withBase('/#cities', base)} aria-current={activeNav === 'cities' ? 'page' : undefined}>UK cities</a>
-      <a href={withBase('/uk-hall-hire-prices/', base)} aria-current={activeNav === 'guides' ? 'page' : undefined}>UK prices</a>
-      <a href={withBase('/methodology/', base)} aria-current={activeNav === 'methodology' ? 'page' : undefined}>Data &amp; FSA method</a>
-      <a class="nav-cta" href={withBase('/list-your-hall/', base)} aria-current={activeNav === 'list' ? 'page' : undefined}>List your hall</a>
+  <header class="wrap top">
+    <a class="brand" href={withBase('/', base)}><Logo />Open Hall UK</a>
+    <nav aria-label="Main">
+      {nav.map(([key, label, href]) => (
+        <a href={withBase(href, base)} aria-current={activeNav === key ? 'page' : undefined}>{label}</a>
+      ))}
     </nav>
   </header>
 
-  <main id="main" class="shell">
-    <slot />
-  </main>
+  <main id="main"><slot /></main>
 
-  <footer class="shell foot">
-    <div class="foot-left">
-      <a class="brand" href={withBase('/', base)}>Open Hall<span>.</span><small class="brand-uk">UK</small></a>
-      <p class="foot-note">Independent UK community hall pricing &amp; accessibility directory across England, Scotland and Wales. Kitchen hygiene ratings contain public sector information licensed under the Open Government Licence v3.0 from the Food Standards Agency via P06.</p>
-    </div>
-    <div class="foot-right">
-      <nav class="foot-links" aria-label="Footer navigation">
-        {cities.map(c => (
-          <a href={withBase(`/${c.slug}/`, base)}>{c.name}</a>
-        ))}
-        <a href={withBase('/uk-hall-hire-prices/', base)}>UK hire prices</a>
-        <a href={withBase('/accessible-halls/', base)}>Accessible halls</a>
-        <a href={withBase('/halls-with-verified-kitchens/', base)}>FSA-rated kitchens</a>
-        <a href={withBase('/methodology/', base)}>Methodology</a>
-        <a href={withBase('/list-your-hall/', base)}>List / Feature a hall</a>
-      </nav>
-      <a class="gh-link" href="https://www.passportpowell.com/card" target="_blank" rel="noopener noreferrer" aria-label="GitHub and project owner">
+  <footer class="foot">
+    <div class="wrap">
+      <div>
+        <a class="brand" href={withBase('/', base)}><Logo />Open Hall UK</a>
+        <p>Community hall prices, sizes and access in ten UK cities. We don't take bookings or commission.</p>
+        <p>Food hygiene ratings come from the Food Standards Agency under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
+        <a class="gh" href="https://www.passportpowell.com/card" target="_blank" rel="noopener noreferrer" aria-label="GitHub and project owner">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.09c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.29-5.12-1.25-5.12-5.57 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.46 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.33-2.63 5.28-5.14 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
       </a>
+      </div>
+      <nav aria-label="Footer">
+        <ul>
+          {cities.map(c => <li><a href={withBase(`/${c.slug}/`, base)}>{c.name}</a></li>)}
+          <li><a href={withBase('/uk-hall-hire-prices/', base)}>Prices by city</a></li>
+          <li><a href={withBase('/accessible-halls/', base)}>Step-free halls</a></li>
+          <li><a href={withBase('/halls-with-verified-kitchens/', base)}>Food hygiene ratings</a></li>
+          <li><a href={withBase('/methodology/', base)}>How this works</a></li>
+          <li><a href={withBase('/list-your-hall/', base)}>Add your hall</a></li>
+        </ul>
+      </nav>
     </div>
   </footer>
 </body>

@@ -7,8 +7,8 @@
     "postcode": "NW6 4BJ",
     "room": "Main Hall",
     "seats": 90,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 4700,
     "oneOff": 4900,
     "oneOffFee": null,
@@ -17,7 +17,18 @@
     "rateNote": "Weekday Main Hall hire starts around £47–£49/hour; weekend rates rise to £77/hour. Charity and local community concessions are available.",
     "accessNote": "Ground-level community centre access and accessible toilet facilities. Confirm internal hall entrance width and kitchen route when booking.",
     "terms": "Refundable £150 deposit may apply to private or evening/weekend bookings. Caretaking charges can apply out of hours.",
-    "url": "https://abbeycc-kilburn.org.uk/room-hire"
+    "url": "https://abbeycc-kilburn.org.uk/room-hire",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [
+      {
+        "when": "weekend",
+        "perHour": 7700
+      }
+    ],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "london-abbey-priory",
@@ -27,8 +38,8 @@
     "postcode": "NW6 4BJ",
     "room": "Priory Room & Kitchen",
     "seats": 16,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 3500,
     "oneOff": 3600,
     "oneOffFee": null,
@@ -37,7 +48,18 @@
     "rateNote": "Weekday room and kitchen hire lists around £35–£36/hour, with weekend sessions at £57.50/hour.",
     "accessNote": "Accessible building with accessible toilet facilities. Confirm kitchen counter access and doorway clearances directly.",
     "terms": "Suited to workshops, small meetings and cooking or community lunch sessions. Confirm deposit and kitchen rules with the centre.",
-    "url": "https://abbeycc-kilburn.org.uk/room-hire"
+    "url": "https://abbeycc-kilburn.org.uk/room-hire",
+    "kitchen": "yes",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [
+      {
+        "when": "weekend",
+        "perHour": 5750
+      }
+    ],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "london-acton-gardens-main",
@@ -47,8 +69,8 @@
     "postcode": "W3 8UU",
     "room": "Main Hall",
     "seats": 120,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 10000,
     "oneOff": 10000,
     "oneOffFee": null,
@@ -57,7 +79,18 @@
     "rateNote": "Main Hall lists £100/hour weekdays and £110/hour weekends, including tables, chairs, Wi-Fi and kitchen access.",
     "accessNote": "Purpose-built modern community centre with step-free access and accessible toilets. Confirm parking and loading bay arrangements.",
     "terms": "£200 refundable deposit applies to Main Hall bookings. Ask operator about community or charity rate reductions.",
-    "url": "https://www.theagcc.co.uk/venue-hire"
+    "url": "https://www.theagcc.co.uk/venue-hire",
+    "kitchen": "yes",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [
+      {
+        "when": "weekend",
+        "perHour": 11000
+      }
+    ],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "london-acton-gardens-meeting",
@@ -67,8 +100,8 @@
     "postcode": "W3 8UU",
     "room": "Meeting Room 1 or 2",
     "seats": 30,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 3500,
     "oneOff": 3500,
     "oneOffFee": null,
@@ -77,7 +110,18 @@
     "rateNote": "Small meeting rooms list £35/hour on weekdays and £40/hour on weekends, with tables, chairs and Wi-Fi included.",
     "accessNote": "Modern purpose-built centre with step-free building access and accessible toilets.",
     "terms": "£100 refundable deposit applies to small room bookings. Confirm kitchen access rules for food events.",
-    "url": "https://www.theagcc.co.uk/venue-hire"
+    "url": "https://www.theagcc.co.uk/venue-hire",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [
+      {
+        "when": "weekend",
+        "perHour": 4000
+      }
+    ],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "london-calthorpe-hall",
@@ -87,8 +131,8 @@
     "postcode": "WC1X 8LH",
     "room": "Main Hall",
     "seats": 50,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 4500,
     "oneOff": 5000,
     "oneOffFee": null,
@@ -97,7 +141,13 @@
     "rateNote": "Published Main Hall rate is £50/hour standard and £45/hour for registered charities, non-profits and universities.",
     "accessNote": "Ground-level community garden site with accessible toilet. Confirm step-free pathway widths from Gray's Inn Road.",
     "terms": "Bookings outside standard garden opening hours incur staffing charges. Exclusive outdoor garden space is billed separately.",
-    "url": "https://www.calthorpecommunitygarden.org.uk/"
+    "url": "https://www.calthorpecommunitygarden.org.uk/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "london-calthorpe-art",
@@ -107,8 +157,8 @@
     "postcode": "WC1X 8LH",
     "room": "Art Room",
     "seats": 20,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 3000,
     "oneOff": 3500,
     "oneOffFee": null,
@@ -117,7 +167,13 @@
     "rateNote": "Published Art Room rate is £35/hour standard or £30/hour for charities and not-for-profit groups.",
     "accessNote": "Ground-floor community room on the garden site with accessible toilet. Confirm doorway clearance with the team.",
     "terms": "Confirm out-of-hours staffing surcharges for evening or weekend bookings.",
-    "url": "https://www.calthorpecommunitygarden.org.uk/"
+    "url": "https://www.calthorpecommunitygarden.org.uk/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "london-st-lukes-spaces",
@@ -127,8 +183,8 @@
     "postcode": "EC1V 8AJ",
     "room": "Garden Room & Community Spaces",
     "seats": 100,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": null,
     "oneOff": null,
     "oneOffFee": null,
@@ -137,7 +193,13 @@
     "rateNote": "Tiered pricing spans subsidised local community rates through to corporate hire (up to £135/hour for the Garden Room and terrace). Request a tailored quote.",
     "accessNote": "Accessible central London community hub with step-free ground-floor access and accessible toilets.",
     "terms": "External private bookings typically require a £150 refundable damage deposit.",
-    "url": "https://www.slpt.org.uk/room-hire/"
+    "url": "https://www.slpt.org.uk/room-hire/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "london-castelnau-hall",
@@ -147,8 +209,8 @@
     "postcode": "SW13 9AQ",
     "room": "Main Hall & Activity Rooms",
     "seats": null,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": null,
     "oneOff": null,
     "oneOffFee": null,
@@ -157,7 +219,13 @@
     "rateNote": "Focuses on regular community classes and group bookings rather than one-off private parties. Enquire directly for current hourly tariffs.",
     "accessNote": "Community centre with step-free access and accessible toilet facilities; confirm specific room route before booking.",
     "terms": "Regular term-time and community group slots prioritised.",
-    "url": "https://www.castelnaucentreproject.co.uk/our-building/"
+    "url": "https://www.castelnaucentreproject.co.uk/our-building/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unlikely"
   },
   {
     "id": "london-aston-mansfield",
@@ -167,8 +235,8 @@
     "postcode": "E12 5JF",
     "room": "Hall & Community Rooms",
     "seats": null,
-    "accessibleToilet": true,
-    "roomAccess": false,
+    "accessibleToilet": "unknown",
+    "roomAccess": "unknown",
     "weekly": null,
     "oneOff": null,
     "oneOffFee": null,
@@ -177,9 +245,14 @@
     "rateNote": "Offers community halls and meeting rooms for local charities, classes and events. Confirm exact hourly tariff directly with Aston-Mansfield.",
     "accessNote": "Confirm step-free room route, lift access and accessible toilet location directly with the venue.",
     "terms": "Charity and community-group booking conditions apply.",
-    "url": "https://www.aston-mansfield.org.uk/what-we-do/space-for-hire/"
+    "url": "https://www.aston-mansfield.org.uk/what-we-do/space-for-hire/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
-
   {
     "id": "bristol-st-werburghs-main",
     "city": "bristol",
@@ -188,8 +261,8 @@
     "postcode": "BS2 9TJ",
     "room": "Main Hall (Room 1)",
     "seats": 100,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 2400,
     "oneOff": 4200,
     "oneOffFee": null,
@@ -198,7 +271,13 @@
     "rateNote": "Weekly estimate uses Members Tier 1 (£24/hour; Tier 2 is £29/hour). Standard one-off rate is £42/hour, private events £44/hour, children's parties £33/hour.",
     "accessNote": "Wheelchair accessible throughout with automatic doors, accessible toilets and adult-sized changing facilities.",
     "terms": "Victorian hall with parquet floor (capacity up to 150 standing). Confirm membership eligibility for discounted weekly rates.",
-    "url": "https://stwerburghs.org.uk/venue-hire/"
+    "url": "https://stwerburghs.org.uk/venue-hire/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "bristol-st-werburghs-room10",
@@ -208,8 +287,8 @@
     "postcode": "BS2 9TJ",
     "room": "Room 10",
     "seats": 20,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 1800,
     "oneOff": 2400,
     "oneOffFee": null,
@@ -218,7 +297,13 @@
     "rateNote": "Weekly estimate uses Members Tier 1 (£18/hour; Tier 2 £20/hour). Standard rate is £24/hour.",
     "accessNote": "Wheelchair accessible centre with automatic doors, accessible toilets and adult-sized changing facilities.",
     "terms": "Confirm room capacity and layout directly with St Werburghs Community Centre.",
-    "url": "https://stwerburghs.org.uk/venue-hire/"
+    "url": "https://stwerburghs.org.uk/venue-hire/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "bristol-emersons-green-main",
@@ -228,8 +313,8 @@
     "postcode": "BS16 7AP",
     "room": "Main Hall",
     "seats": 120,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 2678,
     "oneOff": 3150,
     "oneOffFee": null,
@@ -238,7 +323,18 @@
     "rateNote": "Daytime (before 7pm) standard rate is £31.50/hour; weekly estimate reflects the published 15% regular-hirer discount (£26.78/hour). Charities receive 30% off; after 7pm is £52.50/hour.",
     "accessNote": "Accessible modern village hall with 2 designated disabled parking bays (22 spaces total), level access and accessible toilets.",
     "terms": "Confirm evening surcharges after 7pm and charity discount eligibility.",
-    "url": "https://www.egvh.org.uk/rooms-for-hire/"
+    "url": "https://www.egvh.org.uk/rooms-for-hire/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [
+      {
+        "when": "evening",
+        "perHour": 5250
+      }
+    ],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "bristol-emersons-green-willow",
@@ -248,8 +344,8 @@
     "postcode": "BS16 7AP",
     "room": "Willow Room",
     "seats": 40,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 2423,
     "oneOff": 2850,
     "oneOffFee": null,
@@ -258,7 +354,18 @@
     "rateNote": "Standard daytime rate is £28.50/hour before 7pm (£39/hour after 7pm); weekly estimate applies the 15% regular-hirer discount.",
     "accessNote": "Accessible village hall with 2 disabled parking bays, level access and accessible toilets.",
     "terms": "30% discount published for registered charities and off-peak non-profit sessions.",
-    "url": "https://www.egvh.org.uk/rooms-for-hire/"
+    "url": "https://www.egvh.org.uk/rooms-for-hire/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [
+      {
+        "when": "evening",
+        "perHour": 3900
+      }
+    ],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "bristol-horfield-parish",
@@ -268,8 +375,8 @@
     "postcode": "BS7 8ST",
     "room": "Main Hall",
     "seats": 80,
-    "accessibleToilet": false,
-    "roomAccess": true,
+    "accessibleToilet": "no",
+    "roomAccess": "yes",
     "weekly": 1650,
     "oneOff": 2000,
     "oneOffFee": null,
@@ -278,7 +385,18 @@
     "rateNote": "Published weekday (Mon–Fri) rate is £16.50/hour; weekend (Sat–Sun) rate is £20/hour.",
     "accessNote": "Ramp and steps at the front entrance from concrete paths. Operator explicitly notes current toilets are NOT wheelchair accessible.",
     "terms": "Smaller meeting rooms (Helliwell and Blancharde Rooms) are priced on direct enquiry.",
-    "url": "https://www.horfieldparishchurch.org.uk/mainhall"
+    "url": "https://www.horfieldparishchurch.org.uk/mainhall",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [
+      {
+        "when": "weekend",
+        "perHour": 2000
+      }
+    ],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "bristol-redland-club",
@@ -288,8 +406,8 @@
     "postcode": "BS6 6TN",
     "room": "Main Hall",
     "seats": 80,
-    "accessibleToilet": true,
-    "roomAccess": false,
+    "accessibleToilet": "yes",
+    "roomAccess": "unknown",
     "weekly": 2400,
     "oneOff": 2900,
     "oneOffFee": null,
@@ -298,7 +416,22 @@
     "rateNote": "Regular daytime bookings from £24/hour (8am–6pm), evenings £26/hour, weekends £29/hour. Children's party packages start around £120 minimum plus £50 deposit.",
     "accessNote": "Entrance lobby includes disability-access toilet. Confirm step-free route from Burlington Road into the 1,200 sq ft parquet hall.",
     "terms": "One-off party bookings carry a £50 refundable deposit and minimum package charge.",
-    "url": "https://www.redlandclub.co.uk/facilities-hire-charges"
+    "url": "https://www.redlandclub.co.uk/facilities-hire-charges",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [
+      {
+        "when": "evening",
+        "perHour": 2600
+      },
+      {
+        "when": "weekend",
+        "perHour": 2900
+      }
+    ],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "bristol-st-george-centre",
@@ -308,8 +441,8 @@
     "postcode": "BS5 7AA",
     "room": "Main Hall",
     "seats": 80,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 2600,
     "oneOff": 3000,
     "oneOffFee": null,
@@ -318,7 +451,13 @@
     "rateNote": "Regular classes and small local groups £26/hour; parties and one-off hires £30/hour; commercial bookings £37.50/hour.",
     "accessNote": "Fully wheelchair accessible community centre with kitchen access and adjoining garden area.",
     "terms": "Confirm kitchen use and weekend availability directly with St George Community Association.",
-    "url": "https://www.sgcabristol.org/"
+    "url": "https://www.sgcabristol.org/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "bristol-harbour-totterdown",
@@ -328,8 +467,8 @@
     "postcode": "BS4 2RA",
     "room": "The Hall",
     "seats": 60,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 2500,
     "oneOff": 2500,
     "oneOffFee": null,
@@ -338,7 +477,13 @@
     "rateNote": "Published rate starts from £25/hour with community project discounts available. Note: the larger Sanctuary room (£45/hour) has 7 steps and no level access.",
     "accessNote": "Level access directly from Winton Lane into The Hall, with wheelchair-accessible toilet and kitchen.",
     "terms": "Tables and chairs included. Confirm party add-ons and deposit requirements with the operator.",
-    "url": "https://www.theharbourtotterdown.org/bookings"
+    "url": "https://www.theharbourtotterdown.org/bookings",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "bristol-windmill-hill-farm",
@@ -348,8 +493,8 @@
     "postcode": "BS3 4EA",
     "room": "Training Room",
     "seats": 30,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 3000,
     "oneOff": 3000,
     "oneOffFee": null,
@@ -357,8 +502,14 @@
     "fhrsId": "312440",
     "rateNote": "Dedicated indoor community training space starts from £30/hour; confirm multi-session and charity pricing.",
     "accessNote": "Step-free access across the modern indoor spaces with accessible toilets on site.",
-    "terms": "On-site cafe holds an FSA 5/5 rating. Check parking and evening cut-off times.",
-    "url": "https://windmillhillcityfarm.org.uk/pages/venue-hire"
+    "terms": "There is a cafe on site. Check parking and evening finish times.",
+    "url": "https://windmillhillcityfarm.org.uk/pages/venue-hire",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "bristol-holy-trinity-hotwells",
@@ -368,8 +519,8 @@
     "postcode": "BS8 4ST",
     "room": "Holy Trinity Hall",
     "seats": 60,
-    "accessibleToilet": false,
-    "roomAccess": false,
+    "accessibleToilet": "unknown",
+    "roomAccess": "unknown",
     "weekly": 2200,
     "oneOff": 2200,
     "oneOffFee": null,
@@ -378,7 +529,13 @@
     "rateNote": "Holy Trinity Hall lists £22/hour (seats ~40 dining, ~60 meetings). Main church space is £66/hour (150 capacity); smaller cafe rooms from £15/hour.",
     "accessNote": "Confirm step-free entry and accessible toilet provisions directly with Bristol Harbourside Churches before booking.",
     "terms": "Confirm kitchen access, setup time and church calendar restrictions.",
-    "url": "https://www.bristolharboursidechurches.org/room-hire"
+    "url": "https://www.bristolharboursidechurches.org/room-hire",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "bristol-full-circle-docklands",
@@ -388,8 +545,8 @@
     "postcode": "BS2 8UH",
     "room": "Lounge or Sports Hall",
     "seats": 60,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 2500,
     "oneOff": 2500,
     "oneOffFee": 3000,
@@ -398,9 +555,14 @@
     "rateNote": "Lounge or Sports Hall is £25/hour (whole centre £60/hour). Weekend one-off bookings add a £30 cleaning fee.",
     "accessNote": "Accessible ground-level community centre layout with accessible toilets and kitchen facilities.",
     "terms": "One-off weekend estimate includes the published £30 cleaning fee; confirm weekday fee exemptions.",
-    "url": "https://fullcircleproject.org.uk/book-one-of-our-spaces/"
+    "url": "https://fullcircleproject.org.uk/book-one-of-our-spaces/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
-
   {
     "id": "manchester-ladybarn-main",
     "city": "manchester",
@@ -409,8 +571,8 @@
     "postcode": "M14 6RN",
     "room": "Main Hall",
     "seats": 80,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 3500,
     "oneOff": 3500,
     "oneOffFee": 2000,
@@ -419,7 +581,13 @@
     "rateNote": "Community/party rate is £35/hour; business rate is £45/hour. Main Hall one-off bookings add a £20 cleaning/admin fee (4-hour children's party package £125 inclusive).",
     "accessNote": "Accessible building with main hall, kitchen access and accessible toilets with baby changing facilities.",
     "terms": "One-off estimate includes the £20 cleaning/admin fee; confirm whether regular weekly blocks waive it.",
-    "url": "https://ladybarncommunityhub.co.uk/room-hire/"
+    "url": "https://ladybarncommunityhub.co.uk/room-hire/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "manchester-ladybarn-meeting",
@@ -429,8 +597,8 @@
     "postcode": "M14 6RN",
     "room": "Large Meeting Room",
     "seats": 20,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 2500,
     "oneOff": 2500,
     "oneOffFee": null,
@@ -439,7 +607,13 @@
     "rateNote": "Community rate is £25/hour (£35/hour business). A Small Meeting Room (up to 6) is also published at £10/hour community (£15/hour business).",
     "accessNote": "Accessible community hub with accessible toilets and baby changing.",
     "terms": "Confirm kitchen access and evening slot availability directly with the hub.",
-    "url": "https://ladybarncommunityhub.co.uk/room-hire/"
+    "url": "https://ladybarncommunityhub.co.uk/room-hire/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "manchester-422-main",
@@ -449,17 +623,32 @@
     "postcode": "M12 4AP",
     "room": "Main Hall",
     "seats": 230,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 4000,
     "oneOff": 5000,
     "oneOffFee": null,
     "oneOffDeposit": null,
     "fhrsId": null,
-    "rateNote": "Weekday daytime is £50/hour standard or £40/hour concession for charities/CICs (used for weekly estimate). Evenings and weekends are £65/hour standard or £55/hour concession.",
+    "rateNote": "Weekday daytime is £50/hour standard or £40/hour concession for charities/CICs. Evenings and weekends are £65/hour standard or £55/hour concession.",
     "accessNote": "Step-free access across the entire site with a lift to all floors and an accessible toilet with baby changing right beside the Main Hall.",
     "terms": "Holds up to 230 theatre-style or 160 cabaret-style. Optional unlimited tea/coffee at £2.20 per person.",
-    "url": "https://422manchester.org/hire/"
+    "url": "https://422manchester.org/hire/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [
+      {
+        "when": "evening",
+        "perHour": 6500
+      },
+      {
+        "when": "weekend",
+        "perHour": 6500
+      }
+    ],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "manchester-birch-hall",
@@ -469,17 +658,23 @@
     "postcode": "M14 5JT",
     "room": "The Hall",
     "seats": 120,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": null,
     "oneOff": 6000,
     "oneOffFee": 1750,
     "oneOffDeposit": 10000,
     "fhrsId": null,
-    "rateNote": "Private hire starts from £60/hour plus a £17.50 caretaker fee (included in one-off estimate). Discounted rates for local charities and regular community groups on enquiry.",
+    "rateNote": "Private hire starts from £60/hour plus a £17.50 caretaker fee. Discounted rates for local charities and regular community groups on enquiry.",
     "accessNote": "Wheelchair accessible neo-gothic former parish hall with kitchen access and adjoining green space.",
     "terms": "£100 refundable security deposit required on top of hire fees. Capacity 120 seated / 180 standing.",
-    "url": "https://www.birchcommunitycentre.co.uk/venue-hire/"
+    "url": "https://www.birchcommunitycentre.co.uk/venue-hire/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "manchester-birch-room",
@@ -489,8 +684,8 @@
     "postcode": "M14 5JT",
     "room": "Community Room",
     "seats": 25,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 2500,
     "oneOff": 2500,
     "oneOffFee": null,
@@ -499,7 +694,13 @@
     "rateNote": "Smaller adaptable community room starts from £25/hour; charity discounts available.",
     "accessNote": "Wheelchair accessible centre with kitchen access. Confirm room door clearance and toilet route.",
     "terms": "£100 security deposit may apply to private bookings.",
-    "url": "https://www.birchcommunitycentre.co.uk/venue-hire/"
+    "url": "https://www.birchcommunitycentre.co.uk/venue-hire/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "manchester-burnage-hub",
@@ -509,8 +710,8 @@
     "postcode": "M19 1EW",
     "room": "Activity & Meeting Room",
     "seats": 30,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 2000,
     "oneOff": 2000,
     "oneOffFee": null,
@@ -518,8 +719,14 @@
     "fhrsId": "1820308",
     "rateNote": "Published rate is £20/hour with attached kitchen, Wi-Fi, projector and smart TV. Regular community group discounts may apply.",
     "accessNote": "Accessible community hub on the Burnage Library site with accessible toilets; confirm parking access.",
-    "terms": "Attached kitchen matches P06 FSA 5/5 rating for Burnage Community Centre site.",
-    "url": "https://burnageactivityhub.org.uk/room-hire/"
+    "terms": "The kitchen is attached to the room.",
+    "url": "https://burnageactivityhub.org.uk/room-hire/",
+    "kitchen": "yes",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "manchester-quaker-meeting",
@@ -529,8 +736,8 @@
     "postcode": "M2 5NS",
     "room": "Ground-Floor Meeting Rooms",
     "seats": 40,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": null,
     "oneOff": null,
     "oneOffFee": null,
@@ -539,7 +746,13 @@
     "rateNote": "Central Manchester meeting and community rooms priced by room size and community/charity status. Request current tariff sheet.",
     "accessNote": "Ground floor is fully wheelchair accessible with an accessible toilet and hearing loop.",
     "terms": "Community and voluntary group slots available including evening and weekend windows.",
-    "url": "https://meetinghousemanchester.co.uk/manchester-meeting-rooms/"
+    "url": "https://meetinghousemanchester.co.uk/manchester-meeting-rooms/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "manchester-barlow-moor",
@@ -549,8 +762,8 @@
     "postcode": "M21 7NT",
     "room": "Community Hall & Rooms",
     "seats": null,
-    "accessibleToilet": true,
-    "roomAccess": false,
+    "accessibleToilet": "unknown",
+    "roomAccess": "unknown",
     "weekly": null,
     "oneOff": null,
     "oneOffFee": null,
@@ -558,8 +771,14 @@
     "fhrsId": "1821181",
     "rateNote": "Affordable neighbourhood community spaces with kitchen facilities; hourly rates confirmed on enquiry.",
     "accessNote": "Confirm step-free room access and accessible toilet dimensions directly with BMCA.",
-    "terms": "Kitchen on site holds a verified FSA 5/5 food hygiene rating.",
-    "url": "https://bmcaltd.co.uk/room-hire"
+    "terms": "Ask about hire conditions and kitchen use.",
+    "url": "https://bmcaltd.co.uk/room-hire",
+    "kitchen": "yes",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "manchester-chorlton-scouts",
@@ -569,8 +788,8 @@
     "postcode": "M21 0RU",
     "room": "Main Hall",
     "seats": 60,
-    "accessibleToilet": false,
-    "roomAccess": false,
+    "accessibleToilet": "unknown",
+    "roomAccess": "unknown",
     "weekly": null,
     "oneOff": null,
     "oneOffFee": null,
@@ -579,9 +798,25 @@
     "rateNote": "Published weekend fixed-block packages are £70 for a 3-hour slot and £90 for a 4-hour slot, including catering kitchen access.",
     "accessNote": "Confirm step-free entrance ramp and accessible toilet provision with Chorlton Scouts.",
     "terms": "Fixed block packages rather than standard hourly billing; ask about regular weekday group rates.",
-    "url": "https://www.chorltonscouts.org.uk/about-us/venue"
+    "url": "https://www.chorltonscouts.org.uk/about-us/venue",
+    "kitchen": "yes",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [
+      {
+        "when": "weekend",
+        "flat": 7000,
+        "hours": 3
+      },
+      {
+        "when": "weekend",
+        "flat": 9000,
+        "hours": 4
+      }
+    ],
+    "listing": "room",
+    "privateParties": "unknown"
   },
-
   {
     "id": "birmingham-stirchley-main",
     "city": "birmingham",
@@ -590,17 +825,28 @@
     "postcode": "B30 2JT",
     "room": "Main Hall",
     "seats": 100,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 2500,
     "oneOff": 3100,
     "oneOffFee": null,
     "oneOffDeposit": null,
     "fhrsId": null,
-    "rateNote": "Community weekday rate is £25/hour (weekly estimate); community weekend is £31/hour (one-off estimate). Commercial rates are £43/hour weekday and £71/hour weekend.",
+    "rateNote": "Community weekday rate is £25/hour; community weekend is £31/hour. Commercial rates are £43/hour weekday and £71/hour weekend.",
     "accessNote": "Fully accessible restored Edwardian community hub with lift access and accessible toilet facilities.",
     "terms": "Children's party and wedding packages also published. Confirm eligibility for community tariff.",
-    "url": "https://stirchleybaths.org/room-hire-charges/"
+    "url": "https://stirchleybaths.org/room-hire-charges/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [
+      {
+        "when": "weekend",
+        "perHour": 3100
+      }
+    ],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "birmingham-stirchley-cinema",
@@ -610,8 +856,8 @@
     "postcode": "B30 2JT",
     "room": "Cinema Room",
     "seats": 40,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 2200,
     "oneOff": 2800,
     "oneOffFee": null,
@@ -620,7 +866,18 @@
     "rateNote": "Community weekday rate is £22/hour; community weekend £28/hour. Commercial rates are £36/hour weekday and £50/hour weekend.",
     "accessNote": "Fully accessible building with lift access and accessible toilet facilities.",
     "terms": "Confirm AV/projection inclusions and setup window when booking.",
-    "url": "https://stirchleybaths.org/room-hire-charges/"
+    "url": "https://stirchleybaths.org/room-hire-charges/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [
+      {
+        "when": "weekend",
+        "perHour": 2800
+      }
+    ],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "birmingham-moseley-exchange",
@@ -630,8 +887,8 @@
     "postcode": "B13 8JP",
     "room": "Red or Orange Meeting Room",
     "seats": 24,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "unknown",
+    "roomAccess": "unknown",
     "weekly": 2800,
     "oneOff": 4000,
     "oneOffFee": null,
@@ -640,7 +897,22 @@
     "rateNote": "Weekday daytime (9am–5pm) is £28/hour. Evenings after 5pm and weekends are £40/hour standard or £30.50/hour charity rate.",
     "accessNote": "Accessible community trust building; confirm lift and specific room layout for your group.",
     "terms": "Run by Moseley Community Development Trust. Confirm tea/coffee and evening keyholder arrangements.",
-    "url": "https://moseleycommunity.com/room-hire/"
+    "url": "https://moseleycommunity.com/room-hire/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [
+      {
+        "when": "evening",
+        "perHour": 4000
+      },
+      {
+        "when": "weekend",
+        "perHour": 4000
+      }
+    ],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "birmingham-kings-heath-cc",
@@ -650,8 +922,8 @@
     "postcode": "B14 7DB",
     "room": "Main Hall & Community Rooms",
     "seats": 80,
-    "accessibleToilet": true,
-    "roomAccess": false,
+    "accessibleToilet": "unknown",
+    "roomAccess": "unknown",
     "weekly": 1000,
     "oneOff": null,
     "oneOffFee": null,
@@ -659,8 +931,14 @@
     "fhrsId": "1988418",
     "rateNote": "Regular community classes typically budget around £8.50–£10.50/hour depending on room size. Private function quotes issued directly by the centre.",
     "accessNote": "Confirm step-free entry route and accessible toilet details directly with the centre team.",
-    "terms": "Community centre holds a verified P06 FSA 5/5 food hygiene rating (inspected October 2026).",
-    "url": "https://www.kingsheathcommunitycentre.co.uk/"
+    "terms": "Ask the centre about hire conditions.",
+    "url": "https://www.kingsheathcommunitycentre.co.uk/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "birmingham-all-saints-kh",
@@ -670,8 +948,8 @@
     "postcode": "B14 7RA",
     "room": "Main Hall & Chapel Rooms",
     "seats": 80,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 2500,
     "oneOff": 3600,
     "oneOffFee": null,
@@ -679,8 +957,14 @@
     "fhrsId": "1661545",
     "rateNote": "Indicative community rates span £25/hour for smaller rooms up to £36/hour for main spaces. Confirm final tariff with the centre office.",
     "accessNote": "Accessible community hub with level entry and accessible toilets; confirm specific room route.",
-    "terms": "Site includes All Saints Community Cafe with verified FSA 5/5 rating.",
-    "url": "https://www.allsaintscentrekh.co.uk/"
+    "terms": "All Saints Community Cafe is on the same site.",
+    "url": "https://www.allsaintscentrekh.co.uk/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "birmingham-st-james-mere-green",
@@ -690,8 +974,8 @@
     "postcode": "B75 5BW",
     "room": "Church Hall",
     "seats": 80,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 2000,
     "oneOff": 3000,
     "oneOffFee": null,
@@ -699,8 +983,14 @@
     "fhrsId": "599962",
     "rateNote": "Local hall spaces span roughly £12 to £44/hour depending on hall size and commercial vs community use. Confirm exact room rate with the parish office.",
     "accessNote": "Accessible church centre with parking and accessible toilets; confirm exact hall entrance route.",
-    "terms": "St James Church Hall holds a verified P06 FSA 5/5 kitchen rating.",
-    "url": "https://stjamesmeregreen.org.uk/venue"
+    "terms": "Ask the parish office about hire conditions.",
+    "url": "https://stjamesmeregreen.org.uk/venue",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "birmingham-old-print-works",
@@ -710,8 +1000,8 @@
     "postcode": "B12 9AH",
     "room": "The Drawing Room",
     "seats": 60,
-    "accessibleToilet": false,
-    "roomAccess": false,
+    "accessibleToilet": "unknown",
+    "roomAccess": "unknown",
     "weekly": null,
     "oneOff": 6000,
     "oneOffFee": null,
@@ -720,9 +1010,14 @@
     "rateNote": "The Drawing Room (60–100 capacity, piano, natural light) starts from £60/hour inclusive of VAT with a 2-hour minimum. Smaller workspace rooms start lower.",
     "accessNote": "Historic not-for-profit creative building; confirm stair/lift access and accessible toilet availability before booking.",
     "terms": "Minimum 2-hour booking on The Drawing Room. Ask about community arts rates.",
-    "url": "https://www.oldprintworks.org/"
+    "url": "https://www.oldprintworks.org/",
+    "kitchen": "unknown",
+    "minHours": 2,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
-
   {
     "id": "bellfield-small",
     "city": "edinburgh",
@@ -731,8 +1026,8 @@
     "postcode": "EH15 2BP",
     "room": "Small Hall",
     "seats": 40,
-    "accessibleToilet": false,
-    "roomAccess": false,
+    "accessibleToilet": "unknown",
+    "roomAccess": "unknown",
     "weekly": 2350,
     "oneOff": 3200,
     "oneOffFee": null,
@@ -741,7 +1036,13 @@
     "rateNote": "Weekly estimate uses the published community and regular rate (£23.50/hour); one-off rate is £32/hour.",
     "accessNote": "Ask the venue about the route into this hall and toilet access.",
     "terms": "Kitchen included. After 6pm on Saturdays, both halls must be hired together.",
-    "url": "https://www.bellfield.scot/booking-bellfield"
+    "url": "https://www.bellfield.scot/booking-bellfield",
+    "kitchen": "yes",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "bellfield-large",
@@ -751,8 +1052,8 @@
     "postcode": "EH15 2BP",
     "room": "Large Hall",
     "seats": 110,
-    "accessibleToilet": false,
-    "roomAccess": false,
+    "accessibleToilet": "unknown",
+    "roomAccess": "unknown",
     "weekly": 3400,
     "oneOff": 4350,
     "oneOffFee": null,
@@ -761,7 +1062,13 @@
     "rateNote": "Weekly estimate uses the published community and regular rate (£34/hour); one-off rate is £43.50/hour.",
     "accessNote": "Ask the venue about the route into this hall and toilet access.",
     "terms": "Kitchen included. After 6pm on Saturdays, both halls must be hired together.",
-    "url": "https://www.bellfield.scot/booking-bellfield"
+    "url": "https://www.bellfield.scot/booking-bellfield",
+    "kitchen": "yes",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "craigmillar-main",
@@ -771,8 +1078,8 @@
     "postcode": "EH15 3HS",
     "room": "Main Hall",
     "seats": null,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": null,
     "oneOff": null,
     "oneOffFee": null,
@@ -781,7 +1088,13 @@
     "rateNote": "Community and nonprofit hire starts at £35/hour with a two-hour minimum. Ask for regular or commercial pricing.",
     "accessNote": "Rear ramp through the car park, accessible parking and a wheelchair-accessible toilet. Confirm internal route details. Kitchen access is limited and the mezzanine has no wheelchair access.",
     "terms": "A deposit secures the booking. The hire page does not state the amount.",
-    "url": "https://www.craigmillarnow.co.uk/venue-hire.html"
+    "url": "https://www.craigmillarnow.co.uk/venue-hire.html",
+    "kitchen": "unknown",
+    "minHours": 2,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "balerno-downstairs",
@@ -791,8 +1104,8 @@
     "postcode": "EH14 7EQ",
     "room": "Downstairs Hall",
     "seats": null,
-    "accessibleToilet": false,
-    "roomAccess": false,
+    "accessibleToilet": "unknown",
+    "roomAccess": "unknown",
     "weekly": null,
     "oneOff": 1250,
     "oneOffFee": null,
@@ -801,7 +1114,13 @@
     "rateNote": "One-off daytime estimate uses the occasional commercial rate (£12.50/hour) for one room. Non-commercial one-room hire is £8.50/hour.",
     "accessNote": "The room is downstairs. Confirm entry, thresholds and toilet access with the centre.",
     "terms": "The venue publishes room calendars and takes enquiries through its booking form.",
-    "url": "https://balernovt.org.uk/community-centre/"
+    "url": "https://balernovt.org.uk/community-centre/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "crags-studio",
@@ -811,8 +1130,8 @@
     "postcode": "EH8 9ST",
     "room": "Studio",
     "seats": null,
-    "accessibleToilet": false,
-    "roomAccess": false,
+    "accessibleToilet": "unknown",
+    "roomAccess": "unknown",
     "weekly": null,
     "oneOff": 4000,
     "oneOffFee": null,
@@ -821,7 +1140,13 @@
     "rateNote": "Standard rate £40/hour; the studio also lists £25/hour for private groups and £21/hour for adult community groups. Ask which rate applies to regular hire.",
     "accessNote": "The centre describes its spaces as accessible. Confirm the studio route and toilet details for your group.",
     "terms": "Ask the venue about regular slots.",
-    "url": "https://www.cragsedinburgh.com/hire"
+    "url": "https://www.cragsedinburgh.com/hire",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "quaker-hall",
@@ -831,8 +1156,8 @@
     "postcode": "EH1 2JL",
     "room": "Hall",
     "seats": 80,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": null,
     "oneOff": null,
     "oneOffFee": null,
@@ -841,7 +1166,22 @@
     "rateNote": "Hourly hire is £52 standard or £32.50 concession, with a two-hour minimum, for evenings and Saturdays only. A 10% discount applies to 10 or more sessions.",
     "accessNote": "Lift to the first-floor hall. Accessible toilets are on the ground floor. Hearing loop in the hall. Confirm access from street level.",
     "terms": "The published capacity is 80 theatre-style, 40 cabaret-style or 28 boardroom-style.",
-    "url": "https://www.equaker.org.uk/rooms/hall"
+    "url": "https://www.equaker.org.uk/rooms/hall",
+    "kitchen": "unknown",
+    "minHours": 2,
+    "excludesVat": false,
+    "otherRates": [
+      {
+        "when": "evening",
+        "perHour": 5200
+      },
+      {
+        "when": "saturday",
+        "perHour": 5200
+      }
+    ],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "st-columbas-hall",
@@ -851,8 +1191,8 @@
     "postcode": "EH1 2PW",
     "room": "Hall",
     "seats": null,
-    "accessibleToilet": false,
-    "roomAccess": false,
+    "accessibleToilet": "unknown",
+    "roomAccess": "unknown",
     "weekly": null,
     "oneOff": 3000,
     "oneOffFee": null,
@@ -861,7 +1201,13 @@
     "rateNote": "One-off daytime estimate uses the commercial hourly rate (£30/hour). Community rates are by agreement.",
     "accessNote": "Confirm the route to the hall and toilet access directly with the venue.",
     "terms": "Setup and cleanup count as hire time. Evening rates and surcharges differ. Some days and seasons are unavailable.",
-    "url": "https://www.stcolumbasbythecastle.org.uk/our-spaces/hire-charges/"
+    "url": "https://www.stcolumbasbythecastle.org.uk/our-spaces/hire-charges/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "pentlands-hall",
@@ -871,8 +1217,8 @@
     "postcode": "EH14 5BX",
     "room": "Hall 1",
     "seats": null,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 2000,
     "oneOff": 3600,
     "oneOffFee": null,
@@ -881,7 +1227,13 @@
     "rateNote": "The venue publishes long-term (£20/hour) and one-off (£36/hour) rates. Confirm whether your block qualifies.",
     "accessNote": "The hall has a rear entrance with disabled access and a disabled toilet in the back corridor. The front toilets are down stairs, with a stairlift available.",
     "terms": "Allow setup and cleanup time. One-off hire lists a £50 refundable deposit. Confirm availability and the deposit for recurring bookings.",
-    "url": "https://edinburghpentlands.church/hall-hire/this-is-another-hall/"
+    "url": "https://edinburghpentlands.church/hall-hire/this-is-another-hall/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "st-james-small",
@@ -891,8 +1243,8 @@
     "postcode": "EH6 7EL",
     "room": "Smaller Hall",
     "seats": 25,
-    "accessibleToilet": false,
-    "roomAccess": false,
+    "accessibleToilet": "unknown",
+    "roomAccess": "unknown",
     "weekly": null,
     "oneOff": 2000,
     "oneOffFee": null,
@@ -901,7 +1253,13 @@
     "rateNote": "Estimate uses the commercial rate (£20/hour). The venue also lists £15/hour and a capacity of up to 25.",
     "accessNote": "Ask about hall and toilet access.",
     "terms": "Enquire about recurring availability.",
-    "url": "https://www.stjamesleith.org.uk/venue-hire"
+    "url": "https://www.stjamesleith.org.uk/venue-hire",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "leith-kinnaird",
@@ -911,8 +1269,8 @@
     "postcode": "EH6 6AD",
     "room": "Kinnaird Hall",
     "seats": 120,
-    "accessibleToilet": true,
-    "roomAccess": false,
+    "accessibleToilet": "yes",
+    "roomAccess": "unknown",
     "weekly": null,
     "oneOff": 3500,
     "oneOffFee": null,
@@ -921,7 +1279,13 @@
     "rateNote": "Estimate uses the standard hourly rate (£35/hour). Community rates are available.",
     "accessNote": "The centre lists accessible toilets and is on the first floor. Check the entrance and route to the hall.",
     "terms": "The venue publishes a total capacity of 120. Confirm capacity for your layout.",
-    "url": "https://leithcommunitycentre.org.uk/spaces/"
+    "url": "https://leithcommunitycentre.org.uk/spaces/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "kirkliston-centre",
@@ -931,8 +1295,8 @@
     "postcode": "EH29 9AQ",
     "room": "Community rooms",
     "seats": null,
-    "accessibleToilet": false,
-    "roomAccess": false,
+    "accessibleToilet": "unknown",
+    "roomAccess": "unknown",
     "weekly": null,
     "oneOff": null,
     "oneOffFee": null,
@@ -941,9 +1305,14 @@
     "rateNote": "The centre publishes a starting price of £10/hour. Ask about your room and times.",
     "accessNote": "Confirm room and toilet access with the centre.",
     "terms": "The centre takes bookings for parties, meetings and regular activities.",
-    "url": "https://www.kirklistoncommunitycentre.org/"
+    "url": "https://www.kirklistoncommunitycentre.org/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
-
   {
     "id": "leeds-woodhouse-main",
     "city": "leeds",
@@ -952,8 +1321,8 @@
     "postcode": "LS6 2NY",
     "room": "Main Hall",
     "seats": 100,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 2800,
     "oneOff": 3600,
     "oneOffFee": null,
@@ -962,7 +1331,13 @@
     "rateNote": "Published regular/community Main Hall rate is £28/hour; standard one-off hire is £36/hour. Smaller rooms such as the John Ward Room are priced lower.",
     "accessNote": "Ground-floor accessible Main Hall, passenger lift to the first floor and ground-floor accessible toilets.",
     "terms": "Managed by Oblong. Confirm setup window, kitchen use and evening availability directly.",
-    "url": "https://woodhousecommunitycentre.com/book-a-room/"
+    "url": "https://woodhousecommunitycentre.com/book-a-room/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "leeds-bramham-main",
@@ -972,8 +1347,8 @@
     "postcode": "LS23 6QF",
     "room": "Main Hall",
     "seats": 100,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 1800,
     "oneOff": 1800,
     "oneOffFee": null,
@@ -982,7 +1357,18 @@
     "rateNote": "Published Main Hall tariff from October 2026 is £18/hour (full hall hire £27/hour; 3-hour children's party package £54; Saturday evening £170).",
     "accessNote": "Step-free village hall entrance and accessible toilet facilities. Confirm car park access when booking.",
     "terms": "Live availability and direct bookings handled via the hall's official Hall Booking Online portal.",
-    "url": "https://hallbookingonline.com/bramham/"
+    "url": "https://hallbookingonline.com/bramham/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [
+      {
+        "when": "saturday-evening",
+        "flat": 17000
+      }
+    ],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "leeds-bramham-meeting",
@@ -992,8 +1378,8 @@
     "postcode": "LS23 6QF",
     "room": "Meeting Room",
     "seats": 24,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 1300,
     "oneOff": 1300,
     "oneOffFee": null,
@@ -1002,7 +1388,13 @@
     "rateNote": "Published Meeting Room tariff is £13/hour for classes, committees and community sessions.",
     "accessNote": "Accessible village hall with accessible toilet facilities.",
     "terms": "Confirm kitchen sharing arrangements if the Main Hall is booked simultaneously.",
-    "url": "https://hallbookingonline.com/bramham/"
+    "url": "https://hallbookingonline.com/bramham/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "leeds-heart-broomfield",
@@ -1012,8 +1404,8 @@
     "postcode": "LS6 3HN",
     "room": "Broomfield Room",
     "seats": 20,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 1200,
     "oneOff": null,
     "oneOffFee": null,
@@ -1022,7 +1414,13 @@
     "rateNote": "Tiered community, charity and commercial pricing; smaller community rooms like Broomfield start around £12/hour for local community groups. Larger Shire Oak Hall priced on enquiry.",
     "accessNote": "Converted accessible arts and enterprise hub with lift access and accessible toilets.",
     "terms": "Confirm exact charity vs commercial band and AV inclusions directly with HEART Headingley.",
-    "url": "https://www.heartcentre.org.uk/"
+    "url": "https://www.heartcentre.org.uk/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "leeds-alwoodley-hall",
@@ -1032,8 +1430,8 @@
     "postcode": "LS17 7NZ",
     "room": "Main Hall & Lounge",
     "seats": 100,
-    "accessibleToilet": true,
-    "roomAccess": false,
+    "accessibleToilet": "unknown",
+    "roomAccess": "unknown",
     "weekly": null,
     "oneOff": null,
     "oneOffFee": null,
@@ -1042,7 +1440,13 @@
     "rateNote": "Main hall, smaller meeting rooms and optional lounge bar priced directly on enquiry with Alwoodley Community Association.",
     "accessNote": "Confirm step-free room route and accessible toilet details directly with the caretaker.",
     "terms": "Regular classes, family parties and community events welcome.",
-    "url": "https://www.alwoodleycommunityassociation.com/"
+    "url": "https://www.alwoodleycommunityassociation.com/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "leeds-swinnow-hall",
@@ -1052,8 +1456,8 @@
     "postcode": "LS13 4RF",
     "room": "Main Hall",
     "seats": 80,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": null,
     "oneOff": null,
     "oneOffFee": null,
@@ -1061,8 +1465,14 @@
     "fhrsId": "1857352",
     "rateNote": "Volunteer-led neighbourhood community centre with main hall and kitchen facilities; hourly rates issued on direct enquiry.",
     "accessNote": "Accessible ground-floor community building; confirm specific doorway widths and parking with the volunteers.",
-    "terms": "Matched with P06 FSA 5/5 kitchen hygiene record (inspected February 2026).",
-    "url": "https://swinnowcommunitycentre.com/"
+    "terms": "Ask the volunteers about hire conditions.",
+    "url": "https://swinnowcommunitycentre.com/",
+    "kitchen": "yes",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "leeds-council-centres",
@@ -1072,8 +1482,8 @@
     "postcode": "LS1 1UR",
     "room": "Standard Community Rooms & Halls",
     "seats": 80,
-    "accessibleToilet": true,
-    "roomAccess": false,
+    "accessibleToilet": "unknown",
+    "roomAccess": "unknown",
     "weekly": null,
     "oneOff": null,
     "oneOffFee": null,
@@ -1082,9 +1492,14 @@
     "rateNote": "Leeds City Council publishes tiered rates across civic halls, schools and community centres; check exact centre tariff on the official council portal.",
     "accessNote": "Accessibility varies by individual council building; confirm step-free route and toilet facilities for your selected centre.",
     "terms": "Official local-authority booking terms and concessions apply.",
-    "url": "https://www.leeds.gov.uk/arts-and-events/hire-a-venue-halls-schools-and-community-centres"
+    "url": "https://www.leeds.gov.uk/arts-and-events/hire-a-venue-halls-schools-and-community-centres",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "service",
+    "privateParties": "unknown"
   },
-
   {
     "id": "glasgow-pyramid-community",
     "city": "glasgow",
@@ -1093,8 +1508,8 @@
     "postcode": "G3 8DS",
     "room": "Community Room",
     "seats": 40,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 3200,
     "oneOff": 3200,
     "oneOffFee": null,
@@ -1103,7 +1518,22 @@
     "rateNote": "Published weekday (9am–5pm) rate starts from £32/hour + VAT; evenings and weekends start from £51/hour + VAT. Estimates exclude VAT.",
     "accessNote": "Level-access ground-floor spaces, accessible toilets and a Changing Places facility on site.",
     "terms": "Confirm VAT applicability, setup time and third-sector concessions directly with The Pyramid.",
-    "url": "https://thepyramid.scot/hire/our-spaces/"
+    "url": "https://thepyramid.scot/hire/our-spaces/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": true,
+    "otherRates": [
+      {
+        "when": "evening",
+        "perHour": 5100
+      },
+      {
+        "when": "weekend",
+        "perHour": 5100
+      }
+    ],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "glasgow-woodlands-room",
@@ -1113,8 +1543,8 @@
     "postcode": "G3 6HW",
     "room": "Community Meeting Room",
     "seats": 30,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": null,
     "oneOff": null,
     "oneOffFee": null,
@@ -1123,7 +1553,13 @@
     "rateNote": "Download current community vs commercial room hire handbook directly from Woodlands Community Development Trust.",
     "accessNote": "Wheelchair accessible via ramped side entrance gate from the lane, single-level interior, accessible toilet and small kitchen.",
     "terms": "Includes Wi-Fi and small kitchen facilities; confirm evening finish times.",
-    "url": "https://www.woodlandscommunity.org.uk/meetingroom"
+    "url": "https://www.woodlandscommunity.org.uk/meetingroom",
+    "kitchen": "yes",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "glasgow-st-ninians-main",
@@ -1133,8 +1569,8 @@
     "postcode": "G41 2PE",
     "room": "Main Hall",
     "seats": 80,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 2500,
     "oneOff": 2500,
     "oneOffFee": null,
@@ -1143,7 +1579,13 @@
     "rateNote": "Published Main Hall rate is £25/hour with kitchen facilities included.",
     "accessNote": "Accessible entrance into Main Hall and accessible toilet facilities on site.",
     "terms": "Confirm setup/tidy-up time and availability for regular weekly bookings.",
-    "url": "https://pollokshields.church.scot/st-ninians-church-hall/"
+    "url": "https://pollokshields.church.scot/st-ninians-church-hall/",
+    "kitchen": "yes",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "glasgow-st-ninians-meeting",
@@ -1153,8 +1595,8 @@
     "postcode": "G41 2PE",
     "room": "Upstairs Meeting Room",
     "seats": 20,
-    "accessibleToilet": true,
-    "roomAccess": false,
+    "accessibleToilet": "yes",
+    "roomAccess": "unknown",
     "weekly": 1500,
     "oneOff": 1500,
     "oneOffFee": null,
@@ -1163,7 +1605,13 @@
     "rateNote": "Published upstairs meeting room rate is £15/hour.",
     "accessNote": "Located upstairs; confirm whether lift access is available or use the ground-floor Main Hall for step-free needs.",
     "terms": "Enquire directly via Pollokshields Church for regular slots.",
-    "url": "https://pollokshields.church.scot/st-ninians-church-hall/"
+    "url": "https://pollokshields.church.scot/st-ninians-church-hall/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "glasgow-st-oswalds-main",
@@ -1173,8 +1621,8 @@
     "postcode": "G44 4LB",
     "room": "Large Church Hall",
     "seats": 70,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 1800,
     "oneOff": 1800,
     "oneOffFee": null,
@@ -1183,7 +1631,13 @@
     "rateNote": "Published rate is £18/hour for the larger hall (£16/hour for smaller Vestry Rooms), including kitchen access.",
     "accessNote": "Accessible hall with accessible toilets and equipped kitchen; confirm front-door threshold details.",
     "terms": "Confirm heating, setup time and party rules with the vestry.",
-    "url": "https://stoswaldskingspark.org.uk/hall-hire/"
+    "url": "https://stoswaldskingspark.org.uk/hall-hire/",
+    "kitchen": "yes",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "glasgow-interfaith-dialogue",
@@ -1193,17 +1647,23 @@
     "postcode": "G40 3AP",
     "room": "Dialogue & Training Room",
     "seats": 30,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 2000,
     "oneOff": 2500,
     "oneOffFee": null,
     "oneOffDeposit": null,
     "fhrsId": null,
-    "rateNote": "Published rates are £15/hour for members/tenants, £20/hour for third and public sectors (weekly estimate) and £25/hour standard.",
+    "rateNote": "Published rates are £15/hour for members/tenants, £20/hour for third and public sectors and £25/hour standard.",
     "accessNote": "First-floor centre with passenger lift to all floors, wheelchair accessibility and accessible toilet.",
     "terms": "Confirm catering options and projector/AV availability when enquiring.",
-    "url": "https://interfaithscotland.org/resources/hire-our-meeting-room"
+    "url": "https://interfaithscotland.org/resources/hire-our-meeting-room",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "glasgow-roystonhill-hub",
@@ -1213,17 +1673,23 @@
     "postcode": "G21 2LG",
     "room": "Community Halls",
     "seats": 80,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 2200,
     "oneOff": 2200,
     "oneOffFee": null,
     "oneOffDeposit": null,
     "fhrsId": "1637090",
-    "rateNote": "Weekday room rates span £22 to £47/hour depending on hall size (estimate uses £22/hour entry rate); weekend 3-hour packages start around £100.",
+    "rateNote": "Weekday room rates span £22 to £47/hour depending on hall size; weekend 3-hour packages start around £100.",
     "accessNote": "Modern purpose-built community hub with accessible toilets and step-free access.",
     "terms": "Confirm room size, weekend block pricing and kitchen access with Spire View / Roystonhill Hub.",
-    "url": "https://www.roystonhillcommunityhub.org.uk/"
+    "url": "https://www.roystonhillcommunityhub.org.uk/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "glasgow-heart-scotstoun",
@@ -1233,8 +1699,8 @@
     "postcode": "G14 0BL",
     "room": "Main Hall & Community Rooms",
     "seats": 100,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": null,
     "oneOff": null,
     "oneOffFee": null,
@@ -1243,9 +1709,14 @@
     "rateNote": "Rates vary by community group, social enterprise or private function; request current tariff sheet directly.",
     "accessNote": "Modern accessible community centre with on-site cafe (FHIS Pass) and accessible toilets.",
     "terms": "Catering and cafe facilities available on site; confirm booking conditions directly.",
-    "url": "https://www.hoscc.org/"
+    "url": "https://www.hoscc.org/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
-
   {
     "id": "newcastle-jesmond-urc-hall",
     "city": "newcastle",
@@ -1254,8 +1725,8 @@
     "postcode": "NE2 3AE",
     "room": "Church Hall",
     "seats": 100,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 3500,
     "oneOff": 3500,
     "oneOffFee": null,
@@ -1264,7 +1735,13 @@
     "rateNote": "Published Church Hall rate is £35/hour with a 2-hour minimum hire. Optional kitchen use is a £20 single charge.",
     "accessNote": "Wheelchair access into the church and halls, with accessible toilets on site.",
     "terms": "2-hour minimum hire applies. Confirm whether kitchen fee applies to light refreshments.",
-    "url": "https://jesmond-urc.org.uk/room-hire/"
+    "url": "https://jesmond-urc.org.uk/room-hire/",
+    "kitchen": "yes",
+    "minHours": 2,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "newcastle-jesmond-urc-rooms",
@@ -1274,8 +1751,8 @@
     "postcode": "NE2 3AE",
     "room": "Cuthbert / Bede Meeting Rooms",
     "seats": 25,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 2500,
     "oneOff": 3000,
     "oneOffFee": null,
@@ -1284,7 +1761,13 @@
     "rateNote": "Smaller rooms (Cuthbert, Bede, Foyer) list £25 to £30/hour depending on room selected.",
     "accessNote": "Wheelchair-accessible ground layout and accessible toilets.",
     "terms": "Optional £20 single kitchen charge if full kitchen use is needed.",
-    "url": "https://jesmond-urc.org.uk/room-hire/"
+    "url": "https://jesmond-urc.org.uk/room-hire/",
+    "kitchen": "yes",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "newcastle-st-francis-hall",
@@ -1294,8 +1777,8 @@
     "postcode": "NE7 7QH",
     "room": "Church Hall",
     "seats": 80,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 2400,
     "oneOff": 2500,
     "oneOffFee": null,
@@ -1304,7 +1787,13 @@
     "rateNote": "Published rate is £24/hour for non-commercial and charitable bookings, and £25/hour for commercial or business activities.",
     "accessNote": "Step-free access, on-site parking and accessible toilets.",
     "terms": "Confirm kitchen use, setup window and weekend party availability with the parish.",
-    "url": "https://www.stfrancisnewcastle.org.uk/hall-bookings"
+    "url": "https://www.stfrancisnewcastle.org.uk/hall-bookings",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "newcastle-st-andrews-hall",
@@ -1314,8 +1803,8 @@
     "postcode": "NE1 7JE",
     "room": "Ground & Upper Halls",
     "seats": 60,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": null,
     "oneOff": null,
     "oneOffFee": null,
@@ -1324,7 +1813,13 @@
     "rateNote": "Flexible fees negotiated by community, charitable or commercial use; enquire directly for current room quote.",
     "accessNote": "Ground-floor level access, wheelchair-accessible toilet with baby changing and a chairlift to the upper hall.",
     "terms": "Central Newgate Street location close to public transport.",
-    "url": "https://standrewsnewcastle.org.uk/contact-us/hall-hire/"
+    "url": "https://standrewsnewcastle.org.uk/contact-us/hall-hire/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "newcastle-killingworth-hall",
@@ -1334,8 +1829,8 @@
     "postcode": "NE12 6BJ",
     "room": "Community Hall",
     "seats": 70,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 1200,
     "oneOff": 1500,
     "oneOffFee": null,
@@ -1344,7 +1839,13 @@
     "rateNote": "Published standard rate is £15/hour, with a reduced £12/hour tariff for charities, community groups and family events.",
     "accessNote": "Step-free access from kerbside parking and modern accessible toilet facilities.",
     "terms": "Confirm kitchen and parking details directly with Killingworth Parish.",
-    "url": "https://killingworthparish.org.uk/community-hall/"
+    "url": "https://killingworthparish.org.uk/community-hall/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "newcastle-gosforth-residents",
@@ -1354,8 +1855,8 @@
     "postcode": "NE3 4HA",
     "room": "Main Hall",
     "seats": 60,
-    "accessibleToilet": false,
-    "roomAccess": false,
+    "accessibleToilet": "unknown",
+    "roomAccess": "unknown",
     "weekly": 1750,
     "oneOff": 1750,
     "oneOffFee": null,
@@ -1364,7 +1865,13 @@
     "rateNote": "Published private function and hall hire rate is £17.50/hour.",
     "accessNote": "Confirm step-free entrance and accessible toilet provision directly with Gosforth Residents Association.",
     "terms": "Ask about regular group slots and refundable deposit requirements.",
-    "url": "https://www.gra.org.uk/"
+    "url": "https://www.gra.org.uk/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "newcastle-ggva-hall",
@@ -1374,8 +1881,8 @@
     "postcode": "NE3 5DD",
     "room": "Village Hall",
     "seats": 80,
-    "accessibleToilet": false,
-    "roomAccess": false,
+    "accessibleToilet": "unknown",
+    "roomAccess": "unknown",
     "weekly": 3000,
     "oneOff": 4000,
     "oneOffFee": null,
@@ -1384,9 +1891,14 @@
     "rateNote": "Published member/regular rate £30/hour; general hire £40/hour.",
     "accessNote": "Confirm step-free route into the hall and accessible toilet availability directly with GGVA.",
     "terms": "Confirm setup time and keyholder terms when booking.",
-    "url": "https://ggva.co.uk/"
+    "url": "https://ggva.co.uk/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
-
   {
     "id": "sheffield-wesley-hall-downstairs",
     "city": "sheffield",
@@ -1395,8 +1907,8 @@
     "postcode": "S10 1UD",
     "room": "Church Hall (Downstairs)",
     "seats": 90,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 1850,
     "oneOff": null,
     "oneOffFee": null,
@@ -1404,8 +1916,20 @@
     "fhrsId": "437367",
     "rateNote": "Regular hourly rate is around £18.50/hour (additional hours); one-off ad-hoc bookings use a £82.50 3-hour minimum block (£155 for upstairs Sanctuary).",
     "accessNote": "Step-free entrance from the car park, lift to upstairs Sanctuary, accessible toilets and equipped kitchen.",
-    "terms": "On-site lunch club kitchen holds a verified P06 FSA 5/5 rating (inspected March 2026).",
-    "url": "https://www.wesleyhall.org.uk/roomHire.html"
+    "terms": "A lunch club uses the kitchen on site.",
+    "url": "https://www.wesleyhall.org.uk/roomHire.html",
+    "kitchen": "unknown",
+    "minHours": 3,
+    "excludesVat": false,
+    "otherRates": [
+      {
+        "when": "any",
+        "flat": 8250,
+        "hours": 3
+      }
+    ],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "sheffield-st-andrews-main",
@@ -1415,8 +1939,8 @@
     "postcode": "S10 2QQ",
     "room": "Main Hall",
     "seats": 100,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 2300,
     "oneOff": 2300,
     "oneOffFee": null,
@@ -1425,7 +1949,13 @@
     "rateNote": "Published Main Hall hourly rate is £23/hour with kitchen hatch access.",
     "accessNote": "Fully accessible church hall building with accessible toilet facilities.",
     "terms": "Confirm kitchen use and evening finish times with the hall booking secretary.",
-    "url": "https://standrewsurcsheffield.org.uk/room-hire/"
+    "url": "https://standrewsurcsheffield.org.uk/room-hire/",
+    "kitchen": "yes",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "sheffield-st-andrews-garden",
@@ -1435,8 +1965,8 @@
     "postcode": "S10 2QQ",
     "room": "Garden or Committee Room",
     "seats": 24,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 1500,
     "oneOff": 1500,
     "oneOffFee": null,
@@ -1445,7 +1975,13 @@
     "rateNote": "Published hourly rate for smaller meeting rooms (Garden Room / Committee Room) is £15/hour.",
     "accessNote": "Accessible facilities on site; confirm specific room entrance route.",
     "terms": "Suited to regular meetings, classes and community support groups.",
-    "url": "https://standrewsurcsheffield.org.uk/room-hire/"
+    "url": "https://standrewsurcsheffield.org.uk/room-hire/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "sheffield-greenhill-large",
@@ -1455,8 +1991,8 @@
     "postcode": "S8 7RA",
     "room": "Large Hall (128 sq m)",
     "seats": 100,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 3600,
     "oneOff": 3600,
     "oneOffFee": null,
@@ -1465,7 +2001,13 @@
     "rateNote": "Published Large Hall rate is £36/hour, including kitchen access and outdoor play area use.",
     "accessNote": "Step-free community spaces with accessible toilet amenities.",
     "terms": "Confirm charity/regular booking discounts and party terms directly.",
-    "url": "https://www.greenhillmethodistchurch.com/"
+    "url": "https://www.greenhillmethodistchurch.com/",
+    "kitchen": "yes",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "sheffield-greenhill-small",
@@ -1475,8 +2017,8 @@
     "postcode": "S8 7RA",
     "room": "Small Hall (68 sq m)",
     "seats": 45,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 1650,
     "oneOff": 1650,
     "oneOffFee": null,
@@ -1485,7 +2027,13 @@
     "rateNote": "Published Small Hall rate is £16.50/hour.",
     "accessNote": "Step-free community hall with accessible toilets.",
     "terms": "Confirm kitchen sharing if the Large Hall is also in use.",
-    "url": "https://www.greenhillmethodistchurch.com/"
+    "url": "https://www.greenhillmethodistchurch.com/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "sheffield-dore-main",
@@ -1495,8 +2043,8 @@
     "postcode": "S17 3GD",
     "room": "Main Hall",
     "seats": 80,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 2000,
     "oneOff": 2000,
     "oneOffFee": null,
@@ -1505,7 +2053,13 @@
     "rateNote": "Published Main Hall rate is £20/hour; sole use of the entire centre is £30/hour.",
     "accessNote": "Modern community centre with easy-access toilet and flexible ground-level room dividers.",
     "terms": "Shared or self-contained kitchen options available; confirm booking terms directly.",
-    "url": "https://www.dorechurch.org.uk/about-us/hire"
+    "url": "https://www.dorechurch.org.uk/about-us/hire",
+    "kitchen": "yes",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "sheffield-dore-backroom",
@@ -1515,8 +2069,8 @@
     "postcode": "S17 3GD",
     "room": "Large Back Room",
     "seats": 24,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 1000,
     "oneOff": 1000,
     "oneOffFee": null,
@@ -1525,7 +2079,13 @@
     "rateNote": "Published Large Back Room rate is £10/hour (Small Back Room also listed at £5/hour).",
     "accessNote": "Modern accessible community building with easy-access toilet.",
     "terms": "Ideal for weekly classes, youth meetings and local clubs.",
-    "url": "https://www.dorechurch.org.uk/about-us/hire"
+    "url": "https://www.dorechurch.org.uk/about-us/hire",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "sheffield-chapeltown-methodist",
@@ -1535,8 +2095,8 @@
     "postcode": "S35 1XZ",
     "room": "Community Hall",
     "seats": 80,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 1750,
     "oneOff": 1750,
     "oneOffFee": null,
@@ -1545,9 +2105,14 @@
     "rateNote": "Published hourly hall rate is £17.50/hour with equipped kitchen access and on-site parking.",
     "accessNote": "Car parking, accessible ground-floor layout and disabled toilets with baby changing.",
     "terms": "Confirm setup window and regular booking availability directly.",
-    "url": "https://www.themethodistchurchchapeltown.co.uk/room-hire"
+    "url": "https://www.themethodistchurchchapeltown.co.uk/room-hire",
+    "kitchen": "yes",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
-
   {
     "id": "cardiff-hubs-butetown",
     "city": "cardiff",
@@ -1556,17 +2121,23 @@
     "postcode": "CF10 5JA",
     "room": "Hub Meeting & Community Rooms",
     "seats": 40,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 1200,
     "oneOff": 2600,
     "oneOffFee": null,
     "oneOffDeposit": null,
     "fhrsId": "1204978",
-    "rateNote": "Cardiff Hubs publish ~£12/hour for registered charities (weekly estimate) and ~£26/hour for private or commercial bookings (one-off estimate).",
+    "rateNote": "Cardiff Hubs publish ~£12/hour for registered charities and ~£26/hour for private or commercial bookings.",
     "accessNote": "Council-managed Cardiff Hubs feature step-free access and accessible toilets; confirm specific hub room dimensions.",
-    "terms": "Butetown Community Centre site matches P06 FSA 5/5 Welsh food hygiene rating (inspected July 2026).",
-    "url": "https://cardiffhubs.co.uk/room-hire/"
+    "terms": "Ask which Cardiff Hub and room you would be hiring.",
+    "url": "https://cardiffhubs.co.uk/room-hire/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "cardiff-mynachdy-hall",
@@ -1576,8 +2147,8 @@
     "postcode": "CF14 3HP",
     "room": "Main Hall",
     "seats": 80,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 2000,
     "oneOff": 2000,
     "oneOffFee": null,
@@ -1585,8 +2156,14 @@
     "fhrsId": "1402510",
     "rateNote": "Published standard and regular class hall rate is £20/hour (Mon–Fri 9am–8pm). Separate kitchen hire optional.",
     "accessNote": "Recently upgraded accessible hall with large free car park and accessible toilet.",
-    "terms": "Matched with P06 FSA 4/5 Welsh food hygiene rating (inspected August 2026).",
-    "url": "https://www.ourmynachdycommunitycentre.co.uk/"
+    "terms": "Ask about weekend hire. The published hours are Monday to Friday, 9am to 8pm.",
+    "url": "https://www.ourmynachdycommunitycentre.co.uk/",
+    "kitchen": "yes",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "cardiff-radyr-old-church",
@@ -1596,8 +2173,8 @@
     "postcode": "CF15 8DF",
     "room": "Castle / Garth / Weir Rooms",
     "seats": 80,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 1100,
     "oneOff": 1200,
     "oneOffFee": null,
@@ -1606,7 +2183,13 @@
     "rateNote": "Community council room rates span £11 to £12/hour + VAT; optional kitchen hire adds ~£2.25/hour. Estimates exclude VAT.",
     "accessNote": "Lift access to Castle Room plus accessible toilets and Wi-Fi.",
     "terms": "Managed by Radyr & Morganstown Community Council; check VAT and evening curfews.",
-    "url": "https://radyrandmorganstowncc.org/old-church-rooms/"
+    "url": "https://radyrandmorganstowncc.org/old-church-rooms/",
+    "kitchen": "yes",
+    "minHours": null,
+    "excludesVat": true,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "cardiff-srcdc-warehouse",
@@ -1616,8 +2199,8 @@
     "postcode": "CF11 6BX",
     "room": "Riverside Warehouse Hall",
     "seats": 100,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 4000,
     "oneOff": 5000,
     "oneOffFee": null,
@@ -1626,7 +2209,13 @@
     "rateNote": "Main Warehouse hall spans £40 to £50/hour (smaller 1-to-1 rooms start from £10/hour). Optional kitchen access billed separately.",
     "accessNote": "Accessible community centre within walking distance of Cardiff Central Station with accessible toilets.",
     "terms": "Confirm charity discounts and evening staffing fees with SRCDC.",
-    "url": "https://www.srcdc.org.uk/room-hire/"
+    "url": "https://www.srcdc.org.uk/room-hire/",
+    "kitchen": "yes",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "cardiff-srcdc-meeting",
@@ -1636,8 +2225,8 @@
     "postcode": "CF11 6BX",
     "room": "Small Meeting / 1-to-1 Room",
     "seats": 12,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 1000,
     "oneOff": 1000,
     "oneOffFee": null,
@@ -1646,7 +2235,13 @@
     "rateNote": "Published entry rate for 1-to-1 and small community rooms starts from £10/hour.",
     "accessNote": "Accessible community centre with accessible toilets.",
     "terms": "Confirm room size and weekday availability directly with SRCDC.",
-    "url": "https://www.srcdc.org.uk/room-hire/"
+    "url": "https://www.srcdc.org.uk/room-hire/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "cardiff-rhiwbina-memorial",
@@ -1656,8 +2251,8 @@
     "postcode": "CF14 6LX",
     "room": "Main Hall",
     "seats": 120,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "unknown",
     "weekly": 850,
     "oneOff": null,
     "oneOffFee": null,
@@ -1666,7 +2261,13 @@
     "rateNote": "Community sessions start from around £8.50/hour depending on room and user category; confirm exact commercial or weekend party tariff.",
     "accessNote": "Memorial hall with sprung wooden floor, on-site parking and accessible toilet.",
     "terms": "Confirm deposit and weekend booking windows via the hall bookings page.",
-    "url": "https://www.rhiwbinamemorialhall.org.uk/bookings/"
+    "url": "https://www.rhiwbinamemorialhall.org.uk/bookings/",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "cardiff-lisvane-memorial",
@@ -1676,8 +2277,8 @@
     "postcode": "CF14 0SJ",
     "room": "Main Hall & Meeting Spaces",
     "seats": 100,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "yes",
+    "roomAccess": "yes",
     "weekly": 1600,
     "oneOff": 1600,
     "oneOffFee": null,
@@ -1686,7 +2287,13 @@
     "rateNote": "Hall hire starts from around £16/hour depending on room, day and local resident status.",
     "accessNote": "On-site parking, step-free access and accessible toilet facilities.",
     "terms": "Review full Conditions of Hire and deposit schedule on the hall website.",
-    "url": "https://www.lisvanememorialhall.co.uk/Information_for_Hirers_3623.aspx"
+    "url": "https://www.lisvanememorialhall.co.uk/Information_for_Hirers_3623.aspx",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   },
   {
     "id": "cardiff-bethel-whitchurch",
@@ -1696,8 +2303,8 @@
     "postcode": "CF14 2AA",
     "room": "Main Church Hall",
     "seats": 120,
-    "accessibleToilet": true,
-    "roomAccess": true,
+    "accessibleToilet": "unknown",
+    "roomAccess": "unknown",
     "weekly": null,
     "oneOff": null,
     "oneOffFee": null,
@@ -1706,6 +2313,12 @@
     "rateNote": "Uses structured slot pricing (e.g. packages from ~£42 for a 4-hour main hall block) plus smaller meeting rooms; request exact quote for your slot.",
     "accessNote": "Inclusive facilities with kitchen and AV equipment in Whitchurch Village; confirm exact entrance route.",
     "terms": "Capacity up to 120–160; confirm parking and Sunday restrictions.",
-    "url": "https://www.bethelcardiff.org.uk/Groups/423893/Book_our_Hall.aspx"
+    "url": "https://www.bethelcardiff.org.uk/Groups/423893/Book_our_Hall.aspx",
+    "kitchen": "unknown",
+    "minHours": null,
+    "excludesVat": false,
+    "otherRates": [],
+    "listing": "room",
+    "privateParties": "unknown"
   }
 ]

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "open-hall-search",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "durable_objects": { "bindings": [{ "name": "ALLOWANCE", "class_name": "Allowance" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Allowance"] }],
+  // Secrets, set with `wrangler secret put`: OPENROUTER_API_KEY, VISITOR_SECRET
+  "vars": {
+    "MODEL": "z-ai/glm-5.3:free",
+    "ALLOWED_ORIGINS": "https://passportpowell.github.io"
+  }
+}

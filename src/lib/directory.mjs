@@ -24,8 +24,8 @@ export const rooms = venuesData.map(v => {
     region: cityObj ? cityObj.region : '',
     nation: cityObj ? cityObj.nation : 'UK',
     fsa,
-    fsaBadge: formatFsaRating(fsa),
-    hasDocumentedAccess: Boolean(v.roomAccess && v.accessibleToilet),
+    hygiene: formatFsaRating(fsa),
+    hasDocumentedAccess: v.roomAccess === 'yes' && v.accessibleToilet === 'yes',
     hasFsaMatch: Boolean(fsa)
   };
 });
@@ -43,7 +43,7 @@ export function getRoomById(id) {
 }
 
 export function getCityStats(citySlug) {
-  const list = citySlug ? getRoomsByCity(citySlug) : rooms;
+  const list = (citySlug ? getRoomsByCity(citySlug) : rooms).filter(r => r.listing === 'room');
   const uniqueVenues = new Set(list.map(r => `${r.city}:${r.venue}`)).size;
   const hourlyRates = list.flatMap(r => [r.weekly, r.oneOff]).filter(v => v != null);
   const weeklyRates = list.map(r => r.weekly).filter(v => v != null);
@@ -63,7 +63,7 @@ export function getCityStats(citySlug) {
 
 export function getRelatedRooms(room, limit = 3) {
   return rooms
-    .filter(r => r.city === room.city && r.id !== room.id)
+    .filter(r => r.city === room.city && r.id !== room.id && r.listing === 'room')
     .sort((a, b) => Number(b.hasDocumentedAccess) - Number(a.hasDocumentedAccess))
     .slice(0, limit);
 }
