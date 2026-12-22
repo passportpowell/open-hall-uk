@@ -1,6 +1,4 @@
 ---
-import '@fontsource-variable/schibsted-grotesk/wght.css';
-import '@fontsource-variable/source-sans-3/wght.css';
 import '../styles/site.css';
 import Logo from '../components/Logo.astro';
 import { cities } from '../lib/directory.mjs';
@@ -55,6 +53,7 @@ const ogImage = absoluteUrl('/og-card.png', site, base);
   {schemas.map(obj => (
     <script type="application/ld+json" set:html={JSON.stringify(obj)}></script>
   ))}
+  <style is:global>html, body { overflow-x: clip; }</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>

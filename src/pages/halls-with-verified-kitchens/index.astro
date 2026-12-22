@@ -32,17 +32,17 @@ const schemas = [
     <p>{venues.length} halls have a kitchen, cafe or lunch club on the official food hygiene register. We copied these ratings on {date(p06Meta.syncedAtUtc)}, so follow the link for the latest.</p>
   </PageHead>
   <div class="wrap section">
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Food hygiene ratings by hall">
+    <div class="table-wrap city-rates" tabindex="0" role="region" aria-label="Food hygiene ratings by hall">
       <table>
         <thead><tr><th scope="col">Hall</th><th scope="col">City</th><th scope="col">Rating</th><th scope="col">Inspected</th><th scope="col">Registered as</th></tr></thead>
         <tbody>
           {venues.map(r => (
             <tr>
               <th scope="row"><a href={withBase(`/venues/${r.id}/`, base)}>{r.venue}</a></th>
-              <td>{r.cityName}</td>
-              <td>{/^\d$/.test(String(r.fsa.ratingValue)) ? `${r.fsa.ratingValue} out of 5` : r.fsa.ratingValue}</td>
-              <td>{date(r.fsa.ratingDate)}</td>
-              <td><a href={r.fsa.sourceUrl}>{r.fsa.businessName}</a></td>
+              <td class="num"><span aria-hidden="true">City</span>{r.cityName}</td>
+              <td class="num"><span aria-hidden="true">Rating</span>{/^\d$/.test(String(r.fsa.ratingValue)) ? `${r.fsa.ratingValue} out of 5` : r.fsa.ratingValue}</td>
+              <td class="num"><span aria-hidden="true">Inspected</span>{date(r.fsa.ratingDate)}</td>
+              <td class="num"><span aria-hidden="true">Registered as</span><a href={r.fsa.sourceUrl}>{r.fsa.businessName}</a></td>
             </tr>
           ))}
         </tbody>

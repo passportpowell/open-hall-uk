@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460" fill="#113c36">
+<defs>
+ <g id="chair" stroke="#113c36" stroke-width="5" stroke-linejoin="round">
+  <path d="M3 56l48 36M48 50L10 94M65 47l-8 39M12 55L2 10" fill="none"/>
+  <path d="M10 52l34-9 25 7-35 11z" fill="#fff"/>
+  <path d="M2 8l35 7 6 42-33-6z" fill="#ff91b6"/>
+  <path d="M9 22l24 5" stroke="#fff"/>
+ </g>
+ <g id="light"><path d="M0-22Q2-2 15 0 2 2 0 22-2 2-15 0-2-2 0-22"/></g>
+ <g id="flags"><path d="M0 0q120 78 240 0" fill="none" stroke="#113c36" stroke-width="3"/><path d="M12 8l29 14-25 24zm88 30h34l-19 32zm92-14 30-14-1 38z" fill="#eb5186"/><path d="M54 28l30 7-23 28zm94 9 29-7-7 35z"/></g>
+</defs>
+<ellipse cx="281" cy="391" rx="262" ry="31" fill="#ace0cb"/>
+<path d="M60 324V118L278 16l222 102v206z"/>
+<path d="M76 313V128L278 35l206 93v185z" fill="#fff"/>
+<path d="M75 139h410M278 33v105M136 98l94 41m190-41-94 41" fill="none" stroke="#113c36" stroke-width="8"/>
+<path d="M84 147h392v154H84z" fill="#166b59"/>
+<path d="M280 152l-127 142h254z" fill="#45a884"/>
+<path d="M72 294h416l44 35H28z" fill="#ffbfcc"/>
+<path d="M28 329h504v18H28zM207 355h146v10H207zm-16 17h178v10H191z"/>
+<g id="curtain">
+<path d="M78 140h120q-10 77-77 99 25 19 32 57-42 13-75 0z" fill="#f85c92"/>
+<path d="M108 147q-2 62-19 86m58-86q-9 53-43 87m-7 9q18 21 20 54" fill="none" stroke="#bc2866" stroke-width="8"/>
+<path d="M73 231l48 4-3 12-45-5z"/>
+</g>
+<use href="#curtain" transform="translate(560) scale(-1 1)"/>
+<use href="#flags" x="38" y="89"/><use href="#flags" x="278" y="89"/>
+<path d="M278 68v98" stroke="#113c36" stroke-width="4"/>
+<circle cx="278" cy="178" r="33" fill="white" stroke="#113c36" stroke-width="4"/>
+<g fill="none" stroke="#166b59" stroke-width="3"><ellipse cx="278" cy="178" rx="15" ry="33"/><path d="M246 178h64m-60-16q28 8 56 0m-56 32q28-8 56 0m-28-49v66"/></g>
+<g fill="white"><use href="#light" x="212" y="209"/><use href="#light" x="344" y="174"/><use href="#light" x="315" y="245"/></g>
+<path d="M274 239v60m-23 5 23-8 24 8" stroke="#113c36" stroke-width="5" fill="none"/>
+<rect x="251" y="229" width="38" height="13" rx="6" transform="rotate(20 270 235)"/>
+<g id="seats"><use href="#chair" x="30" y="313"/><use href="#chair" x="118" y="324"/><use href="#chair" transform="translate(65 348) scale(1.13)"/></g>
+<use href="#seats" transform="translate(560) scale(-1 1)"/>
+<use href="#light" x="35" y="183"/><use href="#light" x="518" y="64"/><use href="#light" x="538" y="240"/>
+</svg>

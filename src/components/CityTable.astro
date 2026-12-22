@@ -7,7 +7,7 @@ const cash = (p: number | null) => (p == null ? 'None published' : money(p));
 const rows = cities.map(city => ({ city, stats: getCityStats(city.slug) }))
   .sort((a, b) => a.stats.medianOneOff - b.stats.medianOneOff);
 ---
-<div class="table-wrap" tabindex="0" role="region" aria-label="Hall hire prices by city">
+<div class="table-wrap city-rates" tabindex="0" role="region" aria-label="Hall hire prices by city">
   <table>
     <thead>
       <tr><th scope="col">City</th><th scope="col" class="num">Rooms</th><th scope="col" class="num">Cheapest hour</th><th scope="col" class="num">Typical one-off hour</th><th scope="col" class="num">Typical weekly hour</th></tr>
@@ -16,10 +16,10 @@ const rows = cities.map(city => ({ city, stats: getCityStats(city.slug) }))
       {rows.map(({ city, stats }) => (
         <tr>
           <th scope="row"><a href={withBase(`/${city.slug}/`, base)}>{city.name}</a></th>
-          <td class="num">{stats.roomCount}</td>
-          <td class="num">{cash(stats.minHourly)}</td>
-          <td class="num">{cash(stats.medianOneOff)}</td>
-          <td class="num">{cash(stats.medianWeekly)}</td>
+          <td class="num"><span aria-hidden="true">Rooms</span>{stats.roomCount}</td>
+          <td class="num"><span aria-hidden="true">Cheapest hour</span>{cash(stats.minHourly)}</td>
+          <td class="num"><span aria-hidden="true">Typical one-off hour</span>{cash(stats.medianOneOff)}</td>
+          <td class="num"><span aria-hidden="true">Typical weekly hour</span>{cash(stats.medianWeekly)}</td>
         </tr>
       ))}
     </tbody>
