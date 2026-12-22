@@ -84,9 +84,12 @@ PUBLIC_SEARCH_API=http://localhost:8787/search npm run dev
 | `src/lib/combine.mjs` | Puts the rules and the AI's reading together |
 | `src/lib/search.mjs` | Decides which halls fit, which to ask, and why |
 | `src/lib/pricing.mjs` | Prices, in whole pence |
+| `src/art/chairs.mjs` | Draws the chairs, on the page and while you type |
 | `worker/` | The search service, a Cloudflare Worker with one shared usage counter |
 | `scripts/evaluate.mjs` | Scores a reader against the example searches |
 | `scripts/sync-p06-fsa.py` | Refreshes food hygiene ratings from a local copy of the open data |
+
+[DESIGN.md](DESIGN.md) explains the look and the thinking behind it.
 
 The site is built with [Astro](https://astro.build/) as static pages and published to GitHub Pages when `main` changes.
 
