@@ -44,5 +44,5 @@ if (floor && seats && field) {
   update();
   input.addEventListener('input', update);
   layouts.addEventListener('change', update);
-  openHall(floor, setup()).then(opened => { hall = opened; layouts.hidden = !hall; if (hall) update(); });
+  openHall(floor, setup(), () => { hall = null; layouts.hidden = true; update(); }).then(opened => { hall = opened; layouts.hidden = !hall; if (hall) update(); });
 }

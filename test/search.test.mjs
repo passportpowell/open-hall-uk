@@ -174,3 +174,11 @@ test('the AI cannot add an evening or a wish the visitor ruled out', () => {
   assert.equal(read('Sunday 10am to noon, below £75 total', { when: 'sunday-evening' }).when, 'weekend');
   assert.deepEqual(read("Just a kitchen. We don't need parking either.", { kitchen: true, cannotCheck: ['parking'] }).cannotCheck, []);
 });
+
+test('a published discount for long blocks is mentioned but not taken off', () => {
+  const room = rooms.find(item => item.id === 'quaker-hall');
+  const weekly = sessions => assess(room, { ...EMPTY, hireType: 'weekly', hours: 2, sessions, when: 'evening' });
+  assert.equal(weekly(10).cost.total, 104000);
+  assert.ok(weekly(10).notes.some(note => note.startsWith('10% off')));
+  assert.ok(!weekly(9).notes.some(note => note.startsWith('10% off')));
+});

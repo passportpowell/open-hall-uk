@@ -50,7 +50,7 @@ const questions = [
 ].filter(Boolean) as string[];
 
 const issue = `${REPO_ISSUES_URL}?title=${encodeURIComponent(`Correction: ${room.venue}, ${room.room}`)}&body=${encodeURIComponent(`Hall: ${room.venue}, ${room.room} (${room.id})\n\nWhat needs changing?\n`)}`;
-const calcData = Object.fromEntries(['weekly', 'oneOff', 'oneOffFee', 'oneOffDeposit', 'otherRates', 'minHours', 'excludesVat', 'startsFrom', 'discount', 'eventRates', 'notAt', 'feeOnlyAt', 'kitchenFee'].map(k => [k, room[k]]));
+const calcData = Object.fromEntries(['weekly', 'oneOff', 'oneOffFee', 'oneOffDeposit', 'otherRates', 'minHours', 'excludesVat', 'startsFrom', 'discount', 'blockDiscount', 'eventRates', 'notAt', 'feeOnlyAt', 'kitchenFee'].map(k => [k, room[k]]));
 const schemas = [
   breadcrumbSchema([
     { name: 'Open Hall UK', path: '/' },
@@ -115,6 +115,7 @@ const schemas = [
           <div><dt>Every week</dt><dd>{room.weekly != null ? `${from}${money(room.weekly)} an hour` : 'No hourly rate published'}</dd></div>
           {room.otherRates.length > 0 && <div><dt>Other prices</dt><dd>{room.otherRates.map(describeRate).join('. ')}</dd></div>}
           {room.discount && <div><dt>Discount</dt><dd>{room.discount.who} may pay less, from {money(room.discount.perHour)} an hour</dd></div>}
+          {room.blockDiscount && <div><dt>Long bookings</dt><dd>{room.blockDiscount.percent}% off for {room.blockDiscount.sessions} or more sessions. Ask if you qualify</dd></div>}
           {room.oneOffFee && <div><dt>Fixed fee</dt><dd>{money(room.oneOffFee)} added to a one-off booking{room.feeOnlyAt === 'weekend' ? ' at a weekend' : ''}</dd></div>}
           {room.kitchenFee && <div><dt>Kitchen</dt><dd>{room.kitchenFee.flat ? `${money(room.kitchenFee.flat)} extra` : room.kitchenFee.perHour ? `${money(room.kitchenFee.perHour)} an hour extra` : 'Costs extra, ask how much'}</dd></div>}
           {room.excludesVat && <div><dt>VAT</dt><dd>May be added to these prices</dd></div>}
@@ -160,12 +161,12 @@ const schemas = [
         </select>
       </div>
       <div class="field">
-        <label for="c-hours">Hours <output class="hours-now" for="c-hours" data-hours>4</output></label>
+        <label for="c-hours">Hours <span class="hours-now" data-hours aria-hidden="true">4</span></label>
         <input id="c-hours" name="hours" type="range" min="0.5" max="12" step="0.5" value="4">
       </div>
-      <div class="field" data-weeks hidden><label for="c-weeks">Weeks</label><input id="c-weeks" name="sessions" type="number" min="1" max="52" value="12" inputmode="numeric"></div>
+      <div class="field" data-weeks hidden><label for="c-weeks">Weeks</label><input id="c-weeks" name="sessions" type="number" min="1" max="52" value="12" inputmode="numeric" aria-describedby="weeks-problem"><p class="problem" id="weeks-problem" data-weeks-problem></p></div>
       <fieldset class="field week" data-week>
-        <legend>When?</legend>
+        <legend>When? <span data-each></span></legend>
         <div class="week-grid">
           <span></span><span aria-hidden="true">Mon to Fri</span><span aria-hidden="true">Sat</span><span aria-hidden="true">Sun</span>
           {[['Day', 'daytime', ['weekday', 'saturday', 'weekend']], ['Evening', 'evening', ['evening', 'saturday-evening', 'sunday-evening']]].map(([label, word, times]) => (
@@ -205,7 +206,7 @@ const schemas = [
 <script>
   import '../../scripts/room-size.ts';
   import { money } from '../../lib/pricing.mjs';
-  import { price } from '../../lib/search.mjs';
+  import { blockNote, price } from '../../lib/search.mjs';
   import { toSentence } from '../../lib/sentence.mjs';
   import { recall } from '../../scripts/booking';
 
@@ -220,7 +221,7 @@ const schemas = [
   let event: string | null = null, kitchen = false;
   if (search) {
     const set = (name: string, value: any) => { const el = form.elements.namedItem(name) as any; if (el && value != null) el.value = String(value); };
-    set('hireType', search.hireType); set('hours', search.hours); set('sessions', search.sessions); set('when', search.when);
+    set('hireType', search.hireType); set('hours', search.hours ?? (search.hireType === 'weekly' ? 2 : 4)); set('sessions', search.sessions); set('when', search.when);
     ({ event, kitchen } = search as any);
     const from = form.querySelector<HTMLElement>('[data-from-search]')!;
     from.textContent = `Filled in from your search: ${toSentence({ ...search, city: null, budgetPence: null })}.`;
@@ -235,7 +236,11 @@ const schemas = [
     const weekly = hireType === 'weekly';
     weeks.hidden = !weekly;
     const hours = Number(data.get('hours'));
-    const sessions = Number(data.get('sessions'));
+    const wrongWeeks = weekly && !(form.elements.namedItem('sessions') as HTMLInputElement).validity.valid || weekly && !data.get('sessions');
+    const sessions = wrongWeeks ? 1 : Number(data.get('sessions'));
+    form.querySelector('[data-weeks-problem]')!.textContent = wrongWeeks ? 'Enter 1 to 52 weeks' : '';
+    form.querySelector('#c-weeks')!.setAttribute("aria-invalid", String(Boolean(wrongWeeks)));
+    form.querySelector('[data-each]')!.textContent = [weekly ? 'Price each week' : 'Price for your hours', room.startsFrom ? 'or more' : ''].filter(Boolean).join(', ');
     const at = (when: string) => price(room, { hireType, hours, sessions, when, event, kitchen });
     const cost = at(String(data.get('when')));
     form.querySelector('[data-hours]')!.textContent = String(hours);
@@ -245,10 +250,11 @@ const schemas = [
     const known = slots.flatMap(slot => slot.cost ?? []);
     const [low, high] = [Math.min(...known), Math.max(...known)];
     for (const { el, cost } of slots) {
-      el.textContent = cost == null ? 'Ask' : money(Math.round(cost / 100) * 100);
+      el.textContent = cost == null ? 'Ask' : money(cost);
       el.classList.toggle('low', cost != null && cost === low && low < high);
     }
-    total.classList.toggle('words', !cost);
+    total.classList.toggle('words', !cost || wrongWeeks);
+    if (wrongWeeks) { total.textContent = 'How many weeks?'; detail.textContent = ''; return; }
     if (!cost) {
       total.textContent = 'Ask for a price';
       detail.textContent = hours > 0 && hours <= 12 ? "The hall hasn't published a price that covers this." : 'Enter between half an hour and 12 hours.';
@@ -260,6 +266,7 @@ const schemas = [
       cost.fixedFee ? `includes a ${money(cost.fixedFee)} fixed fee` : '',
       cost.billedHours > hours ? `${cost.billedHours}-hour minimum` : '',
       room.excludesVat ? 'VAT may be added' : '',
+      blockNote(room, { hireType, sessions }) ?? '',
       !weekly && room.oneOffDeposit ? `plus a ${money(room.oneOffDeposit)} refundable deposit` : ''
     ].filter(Boolean).join(', ') + '.';
   }

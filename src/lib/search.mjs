@@ -124,6 +124,7 @@ export function assess(room, criteria) {
     if (cost.kitchenFee) notes.push(`Includes ${money(cost.kitchenFee)} for the kitchen`);
     if (cost.billedHours > booking.hours) notes.push(`${cost.billedHours}-hour minimum charged`);
     if (room.excludesVat) notes.push('VAT may be added');
+    if (blockNote(room, booking)) notes.push(blockNote(room, booking));
     if (room.discount) notes.push(`${room.discount.who} may pay less, from ${money(room.discount.perHour)} an hour`);
   }
   if (oneOff && room.feeOnlyAt && !cost?.fixedFee && COULD_BE[booking.when]) notes.push(`A ${money(room.oneOffFee)} cleaning fee applies ${AT[room.feeOnlyAt]}`);
@@ -137,6 +138,13 @@ export function assess(room, criteria) {
 }
 
 const byPrice = (a, b) => (a.cost?.perSession ?? Infinity) - (b.cost?.perSession ?? Infinity) || a.room.id.localeCompare(b.room.id);
+
+/** A published discount for long blocks. We mention it but never take it off, because the hall decides who gets it. */
+export function blockNote(room, booking) {
+  const block = room.blockDiscount;
+  return block && booking.hireType === 'weekly' && booking.sessions >= block.sessions
+    ? `${block.percent}% off is published for ${block.sessions} or more sessions, not included here` : null;
+}
 
 /** Sort rooms into ones that fit and ones that might, once something is confirmed. */
 export function findHalls(rooms, criteria) {

@@ -3,6 +3,7 @@ import { combine } from '../lib/combine.mjs';
 import { readQuery } from '../lib/read-query.mjs';
 import { findHalls } from '../lib/search.mjs';
 import { describeRate, money } from '../lib/pricing.mjs';
+import { fromAddress, toAddress } from '../lib/address.mjs';
 import { toSentence } from '../lib/sentence.mjs';
 import { block } from '../art/chairs.mjs';
 import { remember } from './booking';
@@ -53,7 +54,7 @@ function start(root: HTMLElement) {
       when: data.get('when'),
       event: extra.event
     });
-    return wanted as Criteria;
+    return { ...wanted, otherPlace: wanted.city ? null : extra.otherPlace ?? null, cannotCheck: extra.cannotCheck ?? [] } as Criteria;
   }
 
   function flagAssumptions() {
@@ -127,12 +128,16 @@ function start(root: HTMLElement) {
 
   /** Keep the search in the page address, so Back returns to it and it can be shared. */
   function keep(c: Criteria | null) {
-    root.dispatchEvent(new CustomEvent('halls:priced', { detail: c }));
-    remember(c);
-    if (fixedCity || lock || !ask) return;
+    // Leave out our own guesses, so nobody is told they asked for them.
+    const said = c && { ...c, ...Object.fromEntries([...assumed].map(name => [name, null])) } as Criteria | null;
+    if (said && said.hireType !== 'weekly') said.sessions = null;
+    root.dispatchEvent(new CustomEvent('halls:priced', { detail: said }));
+    document.dispatchEvent(new CustomEvent('hall:asked', { detail: said }));
+    remember(said);
     const url = new URL(location.href);
-    if (c) url.searchParams.set('q', toSentence(c)); else url.searchParams.delete('q');
-    history.replaceState(history.state, '', url);
+    toAddress(said, url.searchParams);
+    if (touched) { url.searchParams.delete('q'); url.searchParams.delete('compare'); }
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
   }
 
   function render() {
@@ -228,7 +233,7 @@ function start(root: HTMLElement) {
     tick('stepFree', read.stepFree);
     tick('accessibleToilet', read.accessibleToilet);
     tick('kitchen', read.kitchen);
-    extra = { budgetExclusive: read.budgetExclusive, event: read.event };
+    extra = { budgetExclusive: read.budgetExclusive, event: read.event, otherPlace: read.otherPlace, cannotCheck: read.cannotCheck };
     assumed = new Set([
       ...(read.hireType ? [] : ['hireType']),
       ...(read.hours ? [] : ['hours']),
@@ -270,6 +275,7 @@ function start(root: HTMLElement) {
     stopChecking();
     $('[data-reading]').hidden = true;
     if (name === 'budget') extra.budgetExclusive = false;
+    if (name === 'city') extra.otherPlace = null;
     if (name === 'hireType' && (assumed.has('hours') || !touched)) field('hours')!.value = field('hireType')!.value === 'weekly' ? '2' : '4';
     assumed.delete(name);
     touched = true;
@@ -318,22 +324,19 @@ function start(root: HTMLElement) {
     .filter(key => JSON.stringify(before[key as keyof Criteria]) !== JSON.stringify(after[key as keyof Criteria]))
     .map(key => NAMES[key]))];
 
-  async function search(text: string, { check = true, move = true } = {}) {
+  async function search(text: string) {
     const query = text.trim().slice(0, 300);
     if (!query) { box?.focus(); return; }
     stopChecking();
 
     // Show an answer straight away from fixed rules, then let the AI check the reading.
     const first = readQuery(query) as Criteria;
-    const api = check ? root.dataset.api : '';
-    document.dispatchEvent(new Event('hall:asked'));
+    const api = root.dataset.api;
     apply(first);
     explain(first, api ? 'The AI is checking we read that right. It can take up to a minute.' : 'If we got something wrong, change it in the filters.');
-    if (move) {
-      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      root.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-      $('[data-count]').focus({ preventScroll: true });
-    }
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    root.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    $('[data-count]').focus({ preventScroll: true });
     if (!api) return;
 
     const mine = checking = new AbortController();
@@ -363,7 +366,12 @@ function start(root: HTMLElement) {
   fold();
   form.hidden = false;
   // A search from the address was already checked, or came from a friend. Don't spend an AI check on it.
-  const shared = ask && new URLSearchParams(location.search).get('q')?.slice(0, 300);
-  if (shared && box) { box.value = shared; void search(shared, { check: false, move: false }); }
-  else render();
+  const params = new URLSearchParams(location.search);
+  const typed = params.get('q')?.slice(0, 300);
+  const shared = (fromAddress(params) ?? (typed ? readQuery(typed) : null)) as Criteria | null;
+  if (shared) {
+    if (box) box.value = typed ?? toSentence(shared);
+    apply(shared);
+    explain(shared, 'If we got something wrong, change it in the filters.');
+  } else render();
 }

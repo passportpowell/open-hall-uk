@@ -6,7 +6,7 @@ const EVENT = { party: 'Party', wedding: 'Wedding', class: 'Class', meeting: 'Me
 
 /** Write a booking the way someone would type it. `readQuery` reads it back to the same thing. */
 export function toSentence(c) {
-  const start = [EVENT[c.event] ?? 'Room', c.people && `for ${c.people}`, c.city && `in ${CITY[c.city]}`, c.when && WHEN[c.when]].filter(Boolean).join(' ');
+  const start = [EVENT[c.event] ?? 'Room', c.people && `for ${c.people}`, c.city ? `in ${CITY[c.city]}` : c.otherPlace && `in ${c.otherPlace}`, c.when && WHEN[c.when]].filter(Boolean).join(' ');
   return [
     start,
     c.hireType === 'weekly' ? 'every week' : c.hireType === 'oneOff' && (!c.event || c.event === 'class') && 'one-off',
@@ -15,6 +15,7 @@ export function toSentence(c) {
     c.stepFree && 'step-free',
     c.accessibleToilet && 'accessible toilet',
     c.kitchen && 'kitchen',
+    ...(c.cannotCheck ?? []),
     c.budgetPence && `${c.budgetExclusive ? 'under' : 'up to'} ${money(c.budgetPence)}${{ hour: ' an hour', session: ' a session' }[c.budgetPer] ?? ''}`
   ].filter(Boolean).join(', ');
 }

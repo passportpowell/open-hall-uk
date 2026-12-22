@@ -1481,6 +1481,10 @@
     "listing": "room",
     "privateParties": "unknown",
     "discount": null,
+    "blockDiscount": {
+      "sessions": 10,
+      "percent": 10
+    },
     "eventRates": {},
     "notAt": [],
     "feeOnlyAt": null,

@@ -549,3 +549,10 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 4px sol
 /* The floor can be bright or dark, so words on it get their own background. */
 .live .examples { width: fit-content; max-width: 100%; margin: .6rem auto 0; padding: .1rem 1.2rem; border-radius: 10px; background: var(--paper); }
 @media (max-width: 42rem) { .live .examples { width: auto; margin-inline: -.35rem; padding-block: .8rem .4rem; } }
+
+.people-now { font-family: var(--display); font-weight: 400; font-size: 1.8rem; line-height: 1; text-align: right; }
+.ask-help .link-button { min-height: 32px; }
+.week legend span { font-weight: 400; color: var(--muted-dark); }
+.calc .problem { color: var(--paper); font-weight: 600; }
+.calc .field [aria-invalid='true'] { border: 3px solid var(--seat); }
+.slot-time span { font-size: 1rem; }

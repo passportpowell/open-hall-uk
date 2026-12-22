@@ -1,7 +1,7 @@
 import type { Hall, Setup } from './hall-3d';
 
 /** Put the 3D hall behind an element. Resolves to null, leaving the drawing in place, if this device can't show it. */
-export async function openHall(root: HTMLElement, first: Setup): Promise<Hall | null> {
+export async function openHall(root: HTMLElement, first: Setup, onLost = () => {}): Promise<Hall | null> {
   const canvas = root.querySelector<HTMLCanvasElement>('[data-hall-canvas]');
   const tools = root.querySelector<HTMLElement>('[data-seat-tools]');
   if (!canvas || !tools) return null;
@@ -45,7 +45,17 @@ export async function openHall(root: HTMLElement, first: Setup): Promise<Hall | 
   hall.set(first);
   new ResizeObserver(measure).observe(canvas.parentElement!);
   new IntersectionObserver(([entry]) => hall.show(entry.isIntersecting)).observe(canvas);
-  canvas.addEventListener('webglcontextlost', () => { root.classList.remove('live'); tools.hidden = true; });
+  // If the graphics stop, go back to the drawing and make sure nothing is left hidden.
+  canvas.addEventListener('webglcontextlost', () => {
+    const focused = tools.contains(document.activeElement);
+    hall.stand();
+    hall.show(false);
+    root.classList.remove('live', 'seated', 'looking');
+    if (words) words.inert = false;
+    tools.hidden = true;
+    if (focused) root.querySelector<HTMLElement>('textarea, input')?.focus();
+    onLost();
+  });
 
   sitButton.addEventListener('click', () => (root.classList.contains('seated') ? hall.stand() : hall.sit()));
   tools.querySelectorAll<HTMLButtonElement>('[data-look]').forEach(button => button.addEventListener('click', () => hall.look(Number(button.dataset.look))));

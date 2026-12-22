@@ -1,4 +1,5 @@
 import { MOST_DRAWN, setOut } from '../art/chairs.mjs';
+import { fromAddress } from '../lib/address.mjs';
 import { EMPTY } from '../lib/criteria.mjs';
 import { readQuery } from '../lib/read-query.mjs';
 import { findHalls } from '../lib/search.mjs';
@@ -57,14 +58,28 @@ function start(hero: HTMLElement) {
       : ask.length ? `See ${ask.length} ${ask.length === 1 ? 'room' : 'rooms'} to ask` : 'No rooms fit this';
   }
 
-  const read = () => { booking = box.value.trim() ? readQuery(box.value) : START; show(); };
-  const soon = () => { clearTimeout(timer); timer = window.setTimeout(read, 220); };
-  box.addEventListener('input', soon);
-  // Choosing an example, or opening a shared search, fills the box without an input event.
-  document.addEventListener('hall:asked', read);
+  const parse = () => { clearTimeout(timer); timer = 0; booking = box.value.trim() ? readQuery(box.value) : START; };
+  const read = () => { parse(); show(); };
+  box.addEventListener('input', () => { rewrote.hidden = true; clearTimeout(timer); timer = window.setTimeout(read, 220); });
+  // A search, or a change in the filters, is the newest version of the booking.
+  document.addEventListener('hall:asked', event => {
+    const asked = (event as CustomEvent).detail;
+    if (asked) { booking = asked; show(); } else read();
+  });
+
+  // Moving a control rewrites the sentence. Keep the visitor's own words so they can have them back.
+  const rewrote = $('[data-rewrote]');
+  let own = '', written = '';
+  $('[data-own-words]').addEventListener('click', () => { box.value = own; rewrote.hidden = true; read(); box.focus(); });
+  function write() {
+    if (box.value.trim() && box.value !== written) { own = box.value; rewrote.hidden = false; }
+    box.value = written = toSentence(booking);
+  }
 
   dock.addEventListener('input', event => {
     const field = event.target as HTMLInputElement;
+    // Take in anything typed a moment ago before changing it.
+    if (timer) parse();
     const next = { ...booking };
     if (field.name === 'people') next.people = Number(field.value);
     else if (field.name === 'event') next.event = field.value;
@@ -76,7 +91,7 @@ function start(hero: HTMLElement) {
     next.people ??= 40;
     next.hireType ??= 'oneOff';
     booking = next;
-    box.value = toSentence(booking);
+    write();
     show();
   });
   dock.addEventListener('submit', event => {
@@ -86,6 +101,7 @@ function start(hero: HTMLElement) {
   });
 
   dock.hidden = false;
-  read();
-  openHall(hero, setup()).then(opened => { hall = opened; if (hall) { last = ''; show(); } });
+  const shared = fromAddress(new URLSearchParams(location.search));
+  if (shared) { booking = shared; show(); } else read();
+  openHall(hero, setup(), () => { hall = null; last = ''; show(); }).then(opened => { hall = opened; if (hall) { last = ''; show(); } });
 }

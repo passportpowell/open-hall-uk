@@ -246,7 +246,10 @@ export function createHall(canvas: HTMLCanvasElement, { calm = false, onSeat = (
 
   /** What each kind of event brings with it. */
   function dress(event: string | null, box: { x0: number; x1: number; z0: number; z1: number }) {
-    props.clear(); onStage.clear();
+    for (const group of [props, onStage]) {
+      group.traverse(item => { if (item instanceof Mesh) { item.geometry.dispose(); item.material.dispose(); } });
+      group.clear();
+    }
     const put = (shape: BufferGeometry, material: any, x: number, y: number, z: number, cast = true) => { const m = add(shape, material, { cast, to: z < 0 ? onStage : props }); m.position.set(x, y, z); return m; };
     if (event === 'wedding') {
       const runner = put(new PlaneGeometry(1.05, box.z1 + 1.2), standard('#fffaf2', .95), 0, .008, (box.z1 + 1.2) / 2 + .1, false); runner.rotation.x = -Math.PI / 2;
