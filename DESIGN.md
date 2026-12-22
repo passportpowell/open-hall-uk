@@ -1,7 +1,20 @@
-# The hall before the doors open
+﻿# The hall before the doors open
 
-People organising a party, class or meeting need to check costs and access quickly, often on a phone. A miniature stage set welcomes them, then each room becomes a printed hire ticket with its price on the tear-off end. The fictional stage and folding chairs are original drawings, never venue portraits.
+People booking parties, weekly classes and meetings need to compare cost and access, often on a phone. A miniature stage changes with the occasion and each room gets a hire ticket with its cost on the tear-off end.
 
-The local UI UX Pro Max accessibility guidance informed the large controls and persistent labels. The supplied gallery index points to Land-book and SiteInspire. With live access excluded, the design draws on familiar GOV.UK question forms and National Rail fare comparisons from memory. Keep the question beside the control and line up comparable prices.
+The stage, folding chairs and logo are original drawings. Meeting slides, a disco ball or exercise mats suggest possible uses. No drawing represents a named venue. The hall sheet starts with a working price ticket, then puts published rates next to access information. Unconfirmed details stay explicit.
 
-Use deep spruce #113c36 on mint #dcf6eb, rose curtains and white paper. Use local Arial Black for poster headings and Trebuchet MS for reading, with system fallbacks. Space in 8px steps. Restrict motion to short control feedback with reduced motion support.
+## References
+
+- [Recent](https://recent.design/) separates print, illustration and interface work. Use the ticket as an organising device, with its own illustration language and ordinary controls.
+- [SiteInspire](https://www.siteinspire.com/) keeps category counts close to its browsing controls. Keep the room count next to the filter drawer.
+- [Lapa Ninja](https://www.lapa.ninja/) groups many browsing options under a few headings. Give detailed filters one obvious entrance.
+- [Tagvenue](https://www.tagvenue.com/) offers city and occasion routes into the same inventory. Keep both plain-language examples and direct city browsing.
+- [National Rail](https://www.nationalrail.co.uk/) puts journey planning before supporting guidance. Put the cost calculator first on the hall sheet.
+- [GOV.UK](https://www.gov.uk/) uses familiar task names. Use short questions and direct descriptions of missing information.
+
+## Materials
+
+Spruce #113c36 on mint #dcf6eb, paper #fcfefd and rose #ff91b6. Bricolage Grotesque gives headings the weight of a hall poster. Atkinson Hyperlegible Next keeps small figures and form labels distinct. The two Fontsource packages replace the previous pair and supply local variable fonts with no third-party runtime. Both use the SIL Open Font Licence 1.1, reproduced in public.
+
+Space in 8px steps. Provide 44px touch targets. Limit motion to brief control feedback and respect reduced motion.

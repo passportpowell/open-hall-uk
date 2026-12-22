@@ -34,7 +34,7 @@ const schemas = [
   path={`/${city.slug}/`}
   schemas={schemas}
 >
-  <PageHead title={`Community halls to hire in ${city.name}`} here={city.name}><p>{city.intro}</p></PageHead>
+  <PageHead citySet title={`Community halls to hire in ${city.name}`} here={city.name}><p>{city.intro}</p></PageHead>
   <Finder rooms={cityRooms} city={city.slug} />
   <section class="section wrap" aria-labelledby="faq">
     <h2 id="faq">Before you book in {city.name}</h2>

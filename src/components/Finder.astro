@@ -10,9 +10,9 @@ const endpoint = searchable ? import.meta.env.PUBLIC_SEARCH_API ?? '' : '';
 <div class="wrap finder" id="halls" data-finder data-city={city ?? ''} data-lock={lock ?? ''} data-api={endpoint}>
   <form class="filters" data-filters hidden aria-label="Filter halls">
     <details class="filters-box" data-filters-box>
-      <summary>Change what you need</summary>
+      <summary>Change filters</summary>
       <div class="filters-body">
-        <h2>What you need</h2>
+
         {!city && (
           <div class="field">
             <label for="f-city">City</label>

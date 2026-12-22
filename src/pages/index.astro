@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Stage from '../components/Stage.astro';
 import Finder from '../components/Finder.astro';
 import CityTable from '../components/CityTable.astro';
 import { rooms, cities, checkedOn } from '../lib/directory.mjs';
@@ -37,7 +38,8 @@ const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' }).format(new 
 >
   <div class="floor home-floor">
     <div class="wrap">
-      <img class="stage" width="560" height="460" src={withBase("/stage.svg", base)} alt="" />
+      <Stage />
+      <div class="invitation">
       <h1>Find a community hall to hire.</h1>
       <p class="lead">Compare hire costs, capacity and access across ten UK cities.</p>
       <form class="ask" data-ask>
@@ -49,8 +51,9 @@ const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' }).format(new 
         <p class="ask-help" id="ask-help">Say where, how many people, how long and your budget. Leave out names and contact details.</p>
         <noscript><p class="ask-help">Searching needs JavaScript. You can still browse every hall below.</p></noscript>
       </form>
+      </div>
       <div class="examples">
-        <span>Try a search</span>
+        <span>Try an example</span>
         {examples.map(text => <button type="button" data-example>{text}</button>)}
       </div>
     </div>

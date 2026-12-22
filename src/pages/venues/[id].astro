@@ -60,6 +60,33 @@ const schemas = [
   </PageHead>
 
   <div class="wrap hall-page">
+    <form class="calc" data-calc data-room={JSON.stringify(calcData)}>
+      <h2>Work out the cost</h2>
+      <div class="field">
+        <label for="c-type">Type of booking</label>
+        <select id="c-type" name="hireType">
+          <option value="oneOff">One-off</option>
+          <option value="weekly" selected={room.oneOff == null && room.weekly != null}>Every week</option>
+        </select>
+      </div>
+      <div class="pair">
+        <div class="field"><label for="c-hours">Hours</label><input id="c-hours" name="hours" type="number" min="0.5" max="12" step="0.5" value="4" inputmode="decimal"></div>
+        <div class="field" data-weeks hidden><label for="c-weeks">Weeks</label><input id="c-weeks" name="sessions" type="number" min="1" max="52" value="12" inputmode="numeric"></div>
+      </div>
+      <div class="field" data-when>
+        <label for="c-when">When?</label>
+        <select id="c-when" name="when">
+          <option value="any">Not sure yet</option>
+          <option value="weekday">Weekday daytime</option>
+          <option value="evening">Weekday evening</option>
+          <option value="saturday">Saturday daytime</option>
+          <option value="saturday-evening">Saturday evening</option>
+          <option value="sunday-evening">Sunday evening</option>
+          <option value="weekend">Any time at the weekend</option>
+        </select>
+      </div>
+      <output aria-live="polite"><strong class="words">{rate == null ? 'Ask for a price' : `${money(rate)} an hour`}</strong><span></span></output>
+    </form>
     <div>
       <section aria-labelledby="price">
         <h2 id="price">Price</h2>
@@ -111,34 +138,6 @@ const schemas = [
         <p>We last checked this page against the hall's website on {day(checkedOn)}. <a href={issue}>Report a mistake</a></p>
       </section>
     </div>
-
-    <form class="calc" data-calc data-room={JSON.stringify(calcData)}>
-      <h2>Work out the cost</h2>
-      <div class="field">
-        <label for="c-type">Type of booking</label>
-        <select id="c-type" name="hireType">
-          <option value="oneOff">One-off</option>
-          <option value="weekly" selected={room.oneOff == null && room.weekly != null}>Every week</option>
-        </select>
-      </div>
-      <div class="pair">
-        <div class="field"><label for="c-hours">Hours</label><input id="c-hours" name="hours" type="number" min="0.5" max="12" step="0.5" value="4" inputmode="decimal"></div>
-        <div class="field" data-weeks hidden><label for="c-weeks">Weeks</label><input id="c-weeks" name="sessions" type="number" min="1" max="52" value="12" inputmode="numeric"></div>
-      </div>
-      <div class="field" data-when>
-        <label for="c-when">When?</label>
-        <select id="c-when" name="when">
-          <option value="any">Not sure yet</option>
-          <option value="weekday">Weekday daytime</option>
-          <option value="evening">Weekday evening</option>
-          <option value="saturday">Saturday daytime</option>
-          <option value="saturday-evening">Saturday evening</option>
-          <option value="sunday-evening">Sunday evening</option>
-          <option value="weekend">Any time at the weekend</option>
-        </select>
-      </div>
-      <output aria-live="polite"><strong class="words">{rate == null ? 'Ask for a price' : `${money(rate)} an hour`}</strong><span></span></output>
-    </form>
   </div>
 
   {related.length > 0 && (

@@ -251,6 +251,8 @@ function start(root: HTMLElement) {
   form.addEventListener('reset', () => {
     // A search also resets the form before filling it in. That is not a "clear".
     if (applying) return;
+    const stage = document.querySelector<SVGElement>('.home-floor .stage');
+    if (stage) stage.dataset.setup = 'party';
     stopChecking();
     // The browser empties the fields after this event, so wait for it.
     setTimeout(() => {
@@ -295,6 +297,11 @@ function start(root: HTMLElement) {
   async function search(text: string) {
     const query = text.trim().slice(0, 300);
     if (!query) { box?.focus(); return; }
+    const stage = document.querySelector<SVGElement>('.home-floor .stage');
+    if (stage) {
+      stage.dataset.setup = /meeting|workshop|conference|training/i.test(query) ? 'meeting'
+        : /yoga|pilates|dance|fitness/i.test(query) ? 'class' : 'party';
+    }
     stopChecking();
 
     // Show an answer straight away from fixed rules, then let the AI check the reading.
@@ -328,10 +335,6 @@ function start(root: HTMLElement) {
     button.addEventListener('click', () => { box!.value = button.textContent!.trim(); void search(box!.value); });
   });
 
-  const wide = matchMedia('(min-width: 60.01rem)');
-  const fold = () => { $<HTMLDetailsElement>('[data-filters-box]').open = wide.matches; };
-  wide.addEventListener('change', fold);
-  fold();
   form.hidden = false;
   render();
 }

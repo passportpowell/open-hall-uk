@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460" fill="#113c36">
+---
+const { setup = 'party' } = Astro.props;
+---
+<svg class="stage" aria-hidden="true" data-setup={setup} width="560" height="460" shape-rendering="geometricPrecision" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460" fill="#113c36">
 <defs>
  <g id="chair" stroke="#113c36" stroke-width="5" stroke-linejoin="round">
   <path d="M3 56l48 36M48 50L10 94M65 47l-8 39M12 55L2 10" fill="none"/>
@@ -24,13 +27,32 @@
 </g>
 <use href="#curtain" transform="translate(560) scale(-1 1)"/>
 <use href="#flags" x="38" y="89"/><use href="#flags" x="278" y="89"/>
+<g class="party">
 <path d="M278 68v98" stroke="#113c36" stroke-width="4"/>
 <circle cx="278" cy="178" r="33" fill="white" stroke="#113c36" stroke-width="4"/>
 <g fill="none" stroke="#166b59" stroke-width="3"><ellipse cx="278" cy="178" rx="15" ry="33"/><path d="M246 178h64m-60-16q28 8 56 0m-56 32q28-8 56 0m-28-49v66"/></g>
 <g fill="white"><use href="#light" x="212" y="209"/><use href="#light" x="344" y="174"/><use href="#light" x="315" y="245"/></g>
 <path d="M274 239v60m-23 5 23-8 24 8" stroke="#113c36" stroke-width="5" fill="none"/>
 <rect x="251" y="229" width="38" height="13" rx="6" transform="rotate(20 270 235)"/>
+</g>
+<g class="meeting">
+ <rect x="199" y="156" width="162" height="94" rx="3" fill="white"/>
+ <path d="M192 155h176M278 250v39m-24 4 24-9 24 9" stroke="#113c36" stroke-width="6" fill="none"/>
+ <path d="M215 180h81m-81 17h50m-50 17h68" stroke="#166b59" stroke-width="7"/>
+ <circle cx="324" cy="202" r="21" fill="#f85c92"/><path d="M324 177v25h24" fill="#113c36"/>
+ <path d="M151 286h93l12 25H135zM313 286h93l14 25H300z" fill="white" stroke="#113c36" stroke-width="4"/>
+</g>
+<g class="classroom">
+ <circle cx="280" cy="198" r="32" fill="#ffbfcc"/>
+ <path d="M185 281q35-92 95-13 54-84 96 13" fill="#dcf6eb"/>
+ <g fill="#f85c92" stroke="#113c36" stroke-width="4">
+  <path d="M215 296h130l14 14H201zM84 353h87l-42 58H15zM389 353h87l69 58H431z"/>
+  <path d="M235 389h90l18 53H217z" fill="#fff"/>
+ </g>
+</g>
+<g class="audience">
 <g id="seats"><use href="#chair" x="30" y="313"/><use href="#chair" x="118" y="324"/><use href="#chair" transform="translate(65 348) scale(1.13)"/></g>
 <use href="#seats" transform="translate(560) scale(-1 1)"/>
+</g>
 <use href="#light" x="35" y="183"/><use href="#light" x="518" y="64"/><use href="#light" x="538" y="240"/>
 </svg>
